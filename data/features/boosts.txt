@@ -1,13 +1,23 @@
-[STAT]
-Profit "+`10 * Round` Cash"
-Vitality "+`0.5 * Max Health` Max Health"
-Spiritual "+`0.5 * Max Mana` Max Mana"
-Strengthen "+`0.5 * Power` Power"
-Continuity "+`1` Reroll"
-Fortune "+`0.3 * Luck`% Luck"
-"Gain 5 different stats"
+[RANK D]
+Profit "+`(5 * round) * booster` Cash"
+Essence "+`(max_health / 20) * booster` Max Health"
+Spring "+`(max_mana / 20) * booster` Max Mana"
+Strength "+`(power / 20) * booster` Power"
 
-[TEMPORARY]
+[RANK C]
+Vitality "+`(max_health / 20) * booster` Max Health & +`(max_mana / 20) * booster` Max Mana"
+Wisdom "+`5 * booster` Experience"
 
+[RANK B]
+Headstart "+`1 * booster` Move"
+Continuity "+`1 * booster` Reroll"
+??? "+`3 * booster` Rejuvenation"
+??? "+`3 * booster` Replenishment"
+Fortune "+`2 * booster`% Luck"
+??? "+'2 * booster'% Critical Chance"
 
-[INSTANT]
+[RANK A]
+??? "+`2`% Critical Multiplier"
+
+[RANK S]
+??? "+`1 * booster` Level"
