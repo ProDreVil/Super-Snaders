@@ -1,4 +1,4 @@
-[FIELD]
+[BOARD]
 Ouroboros "Snakes receives double damage from players. Snakes that die will be reborn into a new type of Snake on a new tile"
 Minesweeper "Transform `total_tiles / 4` tiles into Landmine Tiles"
 Happy Feet "Players sets up the tiles they touched on fire for 1 cycle. The fire inflicts Burning I for 1 turn."

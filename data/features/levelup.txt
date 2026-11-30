@@ -9,3 +9,6 @@ Die Slot
 Card Slot
 Quirk Slot
 Item Slot
+
+[OTHERS]
+Max Life

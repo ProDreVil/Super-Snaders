@@ -14,6 +14,7 @@
             └── 📁icons
                 └── 📁effects
                 └── 📁stats
+                ├── sniffy.png
             └── 📁inventory
                 └── 📁cards
                 └── 📁dice
@@ -36,13 +37,14 @@
             ├── dice.txt
             ├── effects.txt
             ├── events.txt
+            ├── items.txt
             ├── ladders.txt
             ├── levelup.txt
+            ├── modifiers.txt
             ├── presets.txt
             ├── quirks.txt
             ├── rules.txt
             ├── sacrifices.txt
-            ├── shop.txt
             ├── snakes.txt
             ├── stats.txt
             ├── tiles.txt
@@ -74,14 +76,16 @@
         └── 📁mechanics
             └── 📁boosts
                 ├── boosts.py
-                ├── instant_boost.py
-                ├── stat_boosts.py
-                ├── temporary_boosts.py
+                ├── rank_a_boosts.py
+                ├── rank_b_boosts.py
+                ├── rank_c_boosts.py
+                ├── rank_d_boosts.py
+                ├── rank_s_boosts.py
             └── 📁cards
                 ├── cards.py
                 ├── defense_cards.py
                 ├── disruption_cards.py
-                ├── movement_cards.py
+                ├── mobility_cards.py
                 ├── offense_cards.py
                 ├── utility_cards.py
             └── 📁cats
@@ -101,42 +105,48 @@
                 ├── effects.py
                 ├── negative_effects.py
                 ├── positive_effects.py
-            └── 📁embodiments
             └── 📁events
                 ├── disaster_events.py
                 ├── events.py
                 ├── weather_events.py
+            └── 📁items
+                ├── defense_items.py
+                ├── disruption_items.py
+                ├── items.py
+                ├── mobility_items.py
+                ├── offense_items.py
+                ├── utility_items.py
             └── 📁ladders
                 ├── gen1_ladders.py
                 ├── gen2_ladders.py
                 ├── gen3_ladders.py
                 ├── ladders.py
             └── 📁levelup
-                ├── fragments.py
+                ├── fragments_levelup.py
                 ├── levelup.py
-                ├── slots.py
+                ├── others_levelup.py
+                ├── slots_levelup.py
             └── 📁presets
                 ├── presets.py
             └── 📁quirks
+                ├── esoteric_quirks.py
                 ├── field_quirks.py
-                ├── gamble_quirks.py
                 ├── movement_quirks.py
                 ├── quirks.py
                 ├── sabotage_quirks.py
                 ├── stat_quirks.py
             └── 📁rules
-                ├── field_rules.py
+                ├── board_rules.py
                 ├── game_rules.py
                 ├── inventory_rules.py
                 ├── players_rules.py
                 ├── rules.py
                 ├── selection_rules.py
             └── 📁sacrifices
+                ├── consequences_sacrifices.py
+                ├── deals_sacrifices.py
+                ├── instabilities_sacrifices.py
                 ├── sacrifices.py
-            └── 📁shop
-                ├── items.py
-                ├── modifiers.py
-                ├── shop.py
             └── 📁snakes
                 ├── fictional_snakes.py
                 ├── gen3_snakes.py
@@ -149,6 +159,7 @@
                 ├── secondary_stats.py
                 ├── stats.py
                 ├── tertiary_stats.py
+                ├── unlisted_stats.py
             └── 📁tiles
                 ├── negative_tiles.py
                 ├── neutral_tiles.py
@@ -168,7 +179,10 @@
     └── 📁web
         └── 📁static
             └── 📁css
+                ├── board.css
                 ├── game.css
+                ├── inventory.css
+                ├── messages.css
                 ├── panels.css
                 ├── root.css
                 ├── status.css

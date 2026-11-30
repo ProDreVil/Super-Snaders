@@ -1,0 +1,10 @@
+[GENERAL]
+
+
+[ITEMS]
+
+
+[CARDS]
+
+
+[DICE]
