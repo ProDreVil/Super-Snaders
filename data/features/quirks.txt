@@ -1,4 +1,4 @@
-[STAT]
+[UPGRADES]
 <B> 
 <S> Overflow "Every 5% Rejuvenation and Replenishment is converted into 2 Regeneration. Excess Health & Mana from Regeneration grants Cash"
 <G> 
@@ -12,6 +12,11 @@
 <B> 
 <S> 
 <G> 
+
+[SURVIVAL]
+<B>
+<S>
+<G>
 
 [SABOTAGE]
 <B> 

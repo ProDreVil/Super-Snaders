@@ -25,9 +25,6 @@
     font-size: 0.9rem;
     padding: 0.5rem;
     min-width: 0;
-}
-
-.container-panel {
     transition: background-color 0.2s ease;
 }
 

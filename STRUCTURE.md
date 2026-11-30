@@ -11,24 +11,31 @@
                 └── 📁snakes
                 └── 📁tiles
             └── 📁build
-            └── 📁icons
-                └── 📁effects
-                └── 📁stats
-                ├── sniffy.png
-            └── 📁inventory
                 └── 📁cards
                 └── 📁dice
                 └── 📁items
                 └── 📁modifiers
+            └── 📁emblems
+                └── 📁effects
+                └── 📁fragments
+                └── 📁stats
+            └── 📁overlays
+                └── 📁events
+                └── 📁presets
             └── 📁placeholders
                 └── 📁secrets
                 ├── dottedcheckered.webp
                 ├── luna.png
+                ├── sniffy.png
             └── 📁selections
                 └── 📁boosts
                 └── 📁quirks
                 └── 📁rules
+                └── 📁sacrifices
             └── 📁sprites
+                └── 📁cats
+                └── 📁characters
+        ├── ASSETS.md
     └── 📁data
         └── 📁features
             ├── boosts.txt
@@ -134,7 +141,8 @@
                 ├── movement_quirks.py
                 ├── quirks.py
                 ├── sabotage_quirks.py
-                ├── stat_quirks.py
+                ├── survival_quirks.py
+                ├── upgrades_quirks.py
             └── 📁rules
                 ├── board_rules.py
                 ├── game_rules.py
@@ -149,7 +157,6 @@
                 ├── sacrifices.py
             └── 📁snakes
                 ├── fictional_snakes.py
-                ├── gen3_snakes.py
                 ├── realistic_snakes.py
                 ├── snakes.py
             └── 📁stats
@@ -200,11 +207,12 @@
                 ├── header.html
                 ├── inventory.html
                 ├── messages.html
+                ├── progress.html
                 ├── shop.html
                 ├── status.html
             └── 📁screens
-                ├── leaderboards.html
                 ├── menu.html
+                ├── scoreboard.html
                 ├── selection.html
             └── 📁tooltips
                 ├── powerup.html
