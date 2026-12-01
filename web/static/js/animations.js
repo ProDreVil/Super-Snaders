@@ -56,3 +56,54 @@ window.addEventListener("resize", updateBoardShadows);
 new ResizeObserver(updateBoardShadows).observe(boardGrid);
 
 updateBoardShadows();
+
+
+// INVENTORY MARQUEE
+
+function updateInventoryLabels() {
+    document.querySelectorAll(".inventory-label").forEach(label => {
+        const track = label.querySelector(".inventory-label-track");
+        const original = track?.querySelector("span");
+
+        if (!track || !original) return;
+
+        track.classList.remove("is-overflowing");
+        track.replaceChildren(original.cloneNode(true));
+        track.style.removeProperty("--marquee-duration");
+
+        const textHeight = original.getBoundingClientRect().height;
+        const containerHeight = label.getBoundingClientRect().height;
+
+        console.log(
+    original.textContent,
+    "Text:", textHeight,
+    "Container:", containerHeight
+);
+
+        if (textHeight <= containerHeight + 1) return;
+
+        const duplicate = original.cloneNode(true);
+
+        console.log({
+    label: original.textContent,
+    span: original.getBoundingClientRect().toJSON(),
+    track: track.getBoundingClientRect().toJSON(),
+    writingMode: getComputedStyle(original).writingMode
+});
+        duplicate.setAttribute("aria-hidden", "true");
+        track.appendChild(duplicate);
+
+        track.style.setProperty(
+            "--marquee-duration",
+            `${textHeight / 12}s`
+        );
+
+        track.classList.add("is-overflowing");
+    });
+}
+
+updateInventoryLabels();
+
+window.addEventListener("resize", updateInventoryLabels);
+
+document.fonts.ready.then(updateInventoryLabels);
