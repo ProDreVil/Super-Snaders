@@ -1,7 +1,9 @@
-[POSITIVE]
+[FRIENDLY]
 
 
 [NEUTRAL]
 Ordinary "Just an ordinary tile"
 
-[NEGATIVE]
+[TRAP]
+
+[LOOT]
