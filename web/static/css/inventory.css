@@ -42,11 +42,21 @@
     text-orientation: upright;
     white-space: nowrap;
     line-height: 1;
+}
+
+.inventory-label-track.is-overflowing span {
     margin-bottom: 1rem;
 }
 
 .inventory-label-track.is-overflowing {
     animation: inventory-marquee var(--marquee-duration) linear infinite;
+    will-change: transform;
+}
+
+.inventory-label:has(.is-overflowing) {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 .boosts-label {

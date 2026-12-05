@@ -67,36 +67,32 @@ function updateInventoryLabels() {
 
         if (!track || !original) return;
 
+        const textHeight = original.getBoundingClientRect().height;
+        const containerHeight = label.clientHeight;
+
+        const key = `${textHeight}:${containerHeight}`;
+        if (track.dataset.measured === key) return;
+        track.dataset.measured = key;
+
         track.classList.remove("is-overflowing");
-        const freshOriginal = original.cloneNode(true);
-
-        track.replaceChildren(freshOriginal);
-        track.style.removeProperty("--marquee-duration");
-
-        const textHeight = freshOriginal.offsetHeight + parseFloat(getComputedStyle(freshOriginal).marginBottom);
-        const containerHeight = label.getBoundingClientRect().height;
+        track.replaceChildren(original);
 
         if (textHeight <= containerHeight + 1) return;
-        const duplicate = freshOriginal.cloneNode(true);
+
+        const duplicate = original.cloneNode(true);
         duplicate.setAttribute("aria-hidden", "true");
         track.appendChild(duplicate);
-
-        track.style.setProperty(
-            "--marquee-duration",
-            `${textHeight / 12}s`
-        );
-
-        track.style.setProperty(
-            "--marquee-distance",
-            `${textHeight + parseFloat(getComputedStyle(freshOriginal).marginBottom)}px`
-        );
-
         track.classList.add("is-overflowing");
+
+        const distance =
+            duplicate.getBoundingClientRect().top -
+            original.getBoundingClientRect().top;
+
+        track.style.setProperty("--marquee-distance", `${distance}px`);
+        track.style.setProperty("--marquee-duration", `${distance / 12}s`);
     });
 }
 
 updateInventoryLabels();
-
 window.addEventListener("resize", updateInventoryLabels);
-
 document.fonts.ready.then(updateInventoryLabels);
