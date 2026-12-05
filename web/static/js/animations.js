@@ -68,34 +68,27 @@ function updateInventoryLabels() {
         if (!track || !original) return;
 
         track.classList.remove("is-overflowing");
-        track.replaceChildren(original.cloneNode(true));
+        const freshOriginal = original.cloneNode(true);
+
+        track.replaceChildren(freshOriginal);
         track.style.removeProperty("--marquee-duration");
 
-        const textHeight = original.getBoundingClientRect().height;
+        const textHeight = freshOriginal.offsetHeight + parseFloat(getComputedStyle(freshOriginal).marginBottom);
         const containerHeight = label.getBoundingClientRect().height;
 
-        console.log(
-    original.textContent,
-    "Text:", textHeight,
-    "Container:", containerHeight
-);
-
         if (textHeight <= containerHeight + 1) return;
-
-        const duplicate = original.cloneNode(true);
-
-        console.log({
-    label: original.textContent,
-    span: original.getBoundingClientRect().toJSON(),
-    track: track.getBoundingClientRect().toJSON(),
-    writingMode: getComputedStyle(original).writingMode
-});
+        const duplicate = freshOriginal.cloneNode(true);
         duplicate.setAttribute("aria-hidden", "true");
         track.appendChild(duplicate);
 
         track.style.setProperty(
             "--marquee-duration",
             `${textHeight / 12}s`
+        );
+
+        track.style.setProperty(
+            "--marquee-distance",
+            `${textHeight + parseFloat(getComputedStyle(freshOriginal).marginBottom)}px`
         );
 
         track.classList.add("is-overflowing");
