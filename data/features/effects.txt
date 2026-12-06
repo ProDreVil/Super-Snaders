@@ -4,3 +4,5 @@ Invulnerable "Become immune to damage"
 [NEGATIVE]
 Stunned
 Burn "Deals `10 * intensity`% Damage every turn. Receiving another burn stacks the intensity and duration"
+
+[CONTROL]
