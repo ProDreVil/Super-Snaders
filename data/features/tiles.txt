@@ -4,6 +4,8 @@
 [NEUTRAL]
 Ordinary "Just an ordinary tile"
 
+
 [TRAP]
+
 
 [LOOT]
