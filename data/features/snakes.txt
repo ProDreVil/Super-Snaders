@@ -1,11 +1,14 @@
-[REALISTIC]
+[BASIC]
+Classic Snake
+
+[GREATER]
 Python
 Sidewinder
 King Cobra
 Black Mamba
 Cobra
 
-[FICTIONAL]
+[ELITE]
 
 
-[GENERATION 3]
+[BOSS]

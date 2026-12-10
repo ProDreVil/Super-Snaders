@@ -1,7 +1,11 @@
-[GENERATION 1]
+[BASIC]
+Classic Ladder
+
+[GREATER]
+Ghost Ladder
+
+[ELITE]
+Escalator Ladder
 
 
-[GENERATION 2]
-
-
-[GENERATION 3]
+[BOSS]

@@ -2,13 +2,11 @@
 Boost Fragments
 Quirk Fragments
 Card Fragments
-Die Fragment
+Die Fragments
+Life Fragments
 
 [SLOTS]
 Die Slot
 Card Slot
 Quirk Slot
 Item Slot
-
-[OTHERS]
-Max Life
