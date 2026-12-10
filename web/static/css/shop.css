@@ -1,0 +1,12 @@
+.shop-slots {
+    gap: 0.35rem;
+}
+
+.shop-slot {
+    width: 3.5rem;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    background-color: var(--black-30);
+    border: 0.1rem solid var(--panel-border);
+    border-radius: 0.35rem;
+}
