@@ -181,6 +181,11 @@
         var(--pattern-checker-size) var(--pattern-checker-size);
 }
 
+.solid-border {
+    border: 0.2rem solid var(--border-default);
+    border-radius: var(--radius-panel);
+}
+
 .pattern-border {
     position: relative;
     isolation: isolate;

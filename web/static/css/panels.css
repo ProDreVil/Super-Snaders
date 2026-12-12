@@ -18,10 +18,8 @@
 }
 
 .container-panel {
-    --pattern-border-size: 0.25rem;
-    --pattern-border-radius: 0.2rem;
-    background-color: var(--panel-bg);
-    border-radius: var(--pattern-border-radius);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface-panel);
     font-size: 0.9rem;
     padding: 0.5rem;
     min-width: 0;
@@ -29,5 +27,5 @@
 }
 
 .container-panel:hover {
-    background-color: var(--panel-focus);
+    background-color: var(--surface-hover);
 }

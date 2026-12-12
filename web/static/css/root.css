@@ -4,6 +4,21 @@
     /* FONT */
     --font-primary: 'Baloo 2', sans-serif;
     --font-secondary: 'Nunito', sans-serif;
+    /* TEXT */
+    --text-primary: #F2F0F7;
+    --text-secondary: #C6C3CE;
+    --text-muted: #85828F;
+    /* SURFACES */
+    --surface-main: #1B1B22;
+    --surface-panel: #24232C;
+    --surface-hover: #1C1B23;
+    --surface-active: color-mix(in srgb, var(--surface-panel), var(--primary-color) 20%);
+    --surface-interactive: color-mix(in srgb, var(--surface-panel), var(--secondary-color) 20%);
+    --radius-panel: 0.2rem;
+    /* TRANSPARENT SURFACES */
+    --surface-recessed: rgba(0, 0, 0, 0.35);
+    --surface-slot: rgba(0, 0, 0, 0.2);
+    --surface-raised: rgba(255, 255, 255, 0.04);
     /* BACKGROUND */
     --panel-bg: rgba(30, 30, 30, 0.7);
     --panel-focus: rgba(25, 25, 25, 0.8);
@@ -17,12 +32,17 @@
     --white-4: rgba(255, 255, 255, 0.04);
     --white-8: rgba(255, 255, 255, 0.08);
     --white-60: rgba(255, 255, 255, 0.6);
-    /* COLORS */
-    --primary-color: #00bb00;
-    --secondary-color: #dddd00;
-    --health-color: #42c96b;
-    --mana-color: #4999e8;
-    --exp-color: #dbb315;
+    /* ACCENTS */
+    --primary-color: #9875E8;
+    --secondary-color: #55C6DF;
+    --highlight-color: #E9AD58;
+    --primary-soft: rgba(152, 117, 232, 0.15);
+    --secondary-soft: rgba(85, 198, 223, 0.15);
+    --highlight-soft: rgba(233, 173, 88, 0.15);
+    /* BORDERS */
+    --border-default: #484650;
+    --border-hover: var(--secondary-color);
+    --border-active: var(--primary-color);
     /* STRIPE */
     --pattern-stripe-light: gray;
     --pattern-stripe-dark: darkgray;
@@ -51,4 +71,8 @@
         rgba(0, 0, 0, 0.15) 65%,
         rgba(0, 0, 0, 0.3) 100%
     );
+    /* GAMEPLAY */
+    --health-color: #42c96b;
+    --mana-color: #4999e8;
+    --exp-color: #dbb315;
 }
