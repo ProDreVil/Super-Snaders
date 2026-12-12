@@ -1,13 +1,14 @@
 .shop-slots {
     display: grid;
-    grid-template-columns: repeat(4, 4rem);
-    justify-content: center;
+    grid-template-columns: repeat(3, 6rem);
+    justify-items: center;
     gap: 0.5rem;
     margin: 0.5rem;
 }
 
 .shop-slot {
-    width: 4rem;
+    width: 5rem;
+    height: 6rem;
     aspect-ratio: 1;
     flex-shrink: 0;
     background-color: var(--black-30);

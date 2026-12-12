@@ -92,6 +92,7 @@
                 ├── cards.py
                 ├── defense_cards.py
                 ├── disruption_cards.py
+                ├── hybrid_cards.py
                 ├── mobility_cards.py
                 ├── offense_cards.py
                 ├── utility_cards.py
@@ -109,6 +110,7 @@
                 ├── mythical_dice.py
                 ├── rare_dice.py
             └── 📁effects
+                ├── control_effects.py
                 ├── effects.py
                 ├── negative_effects.py
                 ├── positive_effects.py
@@ -124,9 +126,10 @@
                 ├── offense_items.py
                 ├── utility_items.py
             └── 📁ladders
-                ├── gen1_ladders.py
-                ├── gen2_ladders.py
-                ├── gen3_ladders.py
+                ├── basic_ladders.py
+                ├── boss_ladders.py
+                ├── elite_ladders.py
+                ├── greater_ladders.py
                 ├── ladders.py
             └── 📁levelup
                 ├── fragments_levelup.py
@@ -156,8 +159,10 @@
                 ├── instabilities_sacrifices.py
                 ├── sacrifices.py
             └── 📁snakes
-                ├── fictional_snakes.py
-                ├── realistic_snakes.py
+                ├── basic_snakes.py
+                ├── boss_snakes.py
+                ├── elite_snakes.py
+                ├── greater_snakes.py
                 ├── snakes.py
             └── 📁stats
                 └── 📁__pycache__
@@ -168,10 +173,11 @@
                 ├── tertiary_stats.py
                 ├── unlisted_stats.py
             └── 📁tiles
-                ├── negative_tiles.py
+                ├── friendly_tiles.py
+                ├── loot_tiles.py
                 ├── neutral_tiles.py
-                ├── positive_tiles.py
                 ├── tiles.py
+                ├── trap_tiles.py
         └── 📁utils
             └── 📁__pycache__
                 ├── config.cpython-314.pyc
@@ -192,6 +198,7 @@
                 ├── messages.css
                 ├── panels.css
                 ├── root.css
+                ├── shop.css
                 ├── status.css
                 ├── style.css
                 ├── tooltips.css
