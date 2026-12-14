@@ -3,8 +3,8 @@
 }
 
 .profile-area {
-    background-color: var(--black-20);
-    border: 0.1rem solid var(--black-50);
+    background-color: var(--surface-recessed);
+    border: 0.1rem solid var(--border-default);
     border-radius: 2rem;
     padding: 0.1rem 0.5rem;
     font-size: 0.8rem;
@@ -32,14 +32,14 @@
 }
 
 .system-chat {
-    background-color: var(--white-4);
-    border-left: 0.2rem solid gray;
+    background-color: var(--surface-raised);
+    border-left: 0.2rem solid var(--text-muted);
     color: var(--white-60);
     font-style: italic;
 }
 
 .player-chat {
-    background-color: var(--white-8);
+    background-color: var(--primary-soft);
     border-left: 0.2rem solid var(--primary-color);
 }
 
@@ -59,24 +59,30 @@
     flex: 1;
     min-width: 0;
     padding: 0.25rem 0.6rem;
-    background-color: var(--black-30);
-    border: 0.15rem solid var(--black-30);
+    background-color: var(--surface-slot);
+    border: 0.15rem solid var(--border-default);
     border-radius: 0.8rem;
     color: white;
     outline: none;
 }
 
 .chat-input:focus {
-    background-color: var(--black-50);
-    border-color: var(--black-90);
+    background-color: var(--surface-recessed);
+    border-color: var(--border-active);
 }
 
 .chat-send {
     padding: 0.25rem 0.6rem;
-    background-color: var(--primary-color);
-    color: white;
-    border: 0.1rem solid var(--black-90);
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: 0.1rem solid var(--button-border);
     border-radius: 0.4rem;
     font-family: var(--font-primary);
+    font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.chat-send:hover {
+    background-color: var(--button-hover);
 }

@@ -8,17 +8,20 @@
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: none;
+    margin: -0.5rem;
 }
 
-.inventory-scroll hr {
-    border: none;
-    border-top: 1px solid var(--panel-border);
+.inventory-divider {
+    height: 1px;
+    flex-shrink: 0;
+    margin: 0.35rem 0;
+    background-color: var(--border-default);
     opacity: 0.6;
 }
 
 .inventory-category {
     gap: 0.5rem;
-    background: linear-gradient(to right, var(--black-50), var(--black-30), var(--black-10));
+    background: linear-gradient(to right, var(--surface-recessed), var(--surface-slot), transparent);
 }
 
 .inventory-label {
@@ -29,7 +32,7 @@
     font-family: var(--font-primary);
     font-weight: 700;
     font-size: 0.7rem;
-    background: var(--black-30);
+    background: var(--surface-recessed);
 }
 
 .inventory-label-track {
@@ -83,7 +86,7 @@
     width: 3.5rem;
     aspect-ratio: 1;
     flex-shrink: 0;
-    background-color: var(--black-30);
+    background-color: var(--surface-slot);
     border: 0.1rem solid var(--panel-border);
     border-radius: 0.35rem;
 }

@@ -11,8 +11,8 @@
     height: 6rem;
     aspect-ratio: 1;
     flex-shrink: 0;
-    background-color: var(--black-30);
-    border: 0.1rem solid var(--panel-border);
+    background-color: var(--surface-slot);
+    border: 0.1rem solid var(--border-default);
     border-radius: 0.35rem;
 }
 
@@ -24,6 +24,6 @@
     text-align: center;
     font-size: 0.7rem;
     font-weight: 800;
-    background: var(--black-30);
+    background: var(--surface-recessed);
     border-radius: 0 0 0.3rem 0.3rem;
 }

@@ -39,6 +39,11 @@
     --primary-soft: rgba(152, 117, 232, 0.15);
     --secondary-soft: rgba(85, 198, 223, 0.15);
     --highlight-soft: rgba(233, 173, 88, 0.15);
+    /* BUTTONS */
+    --button-bg: #D8D6E0;
+    --button-hover: #F2F0F7;
+    --button-text: #24232C;
+    --button-border: #AAA7B5;
     /* BORDERS */
     --border-default: #484650;
     --border-hover: var(--secondary-color);
