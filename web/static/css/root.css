@@ -8,6 +8,7 @@
     --text-primary: #F2F0F7;
     --text-secondary: #C6C3CE;
     --text-muted: #85828F;
+    --text-transparent: rgba(255, 255, 255, 0.6);
     /* SURFACES */
     --surface-main: #1B1B22;
     --surface-panel: #24232C;
@@ -23,15 +24,6 @@
     --panel-bg: rgba(30, 30, 30, 0.7);
     --panel-focus: rgba(25, 25, 25, 0.8);
     --panel-border: gray;
-    --black-10: rgba(0, 0, 0, 0.1);
-    --black-15: rgba(0, 0, 0, 0.15);
-    --black-20: rgba(0, 0, 0, 0.2);
-    --black-30: rgba(0, 0, 0, 0.3);
-    --black-50: rgba(0, 0, 0, 0.5);
-    --black-90: rgba(0, 0, 0, 0.9);
-    --white-4: rgba(255, 255, 255, 0.04);
-    --white-8: rgba(255, 255, 255, 0.08);
-    --white-60: rgba(255, 255, 255, 0.6);
     /* ACCENTS */
     --primary-color: #9875E8;
     --secondary-color: #55C6DF;
@@ -40,8 +32,8 @@
     --secondary-soft: rgba(85, 198, 223, 0.15);
     --highlight-soft: rgba(233, 173, 88, 0.15);
     /* BUTTONS */
-    --button-bg: #D8D6E0;
-    --button-hover: #F2F0F7;
+    --button-bg: #F2F0F7;
+    --button-hover: #D8D6E0;
     --button-text: #24232C;
     --button-border: #AAA7B5;
     /* BORDERS */

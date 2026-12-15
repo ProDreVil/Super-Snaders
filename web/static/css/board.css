@@ -74,3 +74,27 @@
     border: 1px solid var(--panel-border);
     padding: 0 0.25rem 0 0;
 }
+
+.board-tile.odd {
+    background-color: #1B1B22;
+    color: var(--text-primary);
+}
+
+.board-tile.even {
+    background-color: #F2F0F7;
+    color: #1B1B22;
+}
+
+/* NEEDED FUNCTION SOON */
+
+/* .board-tile.texture-1 {
+    background-image: url("/assets/images/board/tiles/ordinary-tile-1.jpg");
+}
+
+.board-tile.texture-2 {
+    background-image: url("/assets/images/board/tiles/ordinary-tile-2.jpg");
+}
+
+.board-tile.texture-3 {
+    background-image: url("/assets/images/board/tiles/ordinary-tile-3.jpg");
+} */

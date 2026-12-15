@@ -34,7 +34,7 @@
 .system-chat {
     background-color: var(--surface-raised);
     border-left: 0.2rem solid var(--text-muted);
-    color: var(--white-60);
+    color: var(--text-transparent);
     font-style: italic;
 }
 
