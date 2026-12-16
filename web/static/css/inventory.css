@@ -79,7 +79,7 @@
 }
 
 .inventory-slots {
-    gap: 0.35rem;
+    gap: 0.5rem;
 }
 
 .inventory-slot {
@@ -89,6 +89,7 @@
     background-color: var(--surface-slot);
     border: 0.1rem solid var(--panel-border);
     border-radius: 0.35rem;
+    cursor: pointer;
 }
 
 @keyframes inventory-marquee {
