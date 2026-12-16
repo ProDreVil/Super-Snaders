@@ -2,6 +2,8 @@
     background-color: var(--surface-recessed);
     margin: -0.5rem -0.5rem 1rem -0.5rem;
     padding: 0.25rem;
+    font-family: var(--font-primary);
+    font-size: 1rem;
 }
 
 .display-cash, .display-sale {
