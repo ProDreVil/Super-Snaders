@@ -1,0 +1,71 @@
+.board-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    flex-shrink: 0;
+    background: var(--surface-panel);
+    border: 0.2rem solid var(--border-default);
+    border-radius: var(--radius-panel);
+}
+
+.action-button {
+    min-width: 4rem;
+    padding: 0.35rem 0.8rem;
+    background: var(--surface-slot);
+    color: var(--text-secondary);
+    border: 0.1rem solid var(--border-default);
+    border-radius: var(--radius-panel);
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.action-skip:hover {
+    background: #4999E8;
+    color: #1B1B22;
+}
+
+.action-card:hover {
+    background: var(--surface-slot);
+    color: var(--text-secondary);
+}
+
+.action-dice:hover {
+    background: #F2F0F7;
+    color: #24232C;
+}
+
+.action-go:hover {
+    background: #42C96B;
+    color: #1B1B22;
+}
+
+.move-counter {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: var(--primary-soft);
+    color: var(--text-primary);
+    border: 0.15rem solid var(--primary-color);
+    border-radius: 50%;
+
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.action-group {
+    gap: 0.2rem;
+}
+
+.move-counter {
+    margin: 0 -8rem;
+}

@@ -17,6 +17,11 @@
     flex: 1;
 }
 
+.middle-panel {
+    gap: 0.5rem;
+    min-height: 0;
+}
+
 .container-panel {
     border-radius: var(--radius-panel);
     background-color: var(--surface-panel);

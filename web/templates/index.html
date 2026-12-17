@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/status.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/board.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/actions.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/inventory.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
     <link rel="icon" type="image/png" href="{{ url_for('serve_assets', filename='images/placeholders/sniffy.png') }}">
@@ -26,7 +27,10 @@
             </aside>
         </div>
 
-        {% include "components/board.html" %}
+        <div class="middle-panel flex-col">
+            {% include "components/board.html" %}
+            {% include "components/actions.html" %}
+        </div>
 
         <div class="right-panel flex-col">
             {% include "components/messages.html" %}
