@@ -1,8 +1,8 @@
 [OFFENSE]
-
+Attack
 
 [DEFENSE]
-
+Defend
 
 [UTILITY]
 
