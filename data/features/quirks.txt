@@ -1,7 +1,12 @@
 [UPGRADES]
+<B> Powerscale
+<B> Weapon Master
 <B> 
-<S> Overflow "Every 5% Rejuvenation and Replenishment is converted into 2 Regeneration. Excess Health & Mana from Regeneration grants Cash"
+<B> 
+<S>
+<S> 
 <G> 
+<G>
 
 [MOVEMENT]
 <B> Jaywalking "+50% Dice Shake Mana Cost. Move 1 tile after shaking a Dice"
