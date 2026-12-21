@@ -24,6 +24,7 @@
     --panel-bg: rgba(30, 30, 30, 0.7);
     --panel-focus: rgba(25, 25, 25, 0.8);
     --panel-border: gray;
+    --bubble-bg: rgba(0, 0, 0, 0.2);
     /* ACCENTS */
     --primary-color: #9875E8;
     --secondary-color: #55C6DF;
@@ -40,6 +41,7 @@
     --border-default: #484650;
     --border-hover: var(--secondary-color);
     --border-active: var(--primary-color);
+    --border-transparent: rgba(0, 0, 0, 0.9);
     /* STRIPE */
     --pattern-stripe-light: gray;
     --pattern-stripe-dark: darkgray;

@@ -32,9 +32,9 @@
 }
 
 .stat-bar {
-    height: 0.9rem;
+    height: 0.8rem;
     background-color: var(--panel-border);
-    border: 0.15rem solid var(--black-90);
+    border: 0.1rem solid var(--border-transparent);
     border-radius: 1rem;
     overflow: hidden;
     margin-top: 0.2rem;
@@ -108,5 +108,5 @@
     width: 0.9rem;
     height: 0.9rem;
     border-radius: 50%;
-    background-color: var(--black-20);
+    background-color: var(--bubble-bg);
 }

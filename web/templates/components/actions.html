@@ -1,7 +1,13 @@
-<div class="board-actions">
-    <button class="action-button action-skip">Skip</button>
-    <button class="action-button action-card">Card</button>
-    <div class="move-counter">12</div>
-    <button class="action-button action-dice">Dice</button>
-    <button class="action-button action-go">Go</button>
+<div class="board-actions" id="board-actions">
+    <button class="action-button action-skip" type="button">Skip</button>
+    <button class="action-button action-card" type="button" data-pop="card" aria-haspopup="true" aria-expanded="false">Card</button>
+    <button class="move-counter" id="move-counter" type="button" aria-label="Moves: 12. Drag to move this panel.">3</button>
+    <button class="action-button action-dice" type="button" data-pop="dice" aria-haspopup="true" aria-expanded="false">Dice</button>
+    <button class="action-button action-go" type="button">Go</button>
+    <div class="action-popover popover-card" id="popover-card" role="menu">
+        <div class="popover-slots" id="card-slots"></div>
+    </div>
+    <div class="action-popover popover-dice" id="popover-dice" role="menu">
+        <div class="popover-slots" id="dice-slots"></div>
+    </div>
 </div>

@@ -1,18 +1,60 @@
+/* ---------- floating panel ---------- */
 .board-actions {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    flex-shrink: 0;
+    gap: 0.4rem;
+    width: fit-content;
+    padding: 0.4rem;
     background: var(--surface-panel);
     border: 0.2rem solid var(--border-default);
     border-radius: var(--radius-panel);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5);
 }
 
+/* minimized: counter + Go only */
+.board-actions.is-min .action-skip,
+.board-actions.is-min .action-card,
+.board-actions.is-min .action-dice {
+    display: none;
+}
+
+.action-skip   { grid-area: skip; }
+.action-card   { grid-area: card; }
+.move-counter  { grid-area: counter; justify-self: center; }
+.action-dice   { grid-area: dice; }
+.action-go     { grid-area: go; }
+
+/* near the top of the window the bubbles open downward, so the rows swap
+   to keep Card and Dice on the side the bubble opens from */
+.board-actions.popover-down {
+    grid-template-areas:
+        "skip counter go"
+        "card counter dice";
+}
+
+/* minimized: counter + Go only */
+.board-actions.is-min,
+.board-actions.is-min.popover-down {
+    grid-template-columns: auto auto;
+    grid-template-rows: auto;
+    grid-template-areas: "counter go";
+}
+
+.board-actions.is-min .action-skip,
+.board-actions.is-min .action-card,
+.board-actions.is-min .action-dice {
+    display: none;
+}
+
+/* ---------- buttons ---------- */
 .action-button {
-    min-width: 4rem;
-    padding: 0.35rem 0.8rem;
+    min-width: 3.5rem;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.6rem;
     background: var(--surface-slot);
     color: var(--text-secondary);
     border: 0.1rem solid var(--border-default);
@@ -24,48 +66,198 @@
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.action-skip:hover {
-    background: #4999E8;
-    color: #1B1B22;
+/* each button's identity color (--tone) and its text color; bubbles share them */
+.action-skip                { --tone: #4999E8; --tone-text: #1B1B22; }
+.action-go                  { --tone: #42C96B; --tone-text: #1B1B22; }
+.action-card, .popover-card { --tone: #9A98A6; --tone-text: #1B1B22; }
+.action-dice, .popover-dice { --tone: #F2F0F7; --tone-text: #24232C; }
+
+.action-button:hover:not(:disabled),
+.action-button.is-open {
+    background: var(--tone);
+    color: var(--tone-text);
+    border-color: var(--tone);
 }
 
-.action-card:hover {
-    background: var(--surface-slot);
-    color: var(--text-secondary);
+.action-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
-.action-dice:hover {
-    background: #F2F0F7;
-    color: #24232C;
-}
-
-.action-go:hover {
-    background: #42C96B;
-    color: #1B1B22;
-}
-
+/* ---------- move counter (drag handle, grows with its value) ---------- */
 .move-counter {
-    width: 2.5rem;
-    height: 2.5rem;
+    --counter-size: 2.5rem;
+    align-self: flex-end;
+    margin-top: calc(var(--counter-base, 2.5rem) - var(--counter-size));
+    width: var(--counter-size);
+    height: var(--counter-size);
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-
+    padding: 0;
     background: var(--primary-soft);
     color: var(--text-primary);
     border: 0.15rem solid var(--primary-color);
     border-radius: 50%;
-
     font-family: var(--font-primary);
     font-weight: 800;
-    font-size: 1rem;
+    font-size: calc(var(--counter-size) * 0.4);
+    cursor: grab;
+    touch-action: none;
+    transition: width 0.25s ease, height 0.25s ease, font-size 0.25s ease;
 }
 
-.action-group {
-    gap: 0.2rem;
+.move-counter.no-anim {
+    transition: none;
 }
 
-.move-counter {
-    margin: 0 -8rem;
+.move-counter.bump {
+    animation: counter-bump 0.25s ease;
+}
+
+.move-counter:focus-visible {
+    outline: 0.15rem solid var(--text-primary);
+    outline-offset: 0.15rem;
+}
+
+.board-actions.is-dragging {
+    opacity: 0.85;
+}
+
+.board-actions.is-dragging .move-counter {
+    cursor: grabbing;
+}
+
+@keyframes counter-bump {
+    50% { transform: scale(1.12); }
+}
+
+/* ---------- slot bubble ---------- */
+.action-popover {
+    --shift: 0px;
+    --tail-x: 50%;
+    --bubble-bg: color-mix(in srgb, var(--surface-panel), white 6%);
+    position: absolute;
+    bottom: calc(100% + 0.9rem);
+    left: var(--tail-x);
+    transform: translate(calc(-50% + var(--shift)), 0.5rem);
+    padding: 0.5rem;
+    background: var(--bubble-bg);
+    border: 0.125rem solid var(--tone);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 10;
+}
+
+.action-popover.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(calc(-50% + var(--shift)), 0);
+}
+
+/* the tail: an outer triangle in the border color, an inner one in the bubble color */
+.action-popover::before,
+.action-popover::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--shift));
+    transform: translateX(-50%);
+    border-style: solid;
+    border-color: transparent;
+    pointer-events: none;
+}
+
+.action-popover::before {
+    top: 100%;
+    border-width: 0.6rem 0.6rem 0;
+    border-top-color: var(--tone);
+}
+
+.action-popover::after {
+    top: calc(100% - 1px);
+    border-width: 0.5rem 0.5rem 0;
+    border-top-color: var(--bubble-bg);
+}
+
+/* downward bubble, tail on top */
+.board-actions.popover-down .action-popover {
+    bottom: auto;
+    top: calc(100% + 0.9rem);
+    transform: translate(calc(-50% + var(--shift)), -0.5rem);
+}
+
+.board-actions.popover-down .action-popover.is-open {
+    transform: translate(calc(-50% + var(--shift)), 0);
+}
+
+.board-actions.popover-down .action-popover::before {
+    top: auto;
+    bottom: 100%;
+    border-width: 0 0.6rem 0.6rem;
+    border-top-color: transparent;
+    border-bottom-color: var(--tone);
+}
+
+.board-actions.popover-down .action-popover::after {
+    top: auto;
+    bottom: calc(100% - 1px);
+    border-width: 0 0.5rem 0.5rem;
+    border-top-color: transparent;
+    border-bottom-color: var(--bubble-bg);
+}
+
+/* ---------- slots inside the bubble ---------- */
+.popover-slots {
+    --cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 3.5rem);
+    gap: 0.35rem;
+    max-height: calc(2 * 3.5rem + 0.35rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.popover-slots::-webkit-scrollbar {
+    display: none;
+}
+
+.popover-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.popover-slot:hover:not(:disabled) {
+    border-color: var(--tone);
+}
+
+.popover-slot.is-empty {
+    border-style: dashed;
+    opacity: 0.45;
+    cursor: default;
+}
+
+.popover-slot:disabled:not(.is-empty) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .move-counter,
+    .action-popover {
+        transition: none;
+    }
+    .move-counter.bump {
+        animation: none;
+    }
 }
