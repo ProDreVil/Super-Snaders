@@ -111,7 +111,7 @@ document.fonts.ready.then(updateInventoryLabels);
         const STORE = 'actionsPanel';
 
         /* counter growth: tweak these */
-        const COUNTER_MIN = 2;       // rem, size at 0
+        const COUNTER_MIN = 2.15;       // rem, size at 0
         const COUNTER_MAX = 6;       // rem, biggest size (the bar gets as tall as this)
         const COUNTER_FULL_AT = 100;    // the value at which it reaches the max
 

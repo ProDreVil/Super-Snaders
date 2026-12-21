@@ -70,8 +70,14 @@
         rgba(0, 0, 0, 0.15) 65%,
         rgba(0, 0, 0, 0.3) 100%
     );
-    /* GAMEPLAY */
+    /* RESOURCES & LABELS */
     --health-color: #42c96b;
     --mana-color: #4999e8;
     --exp-color: #dbb315;
+    --dice-label: #f2f0f7;
+    --boosts-label: #e6c45c;
+    --quirks-label: #b49ae8;
+    --cards-label: #9a98a6;
+    --items-label: #69bde0;
+    --sacrifices-label: #e17c7c;
 }

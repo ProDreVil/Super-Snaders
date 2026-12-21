@@ -86,9 +86,9 @@
 
 /* ---------- move counter (drag handle, grows with its value) ---------- */
 .move-counter {
-    --counter-size: 2.5rem;
+    --counter-size: 2.15rem;
     align-self: flex-end;
-    margin-top: calc(var(--counter-base, 2.5rem) - var(--counter-size));
+    margin: calc(var(--counter-base, 2.5rem) - var(--counter-size)) 0.35rem 0 0.35rem;
     width: var(--counter-size);
     height: var(--counter-size);
     flex-shrink: 0;

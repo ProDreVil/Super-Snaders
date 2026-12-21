@@ -62,20 +62,28 @@
     align-items: center;
 }
 
+.dice-label {
+    color: var(--dice-label);
+}
+
 .boosts-label {
-    color: #e6c45c;
+    color: var(--boosts-label);
 }
 
 .quirks-label {
-    color: #b49ae8;
+    color: var(--quirks-label);
+}
+
+.cards-label {
+    color: var(--cards-label);
 }
 
 .items-label {
-    color: #69bde0;
+    color: var(--items-label);
 }
 
 .sacrifices-label {
-    color: #e17c7c;
+    color: var(--sacrifices-label);
 }
 
 .inventory-slots {
