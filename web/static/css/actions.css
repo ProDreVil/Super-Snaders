@@ -137,15 +137,17 @@
 /* ---------- slot bubble ---------- */
 .action-popover {
     --shift: 0px;
+    --tail: 0.8rem;
     --tail-x: 50%;
+    --bubble-border: 0.2rem;
     --bubble-bg: color-mix(in srgb, var(--surface-panel), white 6%);
     position: absolute;
-    bottom: calc(100% + 0.9rem);
+    bottom: calc(100% + var(--tail) + 0.1rem);
     left: var(--tail-x);
     transform: translate(calc(-50% + var(--shift)), 0.5rem);
     padding: 0.5rem;
     background: var(--bubble-bg);
-    border: 0.125rem solid var(--tone);
+    border: var(--bubble-border) solid var(--tone);
     border-radius: var(--radius-panel);
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5);
     opacity: 0;
@@ -160,7 +162,9 @@
     transform: translate(calc(-50% + var(--shift)), 0);
 }
 
-/* the tail: an outer triangle in the border color, an inner one in the bubble color */
+/* tail: an outer triangle in the border color and an inner one in the bubble color.
+   The inner one is smaller by 1.4142 x the border, which keeps the tail's outline
+   exactly as thick as the bubble's border. */
 .action-popover::before,
 .action-popover::after {
     content: "";
@@ -174,39 +178,30 @@
 
 .action-popover::before {
     top: 100%;
-    border-width: 0.6rem 0.6rem 0;
+    border-width: var(--tail) var(--tail) 0;
     border-top-color: var(--tone);
 }
 
 .action-popover::after {
-    top: calc(100% - 1px);
-    border-width: 0.5rem 0.5rem 0;
+    --inner: calc(var(--tail) - 1.4142 * var(--bubble-border));
+    top: 100%;
+    border-width: var(--inner) var(--inner) 0;
     border-top-color: var(--bubble-bg);
 }
 
 /* downward bubble, tail on top */
-.board-actions.popover-down .action-popover {
-    bottom: auto;
-    top: calc(100% + 0.9rem);
-    transform: translate(calc(-50% + var(--shift)), -0.5rem);
-}
-
-.board-actions.popover-down .action-popover.is-open {
-    transform: translate(calc(-50% + var(--shift)), 0);
-}
-
 .board-actions.popover-down .action-popover::before {
     top: auto;
     bottom: 100%;
-    border-width: 0 0.6rem 0.6rem;
+    border-width: 0 var(--tail) var(--tail);
     border-top-color: transparent;
     border-bottom-color: var(--tone);
 }
 
 .board-actions.popover-down .action-popover::after {
     top: auto;
-    bottom: calc(100% - 1px);
-    border-width: 0 0.5rem 0.5rem;
+    bottom: 100%;
+    border-width: 0 var(--inner) var(--inner);
     border-top-color: transparent;
     border-bottom-color: var(--bubble-bg);
 }
