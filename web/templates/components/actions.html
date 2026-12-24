@@ -6,7 +6,8 @@
     <button class="action-button action-go pointer" type="button">Go</button>
     <div class="action-popover popover-card absolute" id="popover-card" role="menu">
         <div class="dice-list card-list overflow-y-auto" id="card-slots">
-            <div class="inventory-item flex-col overflow-hidden" role="group" aria-label="Attack">
+            <div class="inventory-item flex-col overflow-hidden relative" role="group" aria-label="Attack">
+                <button type="button" class="inventory-info flex-centered justify-center absolute" aria-label="Details">?</button>
                 <div class="inventory-name flex-centered justify-center text-center text-ellipsis">Attack</div>
                 <div class="inventory-icon flex-centered justify-center relative self-center">
                     <span class="inventory-cost inventory-cost-s flex absolute" title="Reroll cost">10</span>
@@ -15,10 +16,11 @@
                 <p class="card-desc text-center overflow-hidden">Deal <span class="text-highlight dotted">10~50</span> damage to an enemy. </p>
                 <div class="inventory-actions">
                     <button type="button" class="inventory-button pointer">Reroll</button>
-                    <button type="button" class="inventory-button die-use pointer">Use</button>
+                    <button type="button" class="inventory-button card-use pointer">Use</button>
                 </div>
             </div>
-            <div class="inventory-item flex-col overflow-hidden" role="group" aria-label="Teleport">
+            <div class="inventory-item flex-col overflow-hidden relative" role="group" aria-label="Teleport">
+                <button type="button" class="inventory-info flex-centered justify-center absolute" aria-label="Details">?</button>
                 <div class="inventory-name flex-centered justify-center text-center text-ellipsis">Teleport</div>
                 <div class="inventory-icon flex-centered justify-center relative self-center">
                     <span class="inventory-cost inventory-cost-s flex absolute" title="Reroll cost">10</span>
@@ -27,10 +29,11 @@
                 <p class="card-desc text-center overflow-hidden">Teleport <span class="text-highlight dotted">3~9</span> tiles forward.</p>
                 <div class="inventory-actions">
                     <button type="button" class="inventory-button pointer">Reroll</button>
-                    <button type="button" class="inventory-button die-use pointer">Use</button>
+                    <button type="button" class="inventory-button card-use pointer">Use</button>
                 </div>
             </div>
-            <div class="inventory-item flex-col overflow-hidden" role="group" aria-label="Defend">
+            <div class="inventory-item flex-col overflow-hidden relative" role="group" aria-label="Defend">
+                <button type="button" class="inventory-info flex-centered justify-center absolute" aria-label="Details">?</button>
                 <div class="inventory-name flex-centered justify-center text-center text-ellipsis">Defend</div>
                 <div class="inventory-icon flex-centered justify-center relative self-center">
                     <span class="inventory-cost inventory-cost-s flex absolute" title="Reroll cost">10</span>
@@ -39,14 +42,15 @@
                 <p class="card-desc text-center overflow-hidden"><span class="text-highlight dotted">-10~-20</span> damage taken this round.</p>
                 <div class="inventory-actions">
                     <button type="button" class="inventory-button pointer">Reroll</button>
-                    <button type="button" class="inventory-button die-use pointer">Use</button>
+                    <button type="button" class="inventory-button card-use pointer">Use</button>
                 </div>
             </div>
         </div>
     </div>
     <div class="action-popover popover-dice absolute" id="popover-dice" role="menu">
         <div class="dice-list overflow-y-auto" id="dice-slots">
-            <div class="inventory-item flex-col overflow-hidden" role="group" aria-label="D6">
+            <div class="inventory-item flex-col overflow-hidden relative" role="group" aria-label="Classic Die">
+                <button type="button" class="inventory-info flex-centered justify-center absolute" aria-label="Details">?</button>
                 <div class="inventory-name flex-centered justify-center text-center text-ellipsis">Classic Die</div>
                 <div class="inventory-icon flex-centered justify-center relative self-center">
                     <span class="inventory-cost inventory-cost-s flex absolute" title="Shake cost">10</span>
@@ -58,7 +62,8 @@
                     <button type="button" class="inventory-button die-roll pointer">Roll</button>
                 </div>
             </div>
-            <div class="inventory-item flex-col overflow-hidden" role="group" aria-label="D8">
+            <div class="inventory-item flex-col overflow-hidden relative" role="group" aria-label="Classic Die">
+                <button type="button" class="inventory-info flex-centered justify-center absolute" aria-label="Details">?</button>
                 <div class="inventory-name flex-centered justify-center text-center text-ellipsis">Classic Die</div>
                 <div class="inventory-icon flex-centered justify-center relative self-center">
                     <span class="inventory-cost inventory-cost-s flex absolute" title="Shake cost">10</span>
@@ -70,7 +75,8 @@
                     <button type="button" class="inventory-button die-roll pointer" disabled>Roll</button>
                 </div>
             </div>
-            <div class="inventory-item flex-col overflow-hidden" role="group" aria-label="D12">
+            <div class="inventory-item flex-col overflow-hidden relative" role="group" aria-label="Classic Die">
+                <button type="button" class="inventory-info flex-centered justify-center absolute" aria-label="Details">?</button>
                 <div class="inventory-name flex-centered justify-center text-center text-ellipsis">Classic Die</div>
                 <div class="inventory-icon flex-centered justify-center relative self-center">
                     <span class="inventory-cost inventory-cost-s flex absolute" title="Shake cost">10</span>

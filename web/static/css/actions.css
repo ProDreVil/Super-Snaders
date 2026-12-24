@@ -238,16 +238,39 @@
     display: none;
 }
 
-/* =========================
-        DIE CARD
-========================= */
-
 .inventory-item {
     gap: 0.35rem;
     padding: 0.35rem;
     background: var(--surface-slot);
     border: 0.1rem solid var(--border-default);
     border-radius: 0.35rem;
+}
+
+.inventory-info {
+    top: 1.75rem;
+    right: 0.2rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    aspect-ratio: 1;
+    flex: none;
+    padding: 0;
+    background: transparent;
+    color: var(--text-muted);
+    border: 0.1rem solid var(--text-muted);
+    border-radius: 50%;
+    font-family: var(--font-primary);
+    font-weight: bold;
+    font-size: 0.55rem;
+    line-height: 1;
+    cursor: help;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    opacity: 0.8;
+}
+
+.inventory-info:hover,
+.inventory-info:focus-visible {
+    color: var(--tone);
+    border-color: var(--tone);
 }
 
 /* =========================
@@ -300,7 +323,7 @@
 }
 
 /* =========================
-        DIE RESULT
+        RESULT
 ========================= */
 
 .inventory-result {
@@ -330,7 +353,7 @@
 }
 
 /* =========================
-        DIE ACTIONS
+        ACTIONS
 ========================= */
 
 .inventory-actions {
@@ -359,23 +382,19 @@
     border-color: var(--tone);
 }
 
-/* Main actions */
+.inventory-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
 
-.die-roll,
-.die-use {
+.card-use, .die-roll {
     background: var(--tone);
     color: var(--tone-text);
     border-color: var(--tone);
 }
 
-.die-roll:hover:not(:disabled),
-.die-use:hover:not(:disabled) {
+.card-use:hover:not(:disabled), .die-roll:hover:not(:disabled) {
     border-color: var(--surface-main);
-}
-
-.inventory-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
 }
 
 /* =========================
