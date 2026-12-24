@@ -13,7 +13,7 @@ Reroll <3> {1} "Amount of rerolls that can be performed."
 Replenishment <100> {10} "Refills Mana every round, excess Mana gained is converted into Cash"
 
 [SECONDARY]
-Backtrack Generation {5% | 100%} "Multiplies the amount of Backtrack you gain and inflict."
+Backtrack Generation {5%} "Reduces the amount of Backtrack you gain and increases what you inflict. Infliction uses the inverse of Backtrack Generation."
 Critical Chance {5%} "Chance to increase a Die's value with your Critical Multiplier."
 Critical Multiplier {0.25x | 1.5x} "Multiplies your dice's value and damage on critical strikes."
 Dice Cost {-5%} "Tweaks the cost for all of your dice's roll & shake cost."
