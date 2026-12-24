@@ -163,6 +163,98 @@
     text-align: end;
 }
 
+.text-center {
+    text-align: center;
+}
+
+.text-ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.underline {
+    text-decoration: underline underline;
+}
+
+.dotted {
+    text-decoration: underline dotted;
+}
+
+.dashed {
+    text-decoration: underline dashed;
+}
+
+.text-highlight {
+    font-weight: 700;
+    text-underline-offset: 0.1rem;
+    text-decoration-color: color-mix(in srgb, currentColor 75%, transparent);
+}
+
+/* =========================
+        INTERACTION
+========================= */
+
+.pointer {
+    cursor: pointer;
+}
+
+.grab {
+    cursor: grab;
+}
+
+.grabbing {
+    cursor: grabbing;
+}
+
+.no-pointer {
+    pointer-events: none;
+}
+
+.no-select {
+    user-select: none;
+}
+
+/* =========================
+        OVERFLOW
+========================= */
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-auto {
+    overflow: auto;
+}
+
+.overflow-y-auto {
+    overflow-y: auto;
+}
+
+/* =========================
+        FLEX
+========================= */
+
+.flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+.self-center {
+    align-self: center;
+}
+
+.self-end {
+    align-self: flex-end;
+}
+
+/* =========================
+        VISIBILITY
+========================= */
+
+.invisible {
+    visibility: hidden;
+}
+
 /* =========================
         PATTERN BORDER
 ========================= */
@@ -209,7 +301,7 @@
         );
     pointer-events: none;
     z-index: -1;
-        mask:
+    mask:
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
     mask-composite: exclude;
