@@ -1,10 +1,14 @@
 .shop-header {
     background-color: var(--surface-recessed);
+    border-bottom: 0.1rem dashed var(--border-default);
     margin: -0.5rem -0.5rem 1rem -0.5rem;
     padding: 0.25rem;
     font-family: var(--font-primary);
     font-size: 1rem;
 }
+
+.display-cash { color: var(--cash-color); }
+.display-sale { color: var(--discount-color); }
 
 .display-cash, .display-sale {
     margin: 0.25rem 0.75rem 0.25rem 0.75rem;

@@ -248,6 +248,158 @@
     cursor: not-allowed;
 }
 
+/* ---------- dice cards inside the Dice bubble ---------- */
+.dice-list {
+    --cols: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 7.5rem);
+    gap: 0.5rem;
+    max-height: 17rem;            /* about two rows of cards, then it scrolls */
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.dice-list::-webkit-scrollbar {
+    display: none;
+}
+
+.die-card {
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background: var(--surface-slot);
+    border: 0.1rem solid var(--border-default);
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.die-name {
+    text-align: center;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    margin: -0.35rem -0.35rem 0;
+    padding: 0.25rem;
+    background-color: var(--surface-slot);
+    border-radius: 0.25rem 0.25rem 0 0;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.die-slot {
+    height: 4rem;
+    width: 5rem;
+    aspect-ratio: 1;
+    align-self: center;
+    background: var(--surface-recessed);
+    border: 0.1rem solid var(--border-default);
+    border-radius: 0.35rem;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+.die-costs,
+.die-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+}
+
+.die-cost {
+    position: absolute;
+    bottom: 0.2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.1rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-secondary);
+}
+
+.die-cost-s { left: 0.25rem; }
+.die-cost-r { right: 0.25rem; }
+
+.die-cost b {
+    font-family: var(--font-primary);
+    font-size: 0.55rem;
+    color: var(--text-muted);
+}
+
+.die-result {
+    align-self: center;               /* don't stretch to the card width */
+    box-sizing: border-box;
+    height: 1.5rem;
+    min-width: 1.5rem;                /* same as height = circle for 1 digit */
+    padding: 0 0.35rem;                /* the sides that make it oblong */
+    border-radius: 999px;
+    border: 0.1rem solid var(--border-default);
+    background: linear-gradient(var(--surface-panel)), var(--surface-recessed);
+    transition: border-color 0.2s ease;
+}
+
+.die-result b {
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--text-muted);
+}
+
+.die-result.has-result {
+    border-color: color-mix(in srgb, var(--dice-label) 50%, transparent);
+}
+
+.die-result.has-result b {
+    color: var(--text-primary);
+}
+
+.die-btn {
+    padding: 0.2rem 0.25rem;
+    background: var(--surface-slot);
+    color: var(--text-secondary);
+    border: 0.1rem solid var(--border-default);
+    border-radius: var(--radius-panel);
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Shake: white outline on hover */
+.die-btn:hover:not(:disabled) {
+    border-color: var(--tone);
+}
+
+/* Roll is the main action of the card */
+.die-roll {
+    background: var(--tone);
+    color: var(--tone-text);
+    border-color: var(--tone);
+}
+
+/* Roll: dark outline on hover */
+.die-roll:hover:not(:disabled) {
+    border-color: var(--surface-main);
+}
+
+.die-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.die-empty {
+    padding: 0.75rem 1.5rem;
+    border: 0.1rem dashed var(--border-default);
+    border-radius: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .move-counter,
     .action-popover {

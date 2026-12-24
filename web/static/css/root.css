@@ -34,9 +34,13 @@
     --highlight-soft: rgba(233, 173, 88, 0.15);
     /* BUTTONS */
     --button-bg: #F2F0F7;
-    --button-hover: #D8D6E0;
+    --button-hover: #C4C2CE;
     --button-text: #24232C;
     --button-border: #AAA7B5;
+    --button-primary-bg: #5E4A9E;
+    --button-primary-hover: #52408C;
+    --button-primary-text: #F2F0F7;
+    --button-primary-border: #46367A;
     /* BORDERS */
     --border-default: #484650;
     --border-hover: var(--secondary-color);
@@ -74,6 +78,8 @@
     --health-color: #42c96b;
     --mana-color: #4999e8;
     --exp-color: #dbb315;
+    --cash-color: #8FD16A;
+    --discount-color: #F2DD6E;
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;
     --quirks-label: #b49ae8;

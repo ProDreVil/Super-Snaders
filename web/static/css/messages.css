@@ -75,16 +75,17 @@
 
 .chat-send {
     padding: 0.25rem 0.6rem;
-    background-color: var(--button-bg);
-    color: var(--button-text);
-    border: 0.1rem solid var(--button-border);
+    background-color: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border: 0.15rem solid var(--button-primary-border);
     border-radius: 0.4rem;
     font-family: var(--font-primary);
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .chat-send:hover {
-    background-color: var(--button-hover);
+    background-color: var(--button-primary-hover);
+    border-color: var(--border-active);
 }

@@ -267,6 +267,76 @@ document.fonts.ready.then(updateInventoryLabels);
             }
         }
 
+        /* ----- fill the Dice bubble: one card per equipped die -----
+        dice: [{ id, label, shakeCost, rollCost, canShake, canRoll }, ...]
+        handlers: { onShake(die), onRoll(die) } */
+        function renderDice(containerId, dice, handlers) {
+            const box = document.getElementById(containerId);
+            box.replaceChildren();
+            box.style.setProperty('--cols', Math.max(1, Math.min(dice.length, 3)));
+
+            if (!dice.length) {
+                const empty = document.createElement('div');
+                empty.className = 'die-empty';
+                empty.textContent = 'No dice equipped';
+                box.appendChild(empty);
+            }
+
+            const cost = (letter, title, value) => {
+                const el = document.createElement('span');
+                el.className = 'die-cost';
+                el.title = title;
+                const b = document.createElement('b');
+                b.textContent = letter;
+                el.append(b, String(value));
+                return el;
+            };
+
+            const button = (text, className, disabled, onClick) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = className;
+                btn.textContent = text;
+                btn.disabled = disabled;
+                btn.addEventListener('click', onClick);
+                return btn;
+            };
+
+            dice.forEach(die => {
+                const card = document.createElement('div');
+                card.className = 'die-card';
+                card.setAttribute('role', 'group');
+                card.setAttribute('aria-label', die.label);
+
+                const slot = document.createElement('div');
+                slot.className = 'die-slot';
+                slot.textContent = die.label;          // swap for the die's art or face later
+
+                const costs = document.createElement('div');
+                costs.className = 'die-costs';
+                costs.append(cost('S', 'Shake cost', die.shakeCost), cost('R', 'Roll cost', die.rollCost));
+
+                const actions = document.createElement('div');
+                actions.className = 'die-actions';
+                actions.append(
+                    // Shake keeps the bubble open so you can shake again or roll
+                    button('Shake', 'die-btn', die.canShake === false, () => handlers.onShake(die)),
+                    // Roll uses the die and closes the bubble
+                    button('Roll', 'die-btn die-roll', die.canRoll === false, () => {
+                        handlers.onRoll(die);
+                        closeAll(null);
+                    })
+                );
+
+                card.append(slot, costs, actions);
+                box.appendChild(card);
+            });
+
+            // if the bubble is open, its size may have changed: re-center the tail and keep it in the window
+            const diceBtn = panel.querySelector('[data-pop="dice"]');
+            if (diceBtn.classList.contains('is-open')) positionPopover(diceBtn);
+        }
+
         /* ----- dragging (the counter is the handle) ----- */
         counter.addEventListener('pointerdown', e => {
             if (e.button !== 0) return;
@@ -329,3 +399,5 @@ document.fonts.ready.then(updateInventoryLabels);
         init();
     }
 })();
+
+window.actionsPanel = { setMoveCount, renderSlots, renderDice };

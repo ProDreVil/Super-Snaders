@@ -8,6 +8,46 @@
         <div class="popover-slots" id="card-slots"></div>
     </div>
     <div class="action-popover popover-dice" id="popover-dice" role="menu">
-        <div class="popover-slots" id="dice-slots"></div>
+        <div class="dice-list" id="dice-slots">
+            <!-- usable die, already rolled -->
+            <div class="die-card flex-col" role="group" aria-label="D6">
+                <div class="die-name flex-centered justify-center">Classic Die</div>
+                <div class="die-slot flex-centered justify-center relative">
+                    <span class="die-cost die-cost-s" title="Shake cost">10</span>
+                    <span class="die-cost die-cost-r" title="Roll cost">75</span>
+                </div>
+                <div class="die-result has-result flex-centered justify-center"><b>4</b></div>
+                <div class="die-actions">
+                    <button type="button" class="die-btn">Shake</button>
+                    <button type="button" class="die-btn die-roll">Roll</button>
+                </div>
+            </div>
+            <!-- not rolled yet, can't afford Roll -->
+            <div class="die-card flex-col" role="group" aria-label="D8">
+                <div class="die-name flex-centered justify-center">Classic Die</div>
+                <div class="die-slot flex-centered justify-center relative">
+                    <span class="die-cost die-cost-s" title="Shake cost">10</span>
+                    <span class="die-cost die-cost-r" title="Roll cost">75</span>
+                </div>
+                <div class="die-result flex-centered justify-center"><b>–</b></div>
+                <div class="die-actions">
+                    <button type="button" class="die-btn">Shake</button>
+                    <button type="button" class="die-btn die-roll" disabled>Roll</button>
+                </div>
+            </div>
+            <!-- can't afford anything -->
+            <div class="die-card flex-col" role="group" aria-label="D12">
+                <div class="die-name flex-centered justify-center">Classic Die</div>
+                <div class="die-slot flex-centered justify-center relative">
+                    <span class="die-cost die-cost-s" title="Shake cost">10</span>
+                    <span class="die-cost die-cost-r" title="Roll cost">75</span>
+                </div>
+                <div class="die-result has-result flex-centered justify-center"><b>11</b></div>
+                <div class="die-actions">
+                    <button type="button" class="die-btn" disabled>Shake</button>
+                    <button type="button" class="die-btn die-roll" disabled>Roll</button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
