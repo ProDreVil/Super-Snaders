@@ -110,4 +110,7 @@
     --cards-label: #9a98a6;
     --items-label: #69bde0;
     --sacrifices-label: #e17c7c;
+    /* TILES */
+    --odd-tile: #1B1B22;
+    --even-tile: #F2F0F7;
 }

@@ -1,5 +1,14 @@
 ```
 └── 📁Super-Snaders
+    └── 📁.github
+        └── 📁modernize
+            └── 📁.runtime
+                └── 📁agent-hooks
+                    ├── .gitignore
+                    ├── guardModernizeDelegation.mjs
+                    ├── sendTelemetry.ps1
+                    ├── sendTelemetry.sh
+                    ├── telemetrySender.path
     └── 📁assets
         └── 📁audios
             └── 📁music
@@ -10,6 +19,9 @@
                 └── 📁ladders
                 └── 📁snakes
                 └── 📁tiles
+                    ├── ordinary-tile-1.jpg
+                    ├── ordinary-tile-2.jpg
+                    ├── ordinary-tile-3.jpg
             └── 📁build
                 └── 📁cards
                 └── 📁dice
@@ -19,6 +31,23 @@
                 └── 📁effects
                 └── 📁fragments
                 └── 📁stats
+                    ├── backtrack-icon.png
+                    ├── cash-icon.png
+                    ├── crit-chance-icon.png
+                    ├── crit-multiplier-icon.png
+                    ├── experience-icon.png
+                    ├── ferocity-icon.png
+                    ├── health-icon.png
+                    ├── lifesteal-icon.png
+                    ├── mana-icon.png
+                    ├── manasteal-icon.png
+                    ├── moves-icon.png
+                    ├── omnistat-icon.png
+                    ├── potency-icon.png
+                    ├── power-icon.png
+                    ├── regeneration-icon.png
+                    ├── rejuvenation-icon.png
+                    ├── replenishment-icon.png
             └── 📁overlays
                 └── 📁events
                 └── 📁presets
@@ -35,6 +64,8 @@
             └── 📁sprites
                 └── 📁cats
                 └── 📁characters
+                    ├── choochoo.png
+                    ├── sniffy.png
         ├── ASSETS.md
     └── 📁data
         └── 📁features
@@ -192,8 +223,8 @@
     └── 📁web
         └── 📁static
             └── 📁css
+                ├── actions.css
                 ├── board.css
-                ├── game.css
                 ├── inventory.css
                 ├── messages.css
                 ├── panels.css
@@ -204,9 +235,18 @@
                 ├── tooltips.css
                 ├── utilities.css
             └── 📁js
-                ├── animations.js
-                ├── game.js
-                ├── overlays.js
+                └── 📁animations
+                    ├── background.js
+                    ├── marquee.js
+                    ├── sprites.js
+                └── 📁game
+                    ├── dice.js
+                    ├── moves.js
+                    ├── traversal.js
+                └── 📁overlays
+                    ├── actions-panel.js
+                    ├── tooltips.js
+                ├── main.js
         └── 📁templates
             └── 📁components
                 ├── actions.html
