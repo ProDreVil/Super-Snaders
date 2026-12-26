@@ -5,8 +5,13 @@
                 <div class="board-row">
                     {% for col in range(10) %}
                         {% set tile = row * 10 + (9 - col if row % 2 else col) + 1 %}
-                        <div class="board-tile flex-end relative {{ 'odd' if tile % 2 else 'even' }}">
-                            {{ tile }}
+                        <div id="tile-{{ tile }}" class="board-tile flex-end relative {{ 'odd' if tile % 2 else 'even' }}">
+                            <span class="tile-number">{{ tile }}</span>
+                            {% if tile == 1 %}
+                                <div class="player-sprite flex-centered justify-center absolute" id="player-1">
+                                    <img src="../../../assets/images/sprites/characters/sniffy.png" alt="Player">
+                                </div>
+                            {% endif %}
                         </div>
                     {% endfor %}
                 </div>

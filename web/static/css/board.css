@@ -91,6 +91,23 @@
     color: #1B1B22;
 }
 
+.tile-number {
+    z-index: 2;
+}
+
+.player-sprite {
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.player-sprite img { /* NOTICE: I need to adjust this soon, I don't like hardcoding sniffy */
+    width: 125%;
+    height: 125%;
+    margin: 0 0 -0.5rem -0.75rem; /* This one */
+    object-fit: contain;
+}
+
 /* NEEDED FUNCTION SOON */
 
 /* .board-tile.texture-1 {
