@@ -83,12 +83,18 @@
     --mana-color: #4999e8;
     --replenishment-color: #72b4f0;
     --manasteal-color: #3a7bd0;
+    /* PROGRESS STATS */
+    --exp-color: #dbb315;
+    --level-color: #dbb315;
     /* MONEY STATS */
     --cash-color: #8fd16a;
+    --economy-color: #94cf6a;
     --discount-color: #f2dd6e;
     /* MOVEMENT STATS */
     --moves-color: #9875e8;
     --backtrack-color: #e4515f;
+    --moves-multiplier-color: #7d5bd0;
+    --hoppies-color: #b49ae8;
     /* OFFENSE STATS */
     --power-color: #f0883e;
     --ferocity-color: #b8693a;
@@ -100,7 +106,6 @@
     --dodge-color: #aabfd6;
     --thorns-color: #b08e8a;
     /* HYBRID STATS */
-    --exp-color: #dbb315;
     --regeneration-color: #55c6df;
     --potency-color: #9cd7e8;
     /* LABEL */
