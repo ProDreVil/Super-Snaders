@@ -7,7 +7,7 @@
 
 .resource-stats {
     padding: 0.5rem;
-    gap: 0.25rem;
+    gap: 0.35rem;
     margin: -0.5rem -0.5rem 0.25rem -0.5rem;
 }
 
@@ -25,8 +25,7 @@
 }
 
 .stat-icon {
-    aspect-ratio: 1;
-    flex-shrink: 0;
+    width: 1.15rem;
 }
 
 .stat-bar {
@@ -35,7 +34,6 @@
     border: 0.1rem solid var(--border-transparent);
     border-radius: 1rem;
     overflow: hidden;
-    margin-top: 0.2rem;
 }
 
 .stat-progress {

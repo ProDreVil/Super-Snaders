@@ -45,7 +45,7 @@
     --border-default: #484650;
     --border-hover: var(--secondary-color);
     --border-active: var(--primary-color);
-    --border-transparent: rgba(0, 0, 0, 0.9);
+    --border-transparent: rgba(0, 0, 0, 0.75);
     /* STRIPE */
     --pattern-stripe-light: gray;
     --pattern-stripe-dark: darkgray;
@@ -74,12 +74,23 @@
         rgba(0, 0, 0, 0.15) 65%,
         rgba(0, 0, 0, 0.3) 100%
     );
-    /* RESOURCES & LABELS */
+    /* STATS */
     --health-color: #42c96b;
     --mana-color: #4999e8;
     --exp-color: #dbb315;
-    --cash-color: #8FD16A;
-    --discount-color: #F2DD6E;
+    --shield-color: #e3e8f0;
+    --cash-color: #8fd16a;
+    --power-color: #f0883e;
+    --moves-color: #9875e8;
+    --backtrack-color: #e4515f;
+    --discount-color: #f2dd6e;
+    --rejuvenation-color: #6fdc8c;
+    --lifesteal-icon: #2fa458;
+    --replenishment-color: #72b4f0;
+    --manasteal-color: #3a7bd0;
+    --regeneration-color: #55c6df;
+    --potency-color: #9cd7e8;
+    /* LABEL */
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;
     --quirks-label: #b49ae8;
