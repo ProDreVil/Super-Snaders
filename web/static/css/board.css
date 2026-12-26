@@ -70,33 +70,45 @@
 }
 
 .tile-number {
-    z-index: 2;
+    z-index: 5;
+}
+
+.player-layer {
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
 }
 
 .player-sprite {
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
+    width: 11%;
+    aspect-ratio: 1;
+    visibility: hidden;
+    transform: translate(-50%, -50%);
+    transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.player-sprite img { /* NOTICE: I need to adjust this soon, I don't like hardcoding sniffy */
-    width: 125%;
-    height: 125%;
-    margin: 0 0 -0.5rem -0.75rem; /* This one */
+.player-sprite.positioned {
+    visibility: visible;
+}
+
+.player-sprite img {
     object-fit: contain;
+    margin: 0 0 -0.5rem -0.75rem; /* This one */
 }
 
 @keyframes sprite-shift {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    25% { transform: translate(-3px, -4px) rotate(-4deg); }
-    55% { transform: translate(3px, 2px) rotate(4deg); }
-    75% { transform: translate(-1px, 1px) rotate(-2deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(-8deg); }
+    55%  { transform: rotate(8deg); }
+    75%  { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
 }
 
-.player-sprite.animate {
-    animation: sprite-shift 0.2s ease-in-out;
+.player-rotation.animate {
+    animation: sprite-shift 0.4s ease-in-out;
 }
+
+
 /* NEEDED FUNCTION SOON */
 
 /* .board-tile.texture-1 {

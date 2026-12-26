@@ -1,21 +1,21 @@
 <section class="board-container container-panel solid-border w-auto flex-col flex-1">
     <div class="board-scroll relative flex-1">
-        <div class="board-grid flex h-full flex-1">
+        <div class="board-grid flex h-full flex-1 relative">
             {% for row in range(10) %}
                 <div class="board-row">
                     {% for col in range(10) %}
                         {% set tile = row * 10 + (9 - col if row % 2 else col) + 1 %}
                         <div id="tile-{{ tile }}" class="board-tile flex-end relative {{ 'odd' if tile % 2 else 'even' }}">
                             <span class="tile-number">{{ tile }}</span>
-                            {% if tile == 1 %}
-                                <div class="player-sprite flex-centered justify-center absolute" id="player-1">
-                                    <img src="../../../assets/images/sprites/characters/sniffy.png" alt="Player">
-                                </div>
-                            {% endif %}
                         </div>
                     {% endfor %}
                 </div>
             {% endfor %}
+            <div class="player-layer absolute" id="player-layer">
+                <div class="player-sprite flex-centered justify-center absolute" id="player-1">
+                    <img src="../../../assets/images/sprites/characters/sniffy.png" class="player-rotation w-full h-full" alt="Player">
+                </div>
+            </div>
         </div>
     </div>
 </section>
