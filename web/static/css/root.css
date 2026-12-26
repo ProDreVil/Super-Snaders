@@ -74,20 +74,33 @@
         rgba(0, 0, 0, 0.15) 65%,
         rgba(0, 0, 0, 0.3) 100%
     );
-    /* STATS */
+    /* VITALITY STATS */
     --health-color: #42c96b;
-    --mana-color: #4999e8;
-    --exp-color: #dbb315;
     --shield-color: #e3e8f0;
-    --cash-color: #8fd16a;
-    --power-color: #f0883e;
-    --moves-color: #9875e8;
-    --backtrack-color: #e4515f;
-    --discount-color: #f2dd6e;
     --rejuvenation-color: #6fdc8c;
     --lifesteal-icon: #2fa458;
+    /* MANAFLOW STATS */
+    --mana-color: #4999e8;
     --replenishment-color: #72b4f0;
     --manasteal-color: #3a7bd0;
+    /* MONEY STATS */
+    --cash-color: #8fd16a;
+    --discount-color: #f2dd6e;
+    /* MOVEMENT STATS */
+    --moves-color: #9875e8;
+    --backtrack-color: #e4515f;
+    /* OFFENSE STATS */
+    --power-color: #f0883e;
+    --ferocity-color: #b8693a;
+    --critical-chance-color: #f89c4a;
+    --critical-multiplier-color: #d9582f;
+    /* DEFENSE STATS */
+    --resistance-color: #86a0bf;
+    --toughness-color: #6a82a1;
+    --dodge-color: #aabfd6;
+    --thorns-color: #b08e8a;
+    /* HYBRID STATS */
+    --exp-color: #dbb315;
     --regeneration-color: #55c6df;
     --potency-color: #9cd7e8;
     /* LABEL */

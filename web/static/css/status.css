@@ -1,6 +1,6 @@
 .stat {
     display: grid;
-    grid-template-columns: 1rem minmax(0, 1fr) 5rem;
+    grid-template-columns: 1.15rem minmax(0, 1fr) 5rem;
     align-items: center;
     gap: 0.5rem;
 }
@@ -26,6 +26,10 @@
 
 .stat-icon {
     width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+    aspect-ratio: 1;
+    object-fit: contain;
 }
 
 .stat-bar {
@@ -51,6 +55,22 @@
     color: var(--stat-color);
 }
 
+.quick-access-stat:nth-child(1) .stat-value {
+    color: var(--cash-color);
+}
+
+.quick-access-stat:nth-child(2) .stat-value {
+    color: var(--power-color);
+}
+
+.quick-access-stat:nth-child(3) .stat-value {
+    color: var(--moves-color);
+}
+
+.quick-access-stat:nth-child(4) .stat-value {
+    color: var(--backtrack-color);
+}
+
 .important-stats {
     justify-content: space-between;
     gap: 0.5rem;
@@ -65,7 +85,12 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
     font-size: 0.8rem;
-    /* margin: 0.5rem; */
+    max-height: 8rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
 }
 
 .unlocked-stat {
