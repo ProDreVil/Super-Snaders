@@ -84,8 +84,8 @@
     --replenishment-color: #72b4f0;
     --manasteal-color: #3a7bd0;
     /* PROGRESS STATS */
-    --exp-color: #dbb315;
-    --level-color: #dbb315;
+    --exp-color: #fcd116;
+    --level-color: #f5b82e;
     /* MONEY STATS */
     --cash-color: #8fd16a;
     --economy-color: #94cf6a;
@@ -94,7 +94,9 @@
     --moves-color: #9875e8;
     --backtrack-color: #e4515f;
     --moves-multiplier-color: #7d5bd0;
+    --backtrack-generation-color: #f0747f;
     --hoppies-color: #b49ae8;
+    --die-cost-color: #a6c94a;
     /* OFFENSE STATS */
     --power-color: #f0883e;
     --ferocity-color: #b8693a;
@@ -108,6 +110,10 @@
     /* HYBRID STATS */
     --regeneration-color: #55c6df;
     --potency-color: #9cd7e8;
+    /* ESOTERIC STATS */
+    --luck-color: #22c0a8;
+    --reroll-color: #b8b4d0;
+    --mastery-color: #a064e0;
     /* LABEL */
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;

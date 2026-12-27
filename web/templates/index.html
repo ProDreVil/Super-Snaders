@@ -18,28 +18,22 @@
 </head>
 <body class="pattern-checkers">
     <header class="header"></header>
-
     <main class="game-layout">
-
         <div class="left-panel flex-col">
             {% include "components/status.html" %}
             {% include "components/inventory.html" %}
             </aside>
         </div>
-
         <div class="middle-panel flex-col">
             {% include "components/board.html" %}
             {% include "components/actions.html" %}
         </div>
-
         <div class="right-panel flex-col">
             {% include "components/messages.html" %}
             {% include "components/shop.html" %}
             </aside>
         </div>
-        
     </main>
-
     <script src="{{ url_for('static', filename='js/animations/background.js') }}"></script>
     <script src="{{ url_for('static', filename='js/animations/marquee.js') }}"></script>
     <script src="{{ url_for('static', filename='js/animations/sprites.js') }}"></script>
