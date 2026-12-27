@@ -2,12 +2,22 @@ from game.actions import execute_action, has_valid_actions, turn_action
 from game.board import move_player
 from game.log import system_message
 from mechanics.stats.stats import recover_stamina
+from mechanics.stats.stats import replenish_mana
 
 def winner():
     pass
 
 def death():
     pass
+
+def turn_start(current_player, game_state):
+    stats = game_state["players"][current_player]["stats"]
+    replenish_mana(game_state, current_player)
+    hoppies = stats["Hoppies"]["value"]
+    multiplier = stats["Moves Multiplier"]["value"]
+    bonus_moves = hoppies * multiplier
+    stats["Moves"]["value"] += bonus_moves
+    system_message(f"{current_player} gained {bonus_moves} Moves from Hoppies.", "MOVES")
 
 def process_turn(current_player, game_state, action_selector, is_bot=False):
     player_state = game_state["players"][current_player]

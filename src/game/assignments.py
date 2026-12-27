@@ -12,7 +12,9 @@ def assign_players(player_list, player_stats):
         players[player] = {
             "stats": player_stats[player],
             "dice": create_dice_state(dice_definition, len(player_list)),
-            "position": 1
+            "position": 1,
+            "stored_dice_results": [],
+            "move_counter": 0
         }
     return players
 
@@ -31,12 +33,20 @@ def assign_turn_order(player_count):
 
 def define_stats(player_list):
     primary_stats = load_stats("PRIMARY")
+    variables = {"player_count": len(player_list)}
     player_stats = {}
     for player in player_list:
         player_stats[player] = {}
         for name, stat in primary_stats.items():
-            value = parse_stat_value(stat["value"], {"player_count": len(player_list)})
-            player_stats[player][name] = {"value": value, "point_value": stat["point_value"]}
+            player_stats[player][name] = {
+                "value": parse_stat_value(stat["initial_value"], variables),
+                "point_value": parse_stat_value(stat["point_value"]),
+                "default_value": (
+                    parse_stat_value(stat["default_value"])
+                    if stat["default_value"] is not None
+                    else None
+                )
+            }
     return player_stats
 
 def create_game_state(player_count):

@@ -31,13 +31,21 @@ def load_stats(stat_type):
         if current_section != stat_type:
             continue
         name = line.split("<", 1)[0].split("{", 1)[0].strip()
-        value = None
+        initial_value = None
         point_value = None
+        default_value = None
         if "<" in line and ">" in line:
-            value = line.split("<", 1)[1].split(">", 1)[0].strip()
+            initial_value = line.split("<", 1)[1].split(">", 1)[0].strip()
         if "{" in line and "}" in line:
-            point_value = line.split("{", 1)[1].split("}", 1)[0].strip()
-        stats[name] = {"value": value, "point_value": point_value}
+            values = line.split("{", 1)[1].split("}", 1)[0].split("|")
+            point_value = values[0].strip()
+            if len(values) > 1:
+                default_value = values[1].strip()
+        stats[name] = {
+            "initial_value": initial_value,
+            "point_value": point_value,
+            "default_value": default_value
+        }
     return stats
 
 def calculate_expression(expression, variables):
@@ -81,10 +89,16 @@ def parse_stat_value(value, variables=None):
     if "`" in value and variables is not None:
         expression = value.replace("`", "")
         return calculate_expression(expression, variables)
-    try:
-        return int(value)
-    except ValueError:
-        return value
+    match = re.fullmatch(r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([xX%]?)\s*", value)
+    if match:
+        number = float(match.group(1))
+        suffix = match.group(2)
+        if suffix == "%":
+            number /= 100
+        if suffix.lower() == "x":
+            return number
+        return int(number) if number.is_integer() else number
+    return value
 
 def load_dice_definitions():
     lines = load_txt("data/features/dice.txt")

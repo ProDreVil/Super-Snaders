@@ -25,29 +25,53 @@
             └── 📁build
                 └── 📁cards
                 └── 📁dice
+                    ├── 1-pip.png
+                    ├── 2-pip.png
+                    ├── 3-pip.png
+                    ├── 4-pip.png
+                    ├── 5-pip.png
+                    ├── 6-pip.png
+                    ├── classic-dice-cube.png
+                    ├── classic-dice-flat.png
                 └── 📁items
                 └── 📁modifiers
             └── 📁emblems
                 └── 📁effects
                 └── 📁fragments
                 └── 📁stats
+                    ├── backtrack-generation-icon.png
                     ├── backtrack-icon.png
                     ├── cash-icon.png
                     ├── crit-chance-icon.png
                     ├── crit-multiplier-icon.png
+                    ├── dice-cost-icon.png
+                    ├── discount-icon.png
+                    ├── dodge-icon.png
+                    ├── economy-icon.png
                     ├── experience-icon.png
                     ├── ferocity-icon.png
                     ├── health-icon.png
+                    ├── hoppies-icon.png
+                    ├── level-icon.png
                     ├── lifesteal-icon.png
+                    ├── lives-icon.png
+                    ├── luck-icon.png
                     ├── mana-icon.png
                     ├── manasteal-icon.png
+                    ├── mastery-icon.png
                     ├── moves-icon.png
+                    ├── moves-multiplier-icon.png
                     ├── omnistat-icon.png
                     ├── potency-icon.png
                     ├── power-icon.png
                     ├── regeneration-icon.png
                     ├── rejuvenation-icon.png
                     ├── replenishment-icon.png
+                    ├── reroll-icon.png
+                    ├── resistance-icon.png
+                    ├── shield-icon.png
+                    ├── thorns-icon.png
+                    ├── toughness-icon.png
             └── 📁overlays
                 └── 📁events
                 └── 📁presets
@@ -244,7 +268,7 @@
                     ├── moves.js
                     ├── traversal.js
                 └── 📁overlays
-                    ├── actions-panel.js
+                    ├── actions.js
                     ├── tooltips.js
                 ├── main.js
         └── 📁templates
