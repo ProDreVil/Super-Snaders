@@ -1,6 +1,6 @@
 from game.log import *
 from mechanics.dice.dice import use_dice
-from utils.config import MAX_PLAYERS, ROLL_STAMINA_COST, SHAKE_STAMINA_COST
+from utils.config import MAX_PLAYERS
 
 def input_players():
     while True:
@@ -20,9 +20,8 @@ def turn_action(current_player, game_state):
     dice = player["dice"]
     stats = player["stats"]
     mana = stats["Mana"]["value"]["current"]
-    stamina = dice["stamina"]["current"]
-    can_roll = mana >= dice["roll_cost"] and stamina >= ROLL_STAMINA_COST
-    can_shake = mana >= dice["shake_cost"] + dice["roll_cost"] and stamina >= SHAKE_STAMINA_COST + ROLL_STAMINA_COST
+    can_roll = mana >= dice["roll_cost"]
+    can_shake = mana >= dice["shake_cost"] + dice["roll_cost"]
     display_action_menu(can_roll, can_shake)
     valid_choices = ["3", "4"]
     if can_roll:
@@ -41,8 +40,8 @@ def has_valid_actions(current_player, game_state):
     stats = player["stats"]
     mana = stats["Mana"]["value"]["current"]
     stamina = dice["stamina"]["current"]
-    can_roll = mana >= dice["roll_cost"] and stamina >= ROLL_STAMINA_COST
-    can_shake = mana >= dice["shake_cost"] + dice["roll_cost"] and stamina >= SHAKE_STAMINA_COST + ROLL_STAMINA_COST
+    can_roll = mana >= dice["roll_cost"]
+    can_shake = mana >= dice["shake_cost"] + dice["roll_cost"]
     return can_roll or can_shake
 
 def execute_action(current_player, action, game_state):
@@ -84,8 +83,8 @@ def shake_dice(dice_state, current_player, game_state):
     if top_face is None:
         system_message(
             f"{current_player}'s Shake Dice action failed. "
-            f"Mana: {game_state['players'][current_player]['stats']['Mana']['value']['current']}; "
-            f"Stamina: {dice_state['stamina']['current']}.", "DEBUG"
+            f"Mana: {game_state['players'][current_player]['stats']['Mana']['value']['current']}.",
+            "DEBUG"
         )
         return None
     system_message(

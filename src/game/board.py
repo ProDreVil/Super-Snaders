@@ -27,6 +27,32 @@ def randomize_board(board_size):
 def detect_position(position, movement, board_size):
     return min(position + movement, board_size)
 
+def calculate_traversal_path(position, movement, board_size):
+    destination = detect_position(position, movement, board_size)
+    return list(range(position + 1, destination + 1))
+
+def traverse_player(current_player, movement, game_state):
+    player_state = game_state["players"][current_player]
+    old_position = player_state["position"]
+    board_size = game_state["board_size"]
+    path = calculate_traversal_path(old_position, movement, board_size)
+    if not path:
+        return {
+            "path": [],
+            "start": old_position,
+            "destination": old_position,
+            "won": old_position >= board_size
+        }
+    destination = path[-1]
+    player_state["position"] = destination
+    system_message(f"{current_player} traversed from tile {old_position} to tile {destination}.", "MOVEMENT")
+    return {
+        "path": path,
+        "start": old_position,
+        "destination": destination,
+        "won": destination >= board_size
+    }
+
 def move_player(current_player, movement, game_state):
     player_state = game_state["players"][current_player]
     old_position = player_state["position"]

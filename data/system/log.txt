@@ -194,3 +194,12 @@
 (2026-10-26 22:44:58) [STAMINA] Player 2 recovered Stamina: 9/9.
 (2026-10-26 22:44:58) [STAMINA] Player 3 recovered Stamina: 8/9.
 (2026-10-26 22:44:58) [STAMINA] Player 1 recovered Stamina: 9/9.
+(2026-12-27 23:40:15) [INFO] Turn order: Player 1 -> Player 2
+(2026-12-27 23:40:15) [DICE] Player 1 spent 75 MP to roll the Classic Dice.
+(2026-12-27 23:40:15) [DICE] Player 1's remaining Mana: 25/100 MP.
+(2026-12-27 23:40:16) [INFO] Turn order: Player 1 -> Player 2
+(2026-12-27 23:40:16) [DICE] Player 1 spent 75 MP to roll the Classic Dice.
+(2026-12-27 23:40:16) [DICE] Player 1's remaining Mana: 25/100 MP.
+(2026-12-27 23:40:44) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-27 23:40:44) [DICE] Player 2 spent 75 MP to roll the Classic Dice.
+(2026-12-27 23:40:44) [DICE] Player 2's remaining Mana: 25/100 MP.

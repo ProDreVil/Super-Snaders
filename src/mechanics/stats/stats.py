@@ -40,8 +40,3 @@ def spend_mana(game_state, current_player, amount, reserve=0):
         return False
     mana["current"] -= amount
     return True
-
-def recover_stamina(dice_state):
-    stamina = dice_state["stamina"]
-    stamina["current"] = min(stamina["current"] + dice_state["recovery"], stamina["maximum"])
-    return stamina["current"]
