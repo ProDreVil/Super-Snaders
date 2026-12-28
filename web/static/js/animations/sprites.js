@@ -34,53 +34,106 @@ function positionSprite(playerId, tileNumber) {
     sprite.classList.add("positioned");
 }
 
-positionSprite("player-1", 1);
-
-document.querySelector(".action-go").addEventListener("click", () => {
-    moveSprite("player-1");
+document.querySelectorAll(".player-sprite").forEach(sprite => {
+    positionSprite(sprite.id, 1);
 });
 
 
 // SPRITE TRAVERSAL
 
+function waitForTransition(element, properties) {
+    return new Promise(resolve => {
+        const pending = new Set(properties);
+
+        function onTransitionEnd(event) {
+            if (event.target !== element) return;
+
+            pending.delete(event.propertyName);
+
+            if (pending.size === 0) {
+                element.removeEventListener("transitionend", onTransitionEnd);
+                resolve();
+            }
+        }
+
+        if (pending.size === 0) {
+            resolve();
+            return;
+        }
+
+        element.addEventListener("transitionend", onTransitionEnd);
+    });
+}
+
 let currentTile = 1;
 let isMoving = false;
 
-async function moveSprite(playerId) {
-    if (isMoving || currentTile >= 100) return;
+async function moveSprite(playerId, path) {
+    if (isMoving || !Array.isArray(path) || path.length === 0) return;
 
     const sprite = document.getElementById(playerId);
-    const rotation = sprite.querySelector(".player-rotation");
+    const rotation = sprite?.querySelector(".player-rotation");
     const layer = document.getElementById("player-layer");
 
-    const nextTile = currentTile + 1;
-    const tile = document.getElementById(`tile-${nextTile}`);
-
-    if (!sprite || !rotation || !tile || !layer) return;
+    if (!sprite || !rotation || !layer) return;
 
     isMoving = true;
 
-    const tileRect = tile.getBoundingClientRect();
-    const layerRect = layer.getBoundingClientRect();
+    const maxDuration = 400;
+    const minDuration = 100;
+    const acceleration = 0.18;
 
-    const x = tileRect.left + tileRect.width / 2 - layerRect.left;
-    const y = tileRect.top + tileRect.height / 2 - layerRect.top;
+    for (let i = 0; i < path.length; i++) {
+        const nextTile = path[i];
+        const tile = document.getElementById(`tile-${nextTile}`);
 
-    rotation.classList.remove("animate");
-    void rotation.offsetWidth;
-    rotation.classList.add("animate");
+        if (!tile) break;
 
-    sprite.addEventListener("transitionend", function onMoveEnd(e) {
-        if (e.propertyName !== "left" && e.propertyName !== "top") return;
+        const duration = minDuration +
+            (maxDuration - minDuration) * Math.exp(-acceleration * i);
 
-        sprite.removeEventListener("transitionend", onMoveEnd);
+        const tileRect = tile.getBoundingClientRect();
+        const layerRect = layer.getBoundingClientRect();
 
-        currentTile = nextTile;
-        isMoving = false;
+        const x = tileRect.left + tileRect.width / 2 - layerRect.left;
+        const y = tileRect.top + tileRect.height / 2 - layerRect.top;
+
+        sprite.style.transitionDuration = `${duration}ms`;
+        rotation.style.animationDuration = `${duration}ms`;
 
         rotation.classList.remove("animate");
-    });
+        void rotation.offsetWidth;
+        rotation.classList.add("animate");
 
-    sprite.style.left = `${x}px`;
-    sprite.style.top = `${y}px`;
+        const properties = [];
+
+        if (sprite.style.left !== `${x}px`) properties.push("left");
+        if (sprite.style.top !== `${y}px`) properties.push("top");
+
+        const animation = sprite.animate(
+            [
+                { left: sprite.style.left, top: sprite.style.top },
+                { left: `${x}px`, top: `${y}px` }
+            ],
+            {
+                duration: duration,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "forwards"
+            }
+        );
+
+        await animation.finished;
+
+        sprite.style.left = `${x}px`;
+        sprite.style.top = `${y}px`;
+
+        animation.cancel();
+
+        currentTile = nextTile;
+        rotation.classList.remove("animate");
+    }
+
+    isMoving = false;
 }
+
+moveSprite("player-1", [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);

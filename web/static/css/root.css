@@ -4,6 +4,7 @@
     /* FONT */
     --font-primary: 'Baloo 2', sans-serif;
     --font-secondary: 'Nunito', sans-serif;
+    --font-tertiary: 'Consolas', 'Courier New', monospace;
     /* TEXT */
     --text-primary: #F2F0F7;
     --text-secondary: #C6C3CE;
@@ -114,6 +115,17 @@
     --luck-color: #22c0a8;
     --reroll-color: #b8b4d0;
     --mastery-color: #a064e0;
+    /* COMMON DICE */
+    --die-classic-body: #f3eee2;
+    --die-classic-pip: #3a3945;
+    --die-casino-body: #d9484f;
+    --die-casino-pip: #fbf3f1;
+    --die-golden-body: #e8b02e;
+    --die-golden-pip: #4a3410;
+    --die-shadow-body: #34333d;
+    --die-shadow-pip: #f2f0f7;
+    --die-lucky-body: #3da35d;
+    --die-lucky-pip: #ffd84a;
     /* LABEL */
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;

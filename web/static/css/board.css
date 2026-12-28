@@ -80,20 +80,33 @@
 }
 
 .player-sprite {
-    width: 11%;
+    width: 9.5%;
     aspect-ratio: 1;
     visibility: hidden;
     transform: translate(-50%, -50%);
     transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.player-sprite.positioned {
-    visibility: visible;
-}
+.player-sprite.positioned { visibility: visible; }
 
 .player-sprite img {
     object-fit: contain;
-    margin: 0 0 -0.5rem -0.75rem; /* This one */
+}
+
+.player-sprite.sniffy img {
+    filter:
+        drop-shadow(1px 0 0.5px #3498DB)
+        drop-shadow(-1px 0 0.5px #3498DB)
+        drop-shadow(0 1px 0.5px #3498DB)
+        drop-shadow(0 -1px 0.5px #3498DB);
+}
+
+.player-sprite.choo-choo img {
+    filter:
+        drop-shadow(1px 0 0.5px #F39C12)
+        drop-shadow(-1px 0 0.5px #F39C12)
+        drop-shadow(0 1px 0.5px #F39C12)
+        drop-shadow(0 -1px 0.5px #F39C12);
 }
 
 @keyframes sprite-shift {

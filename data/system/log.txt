@@ -203,3 +203,14 @@
 (2026-12-27 23:40:44) [INFO] Turn order: Player 2 -> Player 1
 (2026-12-27 23:40:44) [DICE] Player 2 spent 75 MP to roll the Classic Dice.
 (2026-12-27 23:40:44) [DICE] Player 2's remaining Mana: 25/100 MP.
+(2026-12-28 09:10:06) [MOVEMENT] Player 1 traversed from tile 1 to tile 4.
+(2026-12-28 09:10:23) [MOVEMENT] Player 1 traversed from tile 1 to tile 4.
+(2026-12-28 09:11:07) [MOVEMENT] Player 1 traversed from tile 98 to tile 100.
+(2026-12-28 09:37:59) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-28 09:37:59) [INFO] Board size: 200 tiles.
+(2026-12-28 09:38:22) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-28 09:38:22) [INFO] Board size: 200 tiles.
+(2026-12-28 09:40:15) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-28 09:40:15) [INFO] Board size: 200 tiles.
+(2026-12-28 09:40:18) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-28 09:40:18) [INFO] Board size: 200 tiles.

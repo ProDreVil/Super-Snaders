@@ -1,5 +1,12 @@
-from game.board import calculate_traversal_path
+from game.board import calculate_traversal_path, traverse_player
 
-print(calculate_traversal_path(1, 3, 100))
-print(calculate_traversal_path(8, 5, 100))
-print(calculate_traversal_path(98, 5, 100))
+game_state = {
+    "board_size": 100,
+    "players": {
+        "Player 1": {"position": 98}
+    }
+}
+
+result = traverse_player("Player 1", 5, game_state)
+print(result)
+print(game_state["players"]["Player 1"]["position"])
