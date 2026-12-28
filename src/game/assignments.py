@@ -23,7 +23,7 @@ def assign_name():
     pass
 
 def assign_turn_order(player_count):
-    player_list = [f"Player {i}" for i in range(1, player_count + 1)]
+    player_list = [f"player-{i}" for i in range(1, player_count + 1)]
     random.shuffle(player_list)
     turn_order = {}
     for turn, name in enumerate(player_list, start=1):

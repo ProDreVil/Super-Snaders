@@ -45,6 +45,12 @@ function getFormationOffsets(playerCount) {
     });
 }
 
+const sprites = [...document.querySelectorAll(".player-sprite")];
+
+const playerPositions = Object.fromEntries(
+    sprites.map(sprite => [sprite.id, 1])
+);
+
 function positionSprite(playerId, tileNumber, offset = [0, 0]) {
     const sprite = document.getElementById(playerId);
     const tile = document.getElementById(`tile-${tileNumber}`);
@@ -66,44 +72,37 @@ function positionSprite(playerId, tileNumber, offset = [0, 0]) {
     sprite.classList.add("positioned");
 }
 
+function updateTileFormation(tileNumber) {
+    const players = Object.entries(playerPositions)
+        .filter(([id, position]) => position === tileNumber)
+        .map(([id]) => id);
 
-// SPRITE TRAVERSAL
+    const offsets = getFormationOffsets(players.length);
 
-function waitForTransition(element, properties) {
-    return new Promise(resolve => {
-        const pending = new Set(properties);
-
-        function onTransitionEnd(event) {
-            if (event.target !== element) return;
-
-            pending.delete(event.propertyName);
-
-            if (pending.size === 0) {
-                element.removeEventListener("transitionend", onTransitionEnd);
-                resolve();
-            }
-        }
-
-        if (pending.size === 0) {
-            resolve();
-            return;
-        }
-
-        element.addEventListener("transitionend", onTransitionEnd);
+    players.forEach((playerId, index) => {
+        positionSprite(playerId, tileNumber, offsets[index]);
     });
 }
+
+updateTileFormation(1);
+
+// SPRITE TRAVERSAL
 
 let currentTile = 1;
 let isMoving = false;
 
 async function moveSprite(playerId, path) {
     if (isMoving || !Array.isArray(path) || path.length === 0) return;
-
+    
     const sprite = document.getElementById(playerId);
     const rotation = sprite?.querySelector(".player-rotation");
     const layer = document.getElementById("player-layer");
+    const previousTile = playerPositions[playerId];
 
     if (!sprite || !rotation || !layer) return;
+
+    playerPositions[playerId] = null;
+    updateTileFormation(previousTile);
 
     isMoving = true;
 
@@ -133,11 +132,6 @@ async function moveSprite(playerId, path) {
         void rotation.offsetWidth;
         rotation.classList.add("animate");
 
-        const properties = [];
-
-        if (sprite.style.left !== `${x}px`) properties.push("left");
-        if (sprite.style.top !== `${y}px`) properties.push("top");
-
         const animation = sprite.animate(
             [
                 { left: sprite.style.left, top: sprite.style.top },
@@ -163,5 +157,3 @@ async function moveSprite(playerId, path) {
 
     isMoving = false;
 }
-
-// moveSprite("player-1", [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
