@@ -126,9 +126,47 @@
     --die-casino-pip: #fbf3f1;
     --die-lucky-body: #3da35d;
     --die-lucky-pip: #ffd84a;
+    --die-blue-body: #3b7fd6;
+    --die-blue-pip: #f4f8ff;
+    --die-ember-body: #ee8a2e;
+    --die-ember-pip: #fff4e6;
+    --die-pink-body: #ec7fb3;
+    --die-pink-pip: #fff0f6;
+    --die-purple-body: #8a5ad6;
+    --die-purple-pip: #f6f0ff;
+    --die-cyan-body: #36c2d6;
+    --die-cyan-pip: #124650;
+    --die-gray-body: #6b6f7d;
+    --die-gray-pip: #f3f4f8;
+    --die-brown-body: #8a5a3a;
+    --die-brown-pip: #f7ead9;
+    --die-rainbow-body: linear-gradient(135deg, #e5484d, #f08c2e, #e8a91f, #3fb86a, #3b82d6, #8a5ad6);
+    --die-rainbow-pip: #ffffff;
     /* RARE DICE */
     --die-broken-body: #dedacd;
     --die-broken-pip: #3a3945;
+    --die-metal-body: #8f9bab;
+    --die-metal-pip: #262c36;
+    --die-rock-body: #8c8678;
+    --die-rock-pip: #2c2924;
+    --die-chaos-body: #1c1519;
+    --die-chaos-accent: #c42a3d;
+    --die-chaos-pip: #ff4257;
+    --die-duality-body: #d63a9a;
+    --die-duality-accent: #22b8c9;
+    --die-duality-pip: #ffffff;
+    /* EPIC DICE */
+    --die-binary-body: #12171a;
+    --die-binary-accent: #0f6b36;
+    --die-binary-pip: #38e07a;
+    --die-glass-body: #c4ecf8;
+    --die-glass-pip: #1e6b86;
+    /* LEGENDARY DICE */
+    --die-dodecahedron-body: #5a4fd1;
+    --die-dodecahedron-pip: #ffd84a;
+    --die-devil-body: #a1131f;
+    --die-devil-accent: #5c0c14;
+    --die-devil-pip: #ffcf5a;
     /* LABEL */
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;

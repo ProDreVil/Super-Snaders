@@ -214,3 +214,7 @@
 (2026-12-28 09:40:15) [INFO] Board size: 200 tiles.
 (2026-12-28 09:40:18) [INFO] Turn order: Player 2 -> Player 1
 (2026-12-28 09:40:18) [INFO] Board size: 200 tiles.
+(2026-12-28 14:04:24) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-28 14:04:24) [INFO] Board size: 200 tiles.
+(2026-12-28 14:04:25) [INFO] Turn order: Player 2 -> Player 1
+(2026-12-28 14:04:25) [INFO] Board size: 200 tiles.

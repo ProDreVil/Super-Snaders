@@ -16,7 +16,36 @@ animateSprite(document.getElementById("player-1"));
 
 // SPRITE POSITIONING
 
-function positionSprite(playerId, tileNumber) {
+function getFormationOffsets(playerCount) {
+    const formations = {
+        1: [[0, 0]],
+        2: [[-0.2, 0], [0.2, 0]],
+        3: [[0, -0.2], [-0.2, 0.15], [0.2, 0.15]],
+        4: [
+            [-0.2, -0.2], [0.2, -0.2],
+            [-0.2, 0.2], [0.2, 0.2]
+        ]
+    };
+
+    if (formations[playerCount]) {
+        return formations[playerCount];
+    }
+
+    const columns = Math.ceil(Math.sqrt(playerCount));
+    const rows = Math.ceil(playerCount / columns);
+
+    return Array.from({ length: playerCount }, (_, i) => {
+        const col = i % columns;
+        const row = Math.floor(i / columns);
+
+        return [
+            (col - (columns - 1) / 2) * 0.35,
+            (row - (rows - 1) / 2) * 0.35
+        ];
+    });
+}
+
+function positionSprite(playerId, tileNumber, offset = [0, 0]) {
     const sprite = document.getElementById(playerId);
     const tile = document.getElementById(`tile-${tileNumber}`);
     const layer = document.getElementById("player-layer");
@@ -26,17 +55,16 @@ function positionSprite(playerId, tileNumber) {
     const tileRect = tile.getBoundingClientRect();
     const layerRect = layer.getBoundingClientRect();
 
-    const x = tileRect.left + tileRect.width / 2 - layerRect.left;
-    const y = tileRect.top + tileRect.height / 2 - layerRect.top;
+    const x = tileRect.left + tileRect.width / 2 - layerRect.left
+        + tileRect.width * offset[0];
+
+    const y = tileRect.top + tileRect.height / 2 - layerRect.top
+        + tileRect.height * offset[1];
 
     sprite.style.left = `${x}px`;
     sprite.style.top = `${y}px`;
     sprite.classList.add("positioned");
 }
-
-document.querySelectorAll(".player-sprite").forEach(sprite => {
-    positionSprite(sprite.id, 1);
-});
 
 
 // SPRITE TRAVERSAL
@@ -136,4 +164,4 @@ async function moveSprite(playerId, path) {
     isMoving = false;
 }
 
-moveSprite("player-1", [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+// moveSprite("player-1", [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
