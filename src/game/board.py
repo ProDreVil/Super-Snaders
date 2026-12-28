@@ -33,6 +33,7 @@ def calculate_traversal_path(position, movement, board_size):
 
 def traverse_player(current_player, movement, game_state):
     player_state = game_state["players"][current_player]
+    player_name = player_state["name"]
     old_position = player_state["position"]
     board_size = game_state["board_size"]
     path = calculate_traversal_path(old_position, movement, board_size)
@@ -45,7 +46,7 @@ def traverse_player(current_player, movement, game_state):
         }
     destination = path[-1]
     player_state["position"] = destination
-    system_message(f"{current_player} traversed from tile {old_position} to tile {destination}.", "MOVEMENT")
+    system_message(f"{player_name} traversed from tile {old_position} to tile {destination}.", "MOVEMENT")
     return {
         "path": path,
         "start": old_position,
@@ -55,11 +56,12 @@ def traverse_player(current_player, movement, game_state):
 
 def move_player(current_player, movement, game_state):
     player_state = game_state["players"][current_player]
+    player_name = player_state["name"]
     old_position = player_state["position"]
     new_position = detect_position(old_position, movement, game_state["board_size"])
     player_state["position"] = new_position
-    system_message(f"{current_player} is now at tile {new_position}/{game_state['board_size']}.", "POSITION")
-    system_message(f"{current_player} moved from tile {old_position} to tile {new_position}.", "MOVEMENT")
+    system_message(f"{player_name} is now at tile {new_position}/{game_state['board_size']}.", "POSITION")
+    system_message(f"{player_name} moved from tile {old_position} to tile {new_position}.", "MOVEMENT")
     return new_position
 
 def deploy_snakes():

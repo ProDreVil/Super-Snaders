@@ -10,6 +10,7 @@ def assign_players(player_list, player_stats):
     players = {}
     for player in player_list:
         players[player] = {
+            "name": f"Player {player.split('-')[1]}",
             "stats": player_stats[player],
             "dice": create_dice_state(dice_definition, len(player_list)),
             "position": 1,
@@ -28,7 +29,7 @@ def assign_turn_order(player_count):
     turn_order = {}
     for turn, name in enumerate(player_list, start=1):
         turn_order[turn] = name
-    system_message("Turn order: " + " -> ".join(turn_order.values()), "INFO")
+    system_message("Turn order: " + " -> ".join(f"{players_id}" for players_id in turn_order.values()), "INFO")
     return turn_order, player_list
 
 def define_stats(player_list):
@@ -53,7 +54,6 @@ def create_game_state(player_count):
     turn_order, player_list = assign_turn_order(player_count)
     player_stats = define_stats(player_list)
     players = assign_players(player_list, player_stats)
-    print(players["player-1"]["dice"])
     return {
         "player_count": player_count,
         "turn_order": turn_order,

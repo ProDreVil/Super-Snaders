@@ -9,24 +9,38 @@ def winner():
 def death():
     pass
 
+def round_start(game_state):
+    current_round = game_state["current_turn"]
+    system_message(f"Round {current_round} started.", "ROUND")
+
+def round_end(game_state):
+    current_round = game_state["current_turn"]
+    system_message(f"Round {current_round} ended.", "ROUND")
+
 def turn_start(current_player, game_state):
-    stats = game_state["players"][current_player]["stats"]
-    replenish_mana(game_state, current_player)
-    hoppies = stats["Hoppies"]["value"]
-    multiplier = stats["Moves Multiplier"]["value"]
+    player = game_state["players"][current_player]
+    player_name = player["name"]
+    stats = player["stats"]
+    hoppies = stats.get("Hoppies", {}).get("value", 0)
+    multiplier = stats.get("Moves Multiplier", {}).get("value", 1)
     bonus_moves = hoppies * multiplier
-    stats["Moves"]["value"] += bonus_moves
-    system_message(f"{current_player} gained {bonus_moves} Moves from Hoppies.", "MOVES")
+    if bonus_moves:
+        stats["Moves"]["value"] += bonus_moves
+    system_message(f"{player_name} gained {bonus_moves} Moves from Hoppies.", "MOVES")
+
+def turn_end(current_player, game_state):
+    replenish_mana(game_state, current_player)
 
 def process_turn(current_player, game_state, action_selector, is_bot=False):
     player_state = game_state["players"][current_player]
+    player_name = player_state["name"]
     board_size = game_state["board_size"]
     turn_type = " (Bot)" if is_bot else ""
-    print(f"--- {current_player}'s Turn{turn_type} ---")
-    system_message(f"{current_player} is at tile {player_state['position']}/{board_size}.", "POSITION")
+    print(f"--- {player_name}'s Turn{turn_type} ---")
+    system_message(f"{player_name} is at tile {player_state['position']}/{board_size}.", "POSITION")
     while True:
         if not has_valid_actions(current_player, game_state):
-            system_message(f"{current_player} has no valid actions left. Turn skipped.", "ACTION")
+            system_message(f"{player_name} has no valid actions left. Turn skipped.", "ACTION")
             break
         choice = turn_action(current_player, game_state) if action_selector == turn_action else action_selector()
         result = execute_action(current_player, choice, game_state)

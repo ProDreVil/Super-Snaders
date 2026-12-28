@@ -292,3 +292,19 @@
 (2026-12-28 21:37:59) [INFO] Turn order: player-1 -> player-2
 (2026-12-28 21:37:59) [DICE] player-1 spent 10 MP to shake the Classic Die.
 (2026-12-28 21:37:59) [DICE] player-1's remaining Mana: 70/100 MP.
+(2026-12-28 23:14:49) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 23:14:49) [ROUND] Round 1 started.
+(2026-12-28 23:33:45) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 23:33:45) [ROUND] Round 1 started.
+(2026-12-28 23:34:06) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 23:34:06) [ROUND] Round 1 started.
+(2026-12-28 23:34:11) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 23:34:11) [ROUND] Round 1 started.
+(2026-12-28 23:36:10) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 23:36:10) [ROUND] Round 1 started.
+(2026-12-28 23:36:10) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-28 23:36:10) [REPLENISHMENT] player-1 converted 50 excess Mana into 50 Cash.
+(2026-12-28 23:36:10) [REPLENISHMENT] player-1 replenished Mana: 100/100 MP.
+(2026-12-28 23:36:10) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-28 23:36:10) [REPLENISHMENT] player-2 converted 50 excess Mana into 50 Cash.
+(2026-12-28 23:36:10) [REPLENISHMENT] player-2 replenished Mana: 100/100 MP.

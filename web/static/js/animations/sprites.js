@@ -156,4 +156,6 @@ async function moveSprite(playerId, path) {
     }
 
     isMoving = false;
+    playerPositions[playerId] = currentTile;
+    updateTileFormation(currentTile);
 }

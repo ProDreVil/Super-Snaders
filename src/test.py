@@ -1,26 +1,29 @@
 from game.assignments import create_game_state
-from mechanics.dice.common_dice import classic_dice_shake, classic_dice_roll
-from mechanics.dice.dice import use_dice
+from game.logic import turn_start, turn_end, round_start, round_end
 
 game_state = create_game_state(2)
-current_player = "player-1"
 
-dice_state = game_state["players"][current_player]["dice"]
+# Give both players reduced Mana
+for player in game_state["player_list"]:
+    mana = game_state["players"][player]["stats"]["Mana"]["value"]
+    mana["current"] = 50
 
-mana = game_state["players"][current_player]["stats"]["Mana"]["value"]
-mana["current"] = 80
+# ROUND START
+game_state["current_turn"] = 1
+round_start(game_state)
 
-print("\n--- SHAKE ---")
-result = use_dice("shake", dice_state, game_state, current_player)
+# PLAYER 1 TURN
+turn_start("player-1", game_state)
 
-if isinstance(result, dict) and result.get("confirmation_required"):
-    print("Confirmation required!")
+print("Player 1 Mana before Turn End:",
+      game_state["players"]["player-1"]["stats"]["Mana"]["value"]["current"])
 
-    print("\n--- CONFIRM SHAKE ---")
-    result = use_dice(
-        "shake",
-        dice_state,
-        game_state,
-        current_player,
-        confirmed=True
-    )
+turn_end("player-1", game_state)
+
+# PLAYER 2 TURN
+turn_start("player-2", game_state)
+
+print("Player 2 Mana before Turn End:",
+      game_state["players"]["player-2"]["stats"]["Mana"]["value"]["current"])
+
+turn_end("player-2", game_state)
