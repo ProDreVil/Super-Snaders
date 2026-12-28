@@ -227,3 +227,68 @@
 (2026-12-28 20:17:15) [INFO] Turn order: player-2 -> player-1
 (2026-12-28 20:17:15) [INFO] Board size: 200 tiles.
 (2026-12-28 20:17:35) [MOVEMENT] player-1 traversed from tile 1 to tile 4.
+(2026-12-28 20:30:20) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:30:20) [INFO] Board size: 200 tiles.
+(2026-12-28 20:31:04) [MOVEMENT] player-1 traversed from tile 1 to tile 4.
+(2026-12-28 20:31:18) [MOVEMENT] player-1 traversed from tile 4 to tile 7.
+(2026-12-28 20:31:22) [MOVEMENT] player-1 traversed from tile 7 to tile 10.
+(2026-12-28 20:31:25) [MOVEMENT] player-1 traversed from tile 10 to tile 13.
+(2026-12-28 20:31:29) [MOVEMENT] player-1 traversed from tile 13 to tile 16.
+(2026-12-28 20:31:31) [MOVEMENT] player-1 traversed from tile 16 to tile 19.
+(2026-12-28 20:31:34) [MOVEMENT] player-1 traversed from tile 19 to tile 22.
+(2026-12-28 20:31:38) [MOVEMENT] player-1 traversed from tile 22 to tile 25.
+(2026-12-28 20:31:41) [MOVEMENT] player-1 traversed from tile 25 to tile 28.
+(2026-12-28 20:31:43) [MOVEMENT] player-1 traversed from tile 28 to tile 31.
+(2026-12-28 20:32:31) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:47:10) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 20:48:35) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:50:34) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 20:52:02) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 20:53:34) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 20:53:34) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:53:42) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:53:50) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 20:53:50) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:59:55) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 20:59:55) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 20:59:59) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 21:04:07) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:05:28) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 21:05:28) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 21:05:31) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:14:16) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:15:07) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 21:17:59) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:19:51) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:19:51) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:19:51) [DICE] player-1's remaining Mana: 90/100 MP.
+(2026-12-28 21:19:51) [DICE] player-1 spent 75 MP to roll the Classic Die.
+(2026-12-28 21:19:51) [DICE] player-1's remaining Mana: 15/100 MP.
+(2026-12-28 21:19:52) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:19:52) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:19:52) [DICE] player-1's remaining Mana: 90/100 MP.
+(2026-12-28 21:19:52) [DICE] player-1 spent 75 MP to roll the Classic Die.
+(2026-12-28 21:19:52) [DICE] player-1's remaining Mana: 15/100 MP.
+(2026-12-28 21:21:46) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 21:21:46) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:21:46) [DICE] player-1's remaining Mana: 90/100 MP.
+(2026-12-28 21:21:46) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:21:46) [DICE] player-1's remaining Mana: 80/100 MP.
+(2026-12-28 21:21:46) [DICE] player-1 spent 75 MP to roll the Classic Die.
+(2026-12-28 21:21:46) [DICE] player-1's remaining Mana: 5/100 MP.
+(2026-12-28 21:23:57) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:23:57) [DICE] player-1 spent 75 MP to roll the Classic Die.
+(2026-12-28 21:23:57) [DICE] player-1's remaining Mana: 5/100 MP.
+(2026-12-28 21:32:33) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:32:33) [DICE] Dear player-1, you have insufficient Mana to Roll after this Shake. Hit Shake again if you wish.
+(2026-12-28 21:32:33) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:32:33) [DICE] player-1's remaining Mana: 70/100 MP.
+(2026-12-28 21:37:54) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:37:54) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:37:54) [DICE] player-1's remaining Mana: 70/100 MP.
+(2026-12-28 21:37:54) [INFO] Turn order: player-2 -> player-1
+(2026-12-28 21:37:54) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:37:54) [DICE] player-1's remaining Mana: 70/100 MP.
+(2026-12-28 21:37:59) [INFO] Turn order: player-1 -> player-2
+(2026-12-28 21:37:59) [DICE] player-1 spent 10 MP to shake the Classic Die.
+(2026-12-28 21:37:59) [DICE] player-1's remaining Mana: 70/100 MP.

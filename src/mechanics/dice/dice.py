@@ -8,17 +8,18 @@ def dice_roll(dice_state):
 def dice_states():
     pass
 
-def use_dice(action, dice_state, game_state, current_player):
+def use_dice(action, dice_state, game_state, current_player, confirmed=False):
     actions = {"roll": classic_dice_roll, "shake": classic_dice_shake}
     if action not in actions:
         raise ValueError(f"Unknown dice action: {action}")
     cost = dice_state[f"{action}_cost"]
-    reserve_mana = dice_state["roll_cost"] if action == "shake" else 0
     mana = game_state["players"][current_player]["stats"]["Mana"]["value"]
-    if mana["current"] - cost < reserve_mana:
-        print(f"Not enough Mana to {action} while retaining enough to roll.")
+    if mana["current"] < cost:
+        print(f"Not enough Mana to {action}.")
         return None
-    if not spend_mana(game_state, current_player, cost, reserve_mana):
+    if (action == "shake" and mana["current"] - cost < dice_state["roll_cost"] and not confirmed):
+        return {"confirmation_required": True}
+    if not spend_mana(game_state, current_player, cost):
         return None
     system_message(f"{current_player} spent {cost} MP to {action} the {dice_state['name']}.", "DICE")
     result = actions[action](dice_state)

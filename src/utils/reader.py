@@ -115,24 +115,38 @@ def load_dice_definitions():
             continue
         match = re.fullmatch(
             r'(.+?)\s*\(F:\s*(\d+)~(\d+)\s*\|\s*'
-            r'R:\s*(\d+)\s*MP\s*\|\s*'
-            r'S:\s*(\d+)\s*MP\)\s*"(.+)"',
+            r'S:\s*(\d+)\s*MP\s*\|\s*'
+            r'R:\s*(\d+)\s*MP\)\s*"(.+)"',
             line
         )
         if not match:
             raise ValueError(f"Invalid dice definition: {line}")
-        name, min_face, max_face, roll_cost, shake_cost, descriptions = (match.groups())
-        roll_description, shake_description = descriptions.split("||", 1)
+        name, min_face, max_face, shake_cost, roll_cost, descriptions = match.groups()
+        shake_description, roll_description = descriptions.split("||", 1)
+        def parse_description(description):
+            extra = None
+            match = re.search(r'\?\?(.*?)\?\?', description)
+            if match:
+                extra = match.group(1).strip()
+                description = re.sub(r'\?\?.*?\?\?', '', description).strip()
+            return {
+                "default": description.strip(),
+                "extra": extra
+            }
+        shake_description = parse_description(shake_description)
+        roll_description = parse_description(roll_description)
         face_range = f"{min_face}~{max_face}"
-        roll_description = roll_description.replace("`faces`", face_range)
-        shake_description = shake_description.replace("`faces`", face_range)
+        for description in (shake_description, roll_description):
+            description["default"] = description["default"].replace("`faces`", face_range)
+            if description["extra"]:
+                description["extra"] = description["extra"].replace("`faces`", face_range)
         dice_definitions[name.strip()] = {
             "name": name.strip(),
             "tier": current_tier,
             "faces": {"min": int(min_face), "max": int(max_face)},
-            "roll_cost": int(roll_cost),
             "shake_cost": int(shake_cost),
-            "descriptions": {"roll": roll_description.strip(), "shake": shake_description.strip()}
+            "roll_cost": int(roll_cost),
+            "descriptions": {"shake": shake_description,"roll": roll_description}
         }
     return dice_definitions
 

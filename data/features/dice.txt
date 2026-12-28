@@ -1,12 +1,9 @@
 [COMMON]
-Classic Dice (F: 1~6 | R: 75 MP | S: 10 MP) "Roll a random value between `faces` || Randomize the odds of the Dice with the top face having the highest chance of appearing"
+Classic Die (F: 1~6 | S: 10 MP | R: 75 MP) "Distribute (+0, +1, +2, +4, +8, +16) weights to all faces. ??The top face represents the face with the highest odds of appearing.?? || Roll a random face."
 
 [RARE]
-Golden Dice (F: 1~6 | R: 0 MP | S: 0 MP) "0 || 0"
-Black Dice (F: 1~6 | R: 0 MP | S: 0 MP) "0 || 0"
 
 [EPIC]
-Onion Dice (F: 1~6 | R: 0 MP | S: 0 MP) "0 || 0"
 
 [LEGENDARY]
 

@@ -6,7 +6,7 @@ from utils.reader import load_dice_definitions, load_stats, parse_stat_value
 
 def assign_players(player_list, player_stats):
     dice_definitions = load_dice_definitions()
-    dice_definition = dice_definitions["Classic Dice"]
+    dice_definition = dice_definitions["Classic Die"]
     players = {}
     for player in player_list:
         players[player] = {
@@ -53,6 +53,7 @@ def create_game_state(player_count):
     turn_order, player_list = assign_turn_order(player_count)
     player_stats = define_stats(player_list)
     players = assign_players(player_list, player_stats)
+    print(players["player-1"]["dice"])
     return {
         "player_count": player_count,
         "turn_order": turn_order,
