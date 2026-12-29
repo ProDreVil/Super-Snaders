@@ -140,8 +140,7 @@
     --die-gray-pip: #f3f4f8;
     --die-brown-body: #8a5a3a;
     --die-brown-pip: #f7ead9;
-    --die-rainbow-body: linear-gradient(135deg, #e5484d, #f08c2e, #e8a91f, #3fb86a, #3b82d6, #8a5ad6);
-    --die-rainbow-pip: #ffffff;
+    
     /* RARE DICE */
     --die-broken-body: #dedacd;
     --die-broken-pip: #3a3945;
@@ -149,16 +148,21 @@
     --die-metal-pip: #262c36;
     --die-rock-body: #8c8678;
     --die-rock-pip: #2c2924;
+    --die-cardboard-body: #c9a066;
+    --die-cardboard-accent: #ecd9ae;
+    --die-cardboard-pip: #3a2a14;
+    --die-rainbow-body: linear-gradient(135deg, #e5484d, #f08c2e, #e8a91f, #3fb86a, #3b82d6, #8a5ad6);
+    --die-rainbow-pip: #ffffff;
+    /* EPIC DICE */
+    --die-binary-body: #12171a;
+    --die-binary-accent: #0f6b36;
+    --die-binary-pip: #38e07a;
     --die-chaos-body: #1c1519;
     --die-chaos-accent: #c42a3d;
     --die-chaos-pip: #ff4257;
     --die-duality-body: #d63a9a;
     --die-duality-accent: #22b8c9;
     --die-duality-pip: #ffffff;
-    /* EPIC DICE */
-    --die-binary-body: #12171a;
-    --die-binary-accent: #0f6b36;
-    --die-binary-pip: #38e07a;
     --die-glass-body: #c4ecf8;
     --die-glass-pip: #1e6b86;
     /* LEGENDARY DICE */
@@ -167,6 +171,42 @@
     --die-devil-body: #a1131f;
     --die-chaos-accent: #8c1b2b;
     --die-devil-pip: #ffcf5a;
+    /* TIERLESS */
+    --die-retro-body: #3b1f74;
+    --die-retro-accent: #ff4fa3;
+    --die-retro-pip: #5ef2ff;
+    --die-galaxy-body: #1a1442;
+    --die-galaxy-accent: #8a4fd6;
+    --die-galaxy-pip: #fff3c4;
+    --die-toxic-body: #47286b;
+    --die-toxic-accent: #a6ff3d;
+    --die-toxic-pip: #b8ff4f;
+    --die-clockwork-body: #b58a3c;
+    --die-clockwork-accent: #7a5a22;
+    --die-clockwork-pip: #2b1d0a;
+    --die-hologram-body: #9fb4ff;
+    --die-hologram-accent: #b8a0ff;
+    --die-hologram-pip: #23245e;
+    --die-cheese-body: #f7cb4d;
+    --die-cheese-accent: #dba22a;
+    --die-cheese-pip: #6b3f08;
+    --die-8bit-body: #8bac0f;
+    --die-8bit-accent: #306230;
+    --die-8bit-pip: #0f380f;
+    --die-mimic-body: #8a5a3a;
+    --die-mimic-accent: #e8b02e;
+    --die-mimic-pip: #f4e6cf;
+    --die-ice-body: #8fd0ea;
+    --die-ice-pip: #16405f;
+    --die-onion-body: #d9a0c0;
+    --die-onion-accent: #a8628f;
+    --die-onion-pip: #3b1c3f;
+    --die-rubiks-body: #16161a;
+    --die-rubiks-pip: #111111;
+    --die-parity-odd-body: #2a2932;
+    --die-parity-odd-pip: #f6f6fa;
+    --die-parity-even-body: #f6f6fa;
+    --die-parity-even-pip: #2a2932;
     /* LABEL */
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;

@@ -308,3 +308,25 @@
 (2026-12-28 23:36:10) [MOVES] Player 2 gained 0 Moves from Hoppies.
 (2026-12-28 23:36:10) [REPLENISHMENT] player-2 converted 50 excess Mana into 50 Cash.
 (2026-12-28 23:36:10) [REPLENISHMENT] player-2 replenished Mana: 100/100 MP.
+(2026-12-29 09:20:03) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 09:20:03) [INFO] Board size: 200 tiles.
+(2026-12-29 09:20:07) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 09:20:07) [INFO] Board size: 200 tiles.
+(2026-12-29 09:20:10) [MOVEMENT] Player 1 traversed from tile 1 to tile 4.
+(2026-12-29 09:20:49) [MOVEMENT] Player 1 traversed from tile 4 to tile 7.
+(2026-12-29 09:21:01) [MOVEMENT] Player 1 traversed from tile 7 to tile 10.
+(2026-12-29 09:22:08) [MOVEMENT] Player 1 traversed from tile 10 to tile 13.
+(2026-12-29 09:22:30) [MOVEMENT] Player 1 traversed from tile 13 to tile 16.
+(2026-12-29 09:22:42) [MOVEMENT] Player 1 traversed from tile 16 to tile 19.
+(2026-12-29 09:22:55) [MOVEMENT] Player 1 traversed from tile 19 to tile 22.
+(2026-12-29 09:23:11) [MOVEMENT] Player 1 traversed from tile 22 to tile 25.
+(2026-12-29 09:24:39) [MOVEMENT] Player 1 traversed from tile 25 to tile 28.
+(2026-12-29 09:31:31) [MOVEMENT] Player 1 traversed from tile 28 to tile 31.
+(2026-12-29 09:31:37) [MOVEMENT] Player 1 traversed from tile 31 to tile 34.
+(2026-12-29 09:31:50) [MOVEMENT] Player 1 traversed from tile 34 to tile 37.
+(2026-12-29 09:32:19) [MOVEMENT] Player 1 traversed from tile 37 to tile 40.
+(2026-12-29 09:32:38) [MOVEMENT] Player 1 traversed from tile 40 to tile 43.
+(2026-12-29 09:33:09) [MOVEMENT] Player 1 traversed from tile 43 to tile 46.
+(2026-12-29 09:33:18) [MOVEMENT] Player 1 traversed from tile 46 to tile 49.
+(2026-12-29 09:34:06) [MOVEMENT] Player 1 traversed from tile 49 to tile 52.
+(2026-12-29 09:34:12) [MOVEMENT] Player 1 traversed from tile 52 to tile 55.
