@@ -31,6 +31,20 @@ def turn_start(current_player, game_state):
 def turn_end(current_player, game_state):
     replenish_mana(game_state, current_player)
 
+def end_turn(current_player, game_state):
+    turn_end(current_player, game_state)
+    turn_order = list(game_state["turn_order"].values())
+    current_index = turn_order.index(current_player)
+    next_index = (current_index + 1) % len(turn_order)
+    next_player = turn_order[next_index]
+    if next_index == 0:
+        round_end(game_state)
+        game_state["current_turn"] += 1
+        round_start(game_state)
+    game_state["active_player"] = next_player
+    turn_start(next_player, game_state)
+    return next_player
+
 def process_turn(current_player, game_state, action_selector, is_bot=False):
     player_state = game_state["players"][current_player]
     player_name = player_state["name"]

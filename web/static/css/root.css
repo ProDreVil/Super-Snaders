@@ -26,6 +26,7 @@
     --panel-focus: rgba(25, 25, 25, 0.8);
     --panel-border: gray;
     --bubble-bg: rgba(0, 0, 0, 0.2);
+    --stat-empty-color: #151923;
     /* ACCENTS */
     --primary-color: #9875E8;
     --secondary-color: #55C6DF;
@@ -218,8 +219,8 @@
     --effect-haste-accent: #b5eef6;
     --effect-invulnerable-color: #e0a21f;
     --effect-invulnerable-accent: #ffe28a;
-    --effect-precision-color: #e0559a;
-    --effect-precision-accent: #f7a6cc;
+    --effect-focus-color: #e0559a;
+    --effect-focus-accent: #f7a6cc;
     --effect-shield-color: #aab0be;
     --effect-shield-accent: #e3e6ed;
     --effect-strength-color: #3e3d49;

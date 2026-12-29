@@ -68,6 +68,8 @@ if (firstDie) {
         }
     }
 
+    window.updateDiceStatus = updateDiceStatus;
+
     function renderDiceOdds() {
         oddsContent.innerHTML = "";
 

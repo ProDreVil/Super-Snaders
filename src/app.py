@@ -6,7 +6,7 @@ from pathlib import Path
 
 from game.assignments import create_game_state
 from game.board import create_board, traverse_player
-from game.logic import turn_start
+from game.logic import turn_start, round_start, end_turn
 from mechanics.dice.dice import use_dice, get_dice_cost
 from mechanics.stats.stats import get_stat_value, change_stat
 
@@ -17,12 +17,31 @@ PLAYER_COUNT = 2
 def reset_game_state():
     global game_state
     game_state = create_game_state(PLAYER_COUNT)
+    game_state["current_turn"] = 1
     current_player = game_state["turn_order"][1]
     game_state["active_player"] = current_player
+    round_start(game_state)
     turn_start(current_player, game_state)
     board_size, board = create_board(PLAYER_COUNT)
     game_state["board_size"] = board_size
     game_state["board"] = board
+
+@app.route("/api/game/status")
+def api_game_status():
+    return jsonify({
+        "active_player": game_state["active_player"],
+        "current_turn": game_state["current_turn"],
+        "turn_order": game_state["turn_order"],
+        "players": {
+            player_id: {
+                "name": player["name"],
+                "position": player["position"],
+                "stats": player["stats"],
+                "move_counter": player["move_counter"],
+            }
+            for player_id, player in game_state["players"].items()
+        }
+    })
 
 reset_game_state()
 
@@ -140,11 +159,28 @@ def api_go():
     player["move_counter"] = 0
     dice_state["last_roll"] = None
 
+    next_player = None
+
+    if not result["won"]:
+        next_player = end_turn(current_player, game_state)
+
     return jsonify({
         **result,
         "player": current_player,
         "move_counter": move_counter,
-        "remaining_moves": player["stats"]["Moves"]["value"]
+        "remaining_moves": player["stats"]["Moves"]["value"],
+        "next_player": next_player,
+    })
+
+@app.route("/api/skip", methods=["POST"])
+def api_skip():
+    current_player = game_state["active_player"]
+    next_player = end_turn(current_player, game_state)
+
+    return jsonify({
+        "skipped": True,
+        "player": current_player,
+        "next_player": next_player
     })
 
 if __name__ == "__main__":
