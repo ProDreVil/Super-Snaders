@@ -15,6 +15,7 @@
 
 .left-panel > *, .right-panel > * {
     flex: 1;
+    min-height: 0;
 }
 
 .middle-panel {

@@ -1,3 +1,8 @@
+.stats-area {
+    flex: 1;
+    min-height: 0;
+}
+
 .stat {
     display: grid;
     grid-template-columns: 1.15rem minmax(0, 1fr) 5rem;
@@ -112,7 +117,8 @@
     background-color: var(--surface-slot);
     border-top: 0.1rem dashed var(--border-default);
     margin: auto -0.5rem -0.5rem -0.5rem;
-    padding: 0.25rem;
+    padding: 0.35rem;
+    flex-shrink: 0;
 }
 
 .effect-icon {

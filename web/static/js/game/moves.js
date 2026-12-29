@@ -36,7 +36,6 @@ async function movePlayer(playerId, movement) {
 
 async function goPlayer() {
     const button = document.querySelector(".action-go");
-    const counter = document.getElementById("move-counter");
 
     button.disabled = true;
 
@@ -51,17 +50,17 @@ async function goPlayer() {
             throw new Error(result.error || "Movement failed");
         }
 
-        counter.textContent = result.move_counter;
+        window.actionsPanel.setMoveCount(result.move_counter);
 
         if (result.path.length > 0) {
             await queueMovement(
                 result.player,
                 result.path,
-                remaining => counter.textContent = remaining
+                remaining => window.actionsPanel.setMoveCount(remaining)
             );
         }
 
-        counter.textContent = "0";
+        countwindow.actionsPanel.setMoveCount(0);
 
     } catch (error) {
         console.error("Go error:", error);
