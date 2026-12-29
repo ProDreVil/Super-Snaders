@@ -299,5 +299,3 @@
         init();
     }
 })();
-
-window.actionsPanel = { setMoveCount, renderSlots, renderDice };

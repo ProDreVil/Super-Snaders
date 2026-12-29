@@ -21,18 +21,36 @@ const firstDie = document.querySelector("#dice-slots .inventory-item");
 if (firstDie) {
     const rollButton = firstDie.querySelector(".die-roll");
     const shakeButton = firstDie.querySelector(".inventory-actions button:first-child");
-    const resultDisplay = firstDie.querySelector(".inventory-result b");
+    const resultDisplay = firstDie.querySelector(".die-value b");
+
+    async function updateDiceStatus() {
+        try {
+            const response = await fetch("/api/dice/status");
+            const status = await response.json();
+
+            if (!response.ok) {
+                throw new Error(status.error || "Failed to get dice status");
+            }
+
+            shakeButton.disabled = !status.can_shake;
+            rollButton.disabled = !status.can_roll;
+        } catch (error) {
+            console.error("Dice status error:", error);
+        }
+    }
+
+    updateDiceStatus();
 
     rollButton.addEventListener("click", async () => {
         rollButton.disabled = true;
 
         try {
             const result = await requestDice("roll");
-            resultDisplay.textContent = result.result;
+            resultDisplay.textContent = result.last_roll;
         } catch (error) {
             console.error("Dice roll error:", error);
         } finally {
-            rollButton.disabled = false;
+            await updateDiceStatus();
         }
     });
 
@@ -49,12 +67,10 @@ if (firstDie) {
 
                 result = await requestDice("shake", true);
             }
-
-            resultDisplay.textContent = result.result;
         } catch (error) {
             console.error("Dice shake error:", error);
         } finally {
-            shakeButton.disabled = false;
+            await updateDiceStatus();
         }
     });
 }

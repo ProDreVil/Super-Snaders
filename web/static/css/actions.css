@@ -323,33 +323,34 @@
 }
 
 /* =========================
-        RESULT
+        DIE VALUE
 ========================= */
 
-.inventory-result {
+.die-value {
     box-sizing: border-box;
     height: 1.5rem;
     min-width: 1.5rem;
     padding: 0 0.35rem;
     border-radius: 999px;
-    border: 0.1rem solid var(--border-default);
+    border: 0.1rem solid color-mix(in srgb, var(--dice-label) 50%, transparent);
     background: linear-gradient(var(--surface-panel)), var(--surface-recessed);
     transition: border-color 0.2s ease;
 }
 
-.inventory-result b {
+.die-value b {
     font-family: var(--font-primary);
     font-size: 0.8rem;
     line-height: 1;
-    color: var(--text-muted);
-}
-
-.inventory-result.has-result {
-    border-color: color-mix(in srgb, var(--dice-label) 50%, transparent);
-}
-
-.inventory-result.has-result b {
     color: var(--text-primary);
+}
+
+.die-value.die-value-disabled {
+    opacity: 0.5;
+    border-color: var(--border-default);
+}
+
+.die-value.die-value-disabled b {
+    color: var(--text-muted);
 }
 
 /* =========================

@@ -14,17 +14,21 @@ app = Flask(__name__, template_folder="../web/templates", static_folder="../web/
 
 PLAYER_COUNT = 2
 
-game_state = create_game_state(PLAYER_COUNT)
+def reset_game_state():
+    global game_state
+    game_state = create_game_state(PLAYER_COUNT)
+    current_player = game_state["turn_order"][1]
+    game_state["active_player"] = current_player
+    turn_start(current_player, game_state)
+    board_size, board = create_board(PLAYER_COUNT)
+    game_state["board_size"] = board_size
+    game_state["board"] = board
 
-current_player = game_state["turn_order"][1]
-turn_start(current_player, game_state)
-
-board_size, board = create_board(PLAYER_COUNT)
-game_state["board_size"] = board_size
-game_state["board"] = board
+reset_game_state()
 
 @app.route("/")
 def index():
+    reset_game_state()
     return render_template("index.html")
 
 ASSET_FOLDER = Path(__file__).resolve().parent.parent / "assets"
@@ -52,6 +56,22 @@ def api_traverse():
     result = traverse_player(player, movement, game_state)
 
     return jsonify(result)
+
+@app.route("/api/dice/status")
+def api_dice_status():
+    current_player = game_state["active_player"]
+    player = game_state["players"][current_player]
+
+    dice = player["dice"]
+    mana = player["stats"]["Mana"]["value"]
+
+    return jsonify({
+        "mana": mana["current"],
+        "shake_cost": dice["shake_cost"],
+        "roll_cost": dice["roll_cost"],
+        "can_shake": mana["current"] >= dice["shake_cost"],
+        "can_roll": mana["current"] >= dice["roll_cost"]
+    })
 
 @app.route("/api/dice", methods=["POST"])
 def api_dice():
