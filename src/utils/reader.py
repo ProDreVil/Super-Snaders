@@ -115,17 +115,21 @@ def load_dice_definitions():
             continue
         match = re.fullmatch(
             r'(.+?)\s*\(F:\s*(.*?)\s*\|\s*'
-            r'S:\s*(\d+)\s*MP\s*\|\s*'
-            r'R:\s*(\d+)\s*MP\)\s*"(.+)"',
+            r'S:\s*(\d+(?:\.\d+)?)\s*MP\s*\|\s*'
+            r'R:\s*(\d+(?:\.\d+)?)\s*MP\)\s*"(.+)"',
             line
         )
         if not match:
             raise ValueError(f"Invalid dice definition: {line}")
         name, face_mapping, shake_cost, roll_cost, descriptions = match.groups()
         face_images = {}
+        face_weights = {}
         for entry in face_mapping.split(","):
-            face, image = entry.strip().split("=", 1)
-            face_images[int(face.strip())] = int(image.strip())
+            face, properties = entry.strip().split("=", 1)
+            image, weight = properties.strip().split("-", 1)
+            face = int(face.strip())
+            face_images[face] = int(image.strip())
+            face_weights[face] = int(weight.strip())
         if not face_images:
             raise ValueError(f"No faces defined for dice: {name}")
         faces = sorted(face_images)
@@ -156,8 +160,8 @@ def load_dice_definitions():
             "tier": current_tier,
             "faces": {"min": min_face, "max": max_face},
             "face_images": face_images,
-            "shake_cost": int(shake_cost),
-            "roll_cost": int(roll_cost),
+            "shake_cost": float(shake_cost),
+            "roll_cost": float(roll_cost),
             "descriptions": {"shake": shake_description,"roll": roll_description}
         }
     return dice_definitions

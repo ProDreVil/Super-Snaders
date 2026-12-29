@@ -1,6 +1,11 @@
 from game.log import system_message
 from mechanics.dice.common_dice import *
-from mechanics.stats.stats import spend_mana
+from mechanics.stats.stats import spend_mana, get_stat_value
+
+def get_dice_cost(dice_state, game_state, current_player, action):
+    base_cost = dice_state[f"{action}_cost"]
+    modifier = get_stat_value(game_state, current_player, "Dice Cost", 0)
+    return max(0, base_cost * (1 + modifier))
 
 def dice_roll(dice_state):
     return classic_dice_roll(dice_state)
@@ -13,12 +18,13 @@ def use_dice(action, dice_state, game_state, current_player, confirmed=False):
     actions = {"roll": classic_dice_roll, "shake": classic_dice_shake}
     if action not in actions:
         raise ValueError(f"Unknown dice action: {action}")
-    cost = dice_state[f"{action}_cost"]
+    cost = get_dice_cost(dice_state, game_state, current_player, action)
+    roll_cost = get_dice_cost(dice_state, game_state, current_player, "roll")
     mana = game_state["players"][current_player]["stats"]["Mana"]["value"]
     if mana["current"] < cost:
         print(f"Not enough Mana to {action}.")
         return None
-    if (action == "shake" and mana["current"] - cost < dice_state["roll_cost"] and not confirmed):
+    if action == "shake" and mana["current"] - cost < roll_cost and not confirmed:
         return {"confirmation_required": True}
     if not spend_mana(game_state, current_player, cost):
         return None

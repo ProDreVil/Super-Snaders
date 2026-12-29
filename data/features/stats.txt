@@ -14,11 +14,13 @@ Replenishment <100> {10} "Refills Mana on turn end. Excess Mana gained is conver
 
 [SECONDARY]
 Backtrack Generation {5%} "Reduces the amount of Backtrack you gain and increases what you inflict. Infliction uses the inverse of Backtrack Generation."
-Critical Chance {5%} "Chance to increase a Die's value with your Critical Multiplier."
+Counter {10%} "Chance to deal `power` damage to the attacker."
+Critical Chance {5%} "Chance to increase a Die's value with your Critical Multiplier. Excess Critical Chance past 100% converts every 1% into 0.025x Critical Multiplier."
 Critical Multiplier {0.25x | 1.5x} "Multiplies your dice's value and damage on critical strikes."
 Dice Cost {-5%} "Tweaks the cost for all of your dice's roll & shake cost."
 Discount {5%} "Percentage amount of price reduced to shop goods. Negative value increases the price."
-Dodge {5%} "Chance to dodge an attack."
+Dodge {5%} "Chance to dodge an attack. ??Includes snakes.??"
+Fatality {1%} "Chance to instantly kill the unit you damaged."
 Ferocity {5%} "Increases damage dealt."
 Fragments Generation {5} "Distributes fragments randomly on round start."
 Hoppies {1} "Bonus flat value to your Moves on turn start. Affected by Moves Multiplier when translated to Moves."
@@ -36,9 +38,7 @@ Toughness {5} "Reduces damage received by a flat amount."
 
 [TERTIARY]
 Clash Range {1} "Determines the range in order to be able to perform a clash. Unlocking this stat also unlocks the clash action."
-Influence {1} "Bonus votes on a Rule"
-Integrity {10} "How long each Quirk lasts, gained every turn and Quirk activation, reaching 100 destroys it"
-Omnistat {?} "???"
+Omnistat {1%} "Increases all other stats by a percentage. ??Except Tertiary Stats.??"
 
 [FRAGMENTS]
 Boost

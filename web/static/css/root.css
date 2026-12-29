@@ -206,6 +206,31 @@
     --die-parity-odd-pip: #f6f6fa;
     --die-parity-even-body: #f6f6fa;
     --die-parity-even-pip: #2a2932;
+    /* EFFECTS */
+    --effect-border-inner: #f2f0f6;
+    --effect-border-outer: #15141b;
+    /* POSITIVE EFFECTS */
+    --effect-boon-color: #8a5ad6;
+    --effect-boon-accent: #c3a6f5;
+    --effect-fortune-color: #3fb86a;
+    --effect-fortune-accent: #a6e8b4;
+    --effect-haste-color: #36c2d6;
+    --effect-haste-accent: #b5eef6;
+    --effect-invulnerable-color: #e0a21f;
+    --effect-invulnerable-accent: #ffe28a;
+    --effect-precision-color: #e0559a;
+    --effect-precision-accent: #f7a6cc;
+    --effect-shield-color: #aab0be;
+    --effect-shield-accent: #e3e6ed;
+    --effect-strength-color: #3e3d49;
+    --effect-strength-accent: #7c7b8a;
+    /* NEGATIVE EFFECTS */
+    --effect-burn-color: #ff6a2b;
+    --effect-burn-accent: #ffc83d;
+    --effect-electrocute-color: #f0c43a;
+    --effect-electrocute-accent: #d9701c;
+    --effect-bleed-color: #e0243c;
+    --effect-bleed-accent: #a81b2d;
     /* LABEL */
     --dice-label: #f2f0f7;
     --boosts-label: #e6c45c;

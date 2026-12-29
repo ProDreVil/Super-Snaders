@@ -7,7 +7,7 @@ from pathlib import Path
 from game.assignments import create_game_state
 from game.board import create_board, traverse_player
 from game.logic import turn_start
-from mechanics.dice.dice import use_dice
+from mechanics.dice.dice import use_dice, get_dice_cost
 from mechanics.stats.stats import get_stat_value, change_stat
 
 app = Flask(__name__, template_folder="../web/templates", static_folder="../web/static")
@@ -61,18 +61,18 @@ def api_traverse():
 def api_dice_status():
     current_player = game_state["active_player"]
     player = game_state["players"][current_player]
-
     dice = player["dice"]
     mana = player["stats"]["Mana"]["value"]
-
+    shake_cost = get_dice_cost(dice, game_state, current_player, "shake")
+    roll_cost = get_dice_cost(dice, game_state, current_player, "roll")
     return jsonify({
         "mana": mana["current"],
-        "shake_cost": dice["shake_cost"],
-        "roll_cost": dice["roll_cost"],
+        "shake_cost": round(shake_cost),
+        "roll_cost": round(roll_cost),
         "name": dice["name"],
         "face_images": dice["face_images"],
-        "can_shake": mana["current"] >= dice["shake_cost"],
-        "can_roll": mana["current"] >= dice["roll_cost"],
+        "can_shake": mana["current"] >= shake_cost,
+        "can_roll": mana["current"] >= roll_cost,
         "top_face": dice["top_face"],
         "odds": dice["odds"],
     })

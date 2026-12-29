@@ -21,6 +21,8 @@ const firstDie = document.querySelector("#dice-slots .inventory-item");
 if (firstDie) {
     const rollButton = firstDie.querySelector(".die-roll");
     const shakeButton = firstDie.querySelector(".inventory-actions button:first-child");
+    const shakeCostDisplay = firstDie.querySelector(".inventory-cost-s");
+    const rollCostDisplay = firstDie.querySelector(".inventory-cost-r");
     const resultDisplay = firstDie.querySelector(".die-value b");
     const diePip = firstDie.querySelector(".die-pip");
     const infoButton = firstDie.querySelector(".inventory-info");
@@ -42,6 +44,8 @@ if (firstDie) {
 
             shakeButton.disabled = !status.can_shake;
             rollButton.disabled = !status.can_roll;
+            shakeCostDisplay.textContent = status.shake_cost;
+            rollCostDisplay.textContent = status.roll_cost;
             currentFaceImages = status.face_images;
             currentOdds = status.odds;
             diceStatusLoaded = true;
