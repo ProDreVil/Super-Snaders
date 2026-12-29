@@ -29,7 +29,7 @@ def assign_turn_order(player_count):
     turn_order = {}
     for turn, name in enumerate(player_list, start=1):
         turn_order[turn] = name
-    system_message("Turn order: " + " -> ".join(f"{players_id}" for players_id in turn_order.values()), "INFO")
+    system_message("Turn order: " + " -> ".join(turn_order.values()), "INFO")
     return turn_order, player_list
 
 def define_stats(player_list):

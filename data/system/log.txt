@@ -330,3 +330,75 @@
 (2026-12-29 09:33:18) [MOVEMENT] Player 1 traversed from tile 46 to tile 49.
 (2026-12-29 09:34:06) [MOVEMENT] Player 1 traversed from tile 49 to tile 52.
 (2026-12-29 09:34:12) [MOVEMENT] Player 1 traversed from tile 52 to tile 55.
+(2026-12-29 10:41:27) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 10:41:41) [INFO] Turn order: player-2 -> player-3 -> player-1
+(2026-12-29 10:43:32) [INFO] Turn order: player-3 -> player-1 -> player-2
+(2026-12-29 10:43:41) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 10:44:05) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 10:44:05) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-29 10:44:05) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 10:44:05) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-29 10:53:29) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 10:54:11) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 10:54:11) [MOVES] Player 1 gained 2.2 Moves from Hoppies.
+(2026-12-29 10:55:53) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:00:13) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:00:38) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:00:38) [MOVES] Player 1 gained 12.8 Moves from Hoppies.
+(2026-12-29 11:00:40) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:00:40) [MOVES] Player 1 gained 12.8 Moves from Hoppies.
+(2026-12-29 11:02:39) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:02:39) [MOVES] Player 1 gained 12.8 Moves from Hoppies.
+(2026-12-29 11:04:48) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:04:48) [REPLENISHMENT] Player 1 converted 50 excess Mana into 50.0 Cash.
+(2026-12-29 11:04:48) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:05:47) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:05:47) [REPLENISHMENT] Player 1 converted 50 excess Mana into 50.0 Cash.
+(2026-12-29 11:05:47) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:06:20) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:06:20) [REPLENISHMENT] Player 1 converted 50 excess Mana into 50.0 Cash.
+(2026-12-29 11:06:20) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:06:20) [REPLENISHMENT] Player 1 converted 1.0 excess Mana into 1.0 Cash.
+(2026-12-29 11:06:20) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:07:55) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:07:55) [REPLENISHMENT] Player 1 converted 50 excess Mana into 50.0 Cash.
+(2026-12-29 11:07:55) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:07:55) [REPLENISHMENT] Player 1 converted 1.0 excess Mana into 1.0 Cash.
+(2026-12-29 11:07:55) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:07:56) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:07:56) [REPLENISHMENT] Player 1 converted 50 excess Mana into 50.0 Cash.
+(2026-12-29 11:07:56) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:07:56) [REPLENISHMENT] Player 1 converted 1.0 excess Mana into 1.0 Cash.
+(2026-12-29 11:07:56) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:08:12) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:08:14) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:11:58) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:11:58) [REPLENISHMENT] Player 1 converted 1.0 excess Mana into 1.0 Cash.
+(2026-12-29 11:11:58) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:16:23) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:16:51) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:16:51) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-29 11:16:51) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:17:42) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:17:42) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-29 11:17:42) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:17:42) [REPLENISHMENT] Player 1 replenished Mana: 4.0/100 MP.
+(2026-12-29 11:18:30) [INFO] Turn order: player-2 -> player-1
+(2026-12-29 11:18:30) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-29 11:18:30) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:18:30) [REPLENISHMENT] Player 1 replenished Mana: 4.0/100 MP.
+(2026-12-29 11:18:31) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:18:31) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-29 11:18:31) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:18:31) [REPLENISHMENT] Player 1 replenished Mana: 4.0/100 MP.
+(2026-12-29 11:19:09) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:19:09) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-29 11:19:09) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:19:09) [REPLENISHMENT] Player 1 converted 1.0 excess Mana into 1.0 Cash.
+(2026-12-29 11:19:09) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-29 11:56:31) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:56:31) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-29 11:56:31) [INFO] Board size: 200 tiles.
+(2026-12-29 11:56:35) [INFO] Turn order: player-1 -> player-2
+(2026-12-29 11:56:35) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-29 11:56:35) [INFO] Board size: 200 tiles.

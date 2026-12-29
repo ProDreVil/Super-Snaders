@@ -1,7 +1,7 @@
 from game.actions import execute_action, has_valid_actions, turn_action
 from game.board import move_player
 from game.log import system_message
-from mechanics.stats.stats import replenish_mana
+from mechanics.stats.stats import replenish_mana, get_stat_value
 
 def winner():
     pass
@@ -21,8 +21,8 @@ def turn_start(current_player, game_state):
     player = game_state["players"][current_player]
     player_name = player["name"]
     stats = player["stats"]
-    hoppies = stats.get("Hoppies", {}).get("value", 0)
-    multiplier = stats.get("Moves Multiplier", {}).get("value", 1)
+    hoppies = get_stat_value(game_state, current_player, "Hoppies", 0)
+    multiplier = get_stat_value(game_state, current_player, "Moves Multiplier", 1)
     bonus_moves = hoppies * multiplier
     if bonus_moves:
         stats["Moves"]["value"] += bonus_moves

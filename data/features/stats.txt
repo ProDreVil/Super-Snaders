@@ -2,7 +2,7 @@
 Backtrack <0> {10} "All damage received is accumulated here. Losing a Life sends you back `backtrack / 10` tiles, consuming Backtrack with excess preserved."
 Cash <100> {10} "Currency used to buy goods from the Shop."
 Economy <10> {1} "Produces Cash on round start."
-Experience <0> {10} "Determines the progress for you to Level Up. Gained from takedowns or moving."
+Experience <0/100> {10} "Determines the progress for you to Level Up. Gained from takedowns or moving."
 Health <100/100> {10} "Your important resource, reaching 0 or less causes you to lose a Life."
 Level <0> {1} "Leveling up causes you to unlock new things such as slots and fragments."
 Lives <`player_count - 1`> {1} "Consumed when losing all Health, losing all Lives means DEATH!"

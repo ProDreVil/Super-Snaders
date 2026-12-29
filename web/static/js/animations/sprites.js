@@ -88,23 +88,29 @@ updateTileFormation(1);
 
 // SPRITE TRAVERSAL
 
-let currentTile = 1;
-let isMoving = false;
+let movementQueue = Promise.resolve();
 
-async function moveSprite(playerId, path) {
-    if (isMoving || !Array.isArray(path) || path.length === 0) return;
+function queueMovement(playerId, path, onStep) {
+    movementQueue = movementQueue
+        .then(() => moveSprite(playerId, path, onStep))
+        .catch(error => console.error("Animation error:", error));
+
+    return movementQueue;
+}
+
+async function moveSprite(playerId, path, onStep) {
+    if (!Array.isArray(path) || path.length === 0) return;
     
     const sprite = document.getElementById(playerId);
     const rotation = sprite?.querySelector(".player-rotation");
     const layer = document.getElementById("player-layer");
     const previousTile = playerPositions[playerId];
+    let finalTile = previousTile;
 
     if (!sprite || !rotation || !layer) return;
 
     playerPositions[playerId] = null;
     updateTileFormation(previousTile);
-
-    isMoving = true;
 
     const maxDuration = 400;
     const minDuration = 100;
@@ -129,6 +135,7 @@ async function moveSprite(playerId, path) {
         rotation.style.animationDuration = `${duration}ms`;
 
         rotation.classList.remove("animate");
+        onStep?.(path.length - i - 1);
         void rotation.offsetWidth;
         rotation.classList.add("animate");
 
@@ -151,11 +158,10 @@ async function moveSprite(playerId, path) {
 
         animation.cancel();
 
-        currentTile = nextTile;
+        finalTile = nextTile;
         rotation.classList.remove("animate");
     }
 
-    isMoving = false;
-    playerPositions[playerId] = currentTile;
-    updateTileFormation(currentTile);
+    playerPositions[playerId] = finalTile;
+    updateTileFormation(finalTile);
 }

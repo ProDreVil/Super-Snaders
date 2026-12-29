@@ -1,3 +1,4 @@
+import math
 from flask import Flask, render_template
 from flask import send_from_directory
 from flask import jsonify, request
@@ -5,12 +6,18 @@ from pathlib import Path
 
 from game.assignments import create_game_state
 from game.board import create_board, traverse_player
+from game.logic import turn_start
+from mechanics.dice.dice import use_dice
+from mechanics.stats.stats import get_stat_value, change_stat
 
 app = Flask(__name__, template_folder="../web/templates", static_folder="../web/static")
 
 PLAYER_COUNT = 2
 
 game_state = create_game_state(PLAYER_COUNT)
+
+current_player = game_state["turn_order"][1]
+turn_start(current_player, game_state)
 
 board_size, board = create_board(PLAYER_COUNT)
 game_state["board_size"] = board_size
@@ -28,7 +35,10 @@ def serve_assets(filename):
 
 @app.route("/api/traverse", methods=["POST"])
 def api_traverse():
-    data = request.get_json()
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request data"}), 400
 
     player = data.get("player")
     movement = data.get("movement")
@@ -42,6 +52,76 @@ def api_traverse():
     result = traverse_player(player, movement, game_state)
 
     return jsonify(result)
+
+@app.route("/api/dice", methods=["POST"])
+def api_dice():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request data"}), 400
+
+    action = data.get("action")
+    if action not in ("roll", "shake"):
+        return jsonify({"error": "Invalid dice action"}), 400
+
+    current_player = game_state["active_player"]
+    player = game_state["players"][current_player]
+
+    result = use_dice(
+        action,
+        player["dice"],
+        game_state,
+        current_player,
+        data.get("confirmed", False)
+    )
+
+    if result is None:
+        return jsonify({"error": "Dice action failed"}), 400
+
+    if isinstance(result, dict) and result.get("confirmation_required"):
+        return jsonify(result)
+
+    return jsonify({
+        "result": result,
+        "last_roll": player["dice"]["last_roll"]
+    })
+
+@app.route("/api/go", methods=["POST"])
+def api_go():
+    current_player = game_state["active_player"]
+    player = game_state["players"][current_player]
+    dice_state = player["dice"]
+
+    dice_result = dice_state["last_roll"]
+
+    if dice_result is None:
+        return jsonify({"error": "Roll a die first"}), 400
+
+    multiplier = get_stat_value(
+        game_state, current_player, "Moves Multiplier", 1
+    )
+
+    moves_gain = dice_result * multiplier
+    change_stat(game_state, current_player, "Moves", moves_gain)
+
+    moves = player["stats"]["Moves"]["value"]
+    move_counter = math.floor(moves)
+
+    change_stat(game_state, current_player, "Moves", -move_counter)
+
+    player["move_counter"] = move_counter
+
+    result = traverse_player(current_player, move_counter, game_state)
+
+    player["move_counter"] = 0
+    dice_state["last_roll"] = None
+
+    return jsonify({
+        **result,
+        "player": current_player,
+        "move_counter": move_counter,
+        "remaining_moves": player["stats"]["Moves"]["value"]
+    })
 
 if __name__ == "__main__":
     app.run(debug=True)

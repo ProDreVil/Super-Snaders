@@ -1,42 +1,82 @@
 from game.log import system_message
+from utils.reader import load_stats, parse_stat_value
 
 def players_stats(game_state, current_player):
     return game_state["players"][current_player]["stats"]
 
-def change_health(game_state, current_player, amount):
+def initialize_stat(game_state, current_player, stat_name, stat_type):
     stats = players_stats(game_state, current_player)
-    health = stats["Health"]["value"]
-    health["current"] += amount
-    health["current"] = max(0, min(health["current"], health["maximum"]))
-    return health["current"]
+    if stat_name in stats:
+        return stats[stat_name]
+    definition = load_stats(stat_type)[stat_name]
+    default_value = definition["default_value"]
+    value = parse_stat_value(default_value) if default_value is not None else 0
+    stats[stat_name] = {
+        "value": value,
+        "point_value": parse_stat_value(definition["point_value"]),
+        "default_value": (
+            parse_stat_value(default_value)
+            if default_value is not None
+            else None
+        )
+    }
+    return stats[stat_name]
 
-def change_mana(game_state, current_player, amount):
+def get_stat_value(game_state, current_player, stat_name, neutral_value=0):
     stats = players_stats(game_state, current_player)
-    mana = stats["Mana"]["value"]
-    if mana["current"] + amount < 0:
-        return False
-    mana["current"] = min(mana["current"] + amount, mana["maximum"])
-    return mana["current"]
+    return stats.get(stat_name, {}).get("value", neutral_value)
+
+def change_stat(game_state, current_player, stat_name, amount, bypass_limits=False):
+    stats = players_stats(game_state, current_player)
+    if stat_name not in stats:
+        raise KeyError(f"{stat_name} has not been initialized.")
+    stat = stats[stat_name]
+    value = stat["value"]
+    if isinstance(value, dict):
+        new_value = value["current"] + amount
+        if not bypass_limits:
+            new_value = max(0, min(new_value, value["maximum"]))
+        value["current"] = new_value
+        return value["current"]
+    new_value = value + amount
+    stat["value"] = new_value
+    return new_value
+
+def upgrade_stat(game_state, current_player, stat_name, multiplier=1):
+    stats = players_stats(game_state, current_player)
+    if stat_name not in stats:
+        raise KeyError(f"{stat_name} has not been initialized.")
+    point_value = stats[stat_name]["point_value"]
+    amount = point_value * multiplier
+    return change_stat(game_state, current_player, stat_name, amount)
 
 def replenish_mana(game_state, current_player):
     stats = players_stats(game_state, current_player)
+    player_name = game_state["players"][current_player]["name"]
     mana = stats["Mana"]["value"]
     replenishment = stats["Replenishment"]["value"]
     total_mana = mana["current"] + replenishment
     overflow = max(0, total_mana - mana["maximum"])
-    mana["current"] = min(total_mana, mana["maximum"])
+    change_stat(game_state, current_player, "Mana", replenishment)
     if overflow > 0:
-        mana_pv = float(stats["Mana"]["point_value"])
-        cash_pv = float(stats["Cash"]["point_value"])
+        mana_pv = stats["Mana"]["point_value"]
+        cash_pv = stats["Cash"]["point_value"]
         cash_gain = overflow * mana_pv / cash_pv
-        stats["Cash"]["value"] += int(cash_gain)
-        system_message(f"{current_player} converted {overflow} excess Mana into {int(cash_gain)} Cash.", "REPLENISHMENT")
-    system_message(f"{current_player} replenished Mana: {mana['current']}/{mana['maximum']} MP.", "REPLENISHMENT")
+        change_stat(game_state, current_player, "Cash", cash_gain)
+        system_message(
+            f"{player_name} converted {overflow} excess Mana into {cash_gain} Cash.",
+            "REPLENISHMENT"
+        )
+    system_message(
+        f"{player_name} replenished Mana: "
+        f"{mana['current']}/{mana['maximum']} MP.",
+        "REPLENISHMENT"
+    )
 
 def spend_mana(game_state, current_player, amount, reserve=0):
     stats = players_stats(game_state, current_player)
     mana = stats["Mana"]["value"]
     if mana["current"] - amount < reserve:
         return False
-    mana["current"] -= amount
+    change_stat(game_state, current_player, "Mana", -amount)
     return True

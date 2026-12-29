@@ -9,6 +9,7 @@ def dice_states():
     pass
 
 def use_dice(action, dice_state, game_state, current_player, confirmed=False):
+    player_name = game_state["players"][current_player]["name"]
     actions = {"roll": classic_dice_roll, "shake": classic_dice_shake}
     if action not in actions:
         raise ValueError(f"Unknown dice action: {action}")
@@ -21,9 +22,9 @@ def use_dice(action, dice_state, game_state, current_player, confirmed=False):
         return {"confirmation_required": True}
     if not spend_mana(game_state, current_player, cost):
         return None
-    system_message(f"{current_player} spent {cost} MP to {action} the {dice_state['name']}.", "DICE")
+    system_message(f"{player_name} spent {cost} MP to {action} the {dice_state['name']}.", "DICE")
     result = actions[action](dice_state)
-    system_message(f"{current_player}'s remaining Mana: {mana['current']}/{mana['maximum']} MP.", "DICE")
+    system_message(f"{player_name}'s remaining Mana: {mana['current']}/{mana['maximum']} MP.", "DICE")
     return result
 
 def dice_slots():
