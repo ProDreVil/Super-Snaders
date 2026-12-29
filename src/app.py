@@ -69,8 +69,12 @@ def api_dice_status():
         "mana": mana["current"],
         "shake_cost": dice["shake_cost"],
         "roll_cost": dice["roll_cost"],
+        "name": dice["name"],
+        "face_images": dice["face_images"],
         "can_shake": mana["current"] >= dice["shake_cost"],
-        "can_roll": mana["current"] >= dice["roll_cost"]
+        "can_roll": mana["current"] >= dice["roll_cost"],
+        "top_face": dice["top_face"],
+        "odds": dice["odds"],
     })
 
 @app.route("/api/dice", methods=["POST"])

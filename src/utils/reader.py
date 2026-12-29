@@ -114,14 +114,25 @@ def load_dice_definitions():
         if current_tier is None:
             continue
         match = re.fullmatch(
-            r'(.+?)\s*\(F:\s*(\d+)~(\d+)\s*\|\s*'
+            r'(.+?)\s*\(F:\s*(.*?)\s*\|\s*'
             r'S:\s*(\d+)\s*MP\s*\|\s*'
             r'R:\s*(\d+)\s*MP\)\s*"(.+)"',
             line
         )
         if not match:
             raise ValueError(f"Invalid dice definition: {line}")
-        name, min_face, max_face, shake_cost, roll_cost, descriptions = match.groups()
+        name, face_mapping, shake_cost, roll_cost, descriptions = match.groups()
+        face_images = {}
+        for entry in face_mapping.split(","):
+            face, image = entry.strip().split("=", 1)
+            face_images[int(face.strip())] = int(image.strip())
+        if not face_images:
+            raise ValueError(f"No faces defined for dice: {name}")
+        faces = sorted(face_images)
+        if faces != list(range(faces[0], faces[-1] + 1)):
+            raise ValueError(f"Dice faces must be continuous: {name}")
+        min_face = faces[0]
+        max_face = faces[-1]
         shake_description, roll_description = descriptions.split("||", 1)
         def parse_description(description):
             extra = None
@@ -143,7 +154,8 @@ def load_dice_definitions():
         dice_definitions[name.strip()] = {
             "name": name.strip(),
             "tier": current_tier,
-            "faces": {"min": int(min_face), "max": int(max_face)},
+            "faces": {"min": min_face, "max": max_face},
+            "face_images": face_images,
             "shake_cost": int(shake_cost),
             "roll_cost": int(roll_cost),
             "descriptions": {"shake": shake_description,"roll": roll_description}

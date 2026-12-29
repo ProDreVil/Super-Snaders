@@ -9,6 +9,7 @@ def create_dice_state(dice_definition, player_count):
         "name": dice_definition["name"],
         "top_face": random.choice(faces),
         "faces": faces,
+        "face_images": dice_definition["face_images"],
         "base_weights": {face: 1 for face in faces},
         "shake_bonuses": {face: 0 for face in faces},
         "weights": {face: 1 for face in faces},

@@ -246,15 +246,31 @@
     border-radius: 0.35rem;
 }
 
+/* =========================
+        INVENTORY
+========================= */
+
+.inventory-name {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    margin: -0.35rem -0.35rem 0;
+    padding: 0.35rem;
+    background-color: var(--surface-slot);
+    border-radius: 0.25rem 0.25rem 0 0;
+    color: var(--text-primary);
+}
+
 .inventory-info {
-    top: 1.75rem;
-    right: 0.2rem;
+    top: -0.25rem;
+    right: -0.25rem;
     width: 0.75rem;
     height: 0.75rem;
     aspect-ratio: 1;
     flex: none;
     padding: 0;
-    background: transparent;
+    background: var(--surface-panel);
     color: var(--text-muted);
     border: 0.1rem solid var(--text-muted);
     border-radius: 50%;
@@ -273,25 +289,9 @@
     border-color: var(--tone);
 }
 
-/* =========================
-        INVENTORY
-========================= */
-
-.inventory-name {
-    font-family: var(--font-primary);
-    font-weight: 600;
-    font-size: 0.75rem;
-    line-height: 1.1;
-    margin: -0.35rem -0.35rem 0;
-    padding: 0.35rem;
-    background-color: var(--surface-slot);
-    border-radius: 0.25rem 0.25rem 0 0;
-    color: var(--text-primary);
-}
-
 .inventory-icon {
     height: 4.5rem;
-    width: 5rem;
+    width: 6rem;
     aspect-ratio: 1;
     background: var(--surface-recessed);
     border: 0.1rem solid var(--border-default);
@@ -300,6 +300,24 @@
     font-weight: 700;
     font-size: 0.8rem;
     color: var(--text-primary);
+}
+
+.die-flat {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.die-pip {
+    inset: 0;
+    margin: auto;
+    width: 50%;
+    height: 50%;
+    background-color: var(--die-classic-pip);
+    mask-image: var(--pip-image);
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
 }
 
 .inventory-cost {

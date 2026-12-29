@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/actions.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/inventory.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tooltips.css') }}">
     <link rel="icon" type="image/png" href="{{ url_for('serve_assets', filename='images/placeholders/sniffy.png') }}">
     <title>Super Snaders</title>
 </head>
@@ -30,6 +31,7 @@
             {% include "components/messages.html" %}
             {% include "components/shop.html" %}
         </div>
+        {% include "tooltips/odds.html" %}
     </main>
     <script src="{{ url_for('static', filename='js/animations/background.js') }}"></script>
     <script src="{{ url_for('static', filename='js/animations/marquee.js') }}"></script>

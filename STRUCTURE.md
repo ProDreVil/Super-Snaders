@@ -31,12 +31,91 @@
                     ├── 4-pip.png
                     ├── 5-pip.png
                     ├── 6-pip.png
-                    ├── classic-dice-cube.png
-                    ├── classic-dice-flat.png
+                    ├── 7-pip.png
+                    ├── 8-bit-die-cube.png
+                    ├── 8-bit-die-flat.png
+                    ├── 8-pip.png
+                    ├── 9-pip.png
+                    ├── binary-die-cube.png
+                    ├── binary-die-flat.png
+                    ├── blue_cube.png
+                    ├── blue_flat_blank.png
+                    ├── broken-die-cube.png
+                    ├── broken-die-flat.png
+                    ├── brown_cube.png
+                    ├── brown_flat_blank.png
+                    ├── cardboard-die-cube.png
+                    ├── cardboard-die-flat.png
+                    ├── casino-die-cube.png
+                    ├── casino-die-flat.png
+                    ├── chaos-die-cube.png
+                    ├── chaos-die-flat.png
+                    ├── cheese-die-cube.png
+                    ├── cheese-die-flat.png
+                    ├── classic-die-cube.png
+                    ├── classic-die-flat.png
+                    ├── clockwork-die-cube.png
+                    ├── clockwork-die-flat.png
+                    ├── coin-ladder.png
+                    ├── coin-mugshot.png
+                    ├── coin-snake.png
+                    ├── cute-die-cube.png
+                    ├── cute-die-flat.png
+                    ├── cyan_cube.png
+                    ├── cyan_flat_blank.png
+                    ├── devils-die-cube.png
+                    ├── devils-die-flat.png
+                    ├── dodecahedron-die-flat.png
+                    ├── dodecahedron-die-mugshot.png
+                    ├── duality-die-cube.png
+                    ├── duality-die-flat.png
+                    ├── ember-die-cube.png
+                    ├── ember-die-flat.png
+                    ├── galaxy-die-cube.png
+                    ├── galaxy-die-flat.png
+                    ├── glass-die-cube.png
+                    ├── glass-die-flat.png
+                    ├── golden-die-cube.png
+                    ├── golden-die-flat.png
+                    ├── gray-die-cube.png
+                    ├── gray-die-flat.png
+                    ├── hologram-die-cube.png
+                    ├── hologram-die-flat.png
+                    ├── ice-die-cube.png
+                    ├── ice-die-flat.png
+                    ├── lucky-die-charge.png
+                    ├── lucky-die-cube.png
+                    ├── lucky-die-flat.png
+                    ├── metal-die-cube.png
+                    ├── metal-die-flat.png
+                    ├── mimic-die-cube.png
+                    ├── mimic-die-flat.png
+                    ├── onion-die-cube.png
+                    ├── onion-die-flat.png
+                    ├── parity-die-cube.png
+                    ├── parity-die-flat-even.png
+                    ├── parity-die-flat-odd.png
+                    ├── purple_cube.png
+                    ├── purple_flat_blank.png
+                    ├── rainbow-die-cube.png
+                    ├── rainbow-die-flat.png
+                    ├── retro-die-cube.png
+                    ├── retro-die-flat.png
+                    ├── rock-die-cube.png
+                    ├── rock-die-flat.png
+                    ├── rubiks-die-cube.png
+                    ├── rubiks-die-flat.png
+                    ├── shadow-die-cube.png
+                    ├── shadow-die-flat.png
+                    ├── toxic-die-cube.png
+                    ├── toxic-die-flat.png
                 └── 📁items
                 └── 📁modifiers
             └── 📁emblems
                 └── 📁effects
+                    ├── bleed-icon.png
+                    ├── burn-icon.png
+                    ├── electrocute-icon.png
                 └── 📁fragments
                 └── 📁stats
                     ├── backtrack-generation-icon.png
@@ -79,6 +158,7 @@
                 └── 📁secrets
                 ├── dottedcheckered.webp
                 ├── luna.png
+                ├── sayori.png
                 ├── sniffy.png
             └── 📁selections
                 └── 📁boosts
@@ -88,7 +168,9 @@
             └── 📁sprites
                 └── 📁cats
                 └── 📁characters
-                    ├── choochoo.png
+                    ├── cappy.png
+                    ├── choo-choo.png
+                    ├── owliver.png
                     ├── sniffy.png
         ├── ASSETS.md
     └── 📁data
@@ -118,6 +200,8 @@
             ├── tutorial.txt
         ├── TUTORIAL.md
     └── 📁src
+        └── 📁__pycache__
+            ├── app.cpython-314.pyc
         └── 📁game
             └── 📁__pycache__
                 ├── actions.cpython-314.pyc
@@ -157,7 +241,6 @@
                 └── 📁__pycache__
                     ├── common_dice.cpython-314.pyc
                     ├── dice.cpython-314.pyc
-                ├── behaviors.py
                 ├── common_dice.py
                 ├── dice.py
                 ├── epic_dice.py
@@ -244,6 +327,7 @@
             ├── themes.py
         ├── app.py
         ├── main.py
+        ├── test.py
     └── 📁web
         └── 📁static
             └── 📁css
@@ -286,6 +370,7 @@
                 ├── scoreboard.html
                 ├── selection.html
             └── 📁tooltips
+                ├── odds.html
                 ├── powerup.html
                 ├── stats.html
             ├── index.html
