@@ -51,6 +51,73 @@ const playerPositions = Object.fromEntries(
     sprites.map(sprite => [sprite.id, 1])
 );
 
+function updatePlayerIndicators() {
+    const viewport = document.querySelector(".board-scroll");
+    const indicators = document.querySelector(".player-indicators");
+
+    if (!viewport || !indicators) return;
+
+    const viewportRect = viewport.getBoundingClientRect();
+    const centerX = viewportRect.width / 2;
+    const centerY = viewportRect.height / 2;
+
+    const directions = ["left", "right", "up", "down"];
+
+    Object.keys(playerPositions).forEach(playerId => {
+        const sprite = document.getElementById(playerId);
+        const indicator = indicators.querySelector(
+            `[data-player="${playerId}"]`
+        );
+
+        if (!sprite || !indicator) return;
+
+        const spriteRect = sprite.getBoundingClientRect();
+
+        const outside =
+            spriteRect.right <= viewportRect.left ||
+            spriteRect.left >= viewportRect.right ||
+            spriteRect.bottom <= viewportRect.top ||
+            spriteRect.top >= viewportRect.bottom;
+
+        if (!outside) {
+            indicator.style.visibility = "hidden";
+            return;
+        }
+
+        const targetX = spriteRect.left + spriteRect.width / 2 - viewportRect.left;
+        const targetY = spriteRect.top + spriteRect.height / 2 - viewportRect.top;
+
+        const dx = targetX - centerX;
+        const dy = targetY - centerY;
+
+        const halfWidth = centerX - indicator.offsetWidth / 2 - 4;
+        const halfHeight = centerY - indicator.offsetHeight / 2 - 4;
+
+        const tx = dx === 0 ? Infinity : halfWidth / Math.abs(dx);
+        const ty = dy === 0 ? Infinity : halfHeight / Math.abs(dy);
+
+        const horizontal = tx < ty;
+        const scale = Math.min(tx, ty);
+
+        const x = centerX + dx * scale;
+        const y = centerY + dy * scale;
+
+        indicator.style.left = `${x}px`;
+        indicator.style.top = `${y}px`;
+        indicator.style.visibility = "visible";
+
+        directions.forEach(direction =>
+            indicator.classList.remove(`point-${direction}`)
+        );
+
+        const direction = horizontal
+            ? (dx < 0 ? "left" : "right")
+            : (dy < 0 ? "up" : "down");
+
+        indicator.classList.add(`point-${direction}`);
+    });
+}
+
 function positionSprite(playerId, tileNumber, offset = [0, 0]) {
     const sprite = document.getElementById(playerId);
     const tile = document.getElementById(`tile-${tileNumber}`);
@@ -85,6 +152,12 @@ function updateTileFormation(tileNumber) {
 }
 
 updateTileFormation(1);
+
+document.querySelector(".board-grid")?.addEventListener("scroll", updatePlayerIndicators);
+
+window.addEventListener("resize", updatePlayerIndicators);
+
+updatePlayerIndicators();
 
 // SPRITE TRAVERSAL
 
@@ -158,10 +231,13 @@ async function moveSprite(playerId, path, onStep) {
 
         animation.cancel();
 
+        updatePlayerIndicators();
+
         finalTile = nextTile;
         rotation.classList.remove("animate");
     }
 
     playerPositions[playerId] = finalTile;
     updateTileFormation(finalTile);
+    updatePlayerIndicators();
 }
