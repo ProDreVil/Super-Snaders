@@ -95,6 +95,10 @@ function createStatElement(name, definition, stat, type) {
     }
 
     element.dataset.stat = name;
+    element.dataset.statValue = typeof value === "object"
+        ? `${value.current}/${value.maximum}`
+        : value;
+    element.dataset.statDescription = JSON.stringify(definition.description_data || {});
 
     if (type === "quick-access" || type === "unlocked") {
         element.addEventListener("dblclick", () => {

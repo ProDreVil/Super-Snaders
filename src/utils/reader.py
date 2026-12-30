@@ -17,6 +17,109 @@ def load_txt(relative_path):
 def rand_name():
     pass
 
+def format_description(text, keywords, extra=False):
+    segments = []
+    plain_text = ""
+    index = 0
+    keyword_names = sorted(keywords, key=len, reverse=True)
+    while index < len(text):
+        if text[index] == "`":
+            end = text.find("`", index + 1)
+            if end == -1:
+                plain_text += text[index:]
+                break
+            if plain_text:
+                segments.append({"text": plain_text, "formatting": []})
+                plain_text = ""
+            segments.append({"text": text[index + 1:end], "formatting": ["UNDERLINED"]})
+            index = end + 1
+            continue
+        matches = []
+        for keyword in keyword_names:
+            end = index + len(keyword)
+            if text[index:end].casefold() != keyword.casefold():
+                continue
+            before = text[index - 1] if index > 0 else ""
+            after = text[end] if end < len(text) else ""
+            if before.isalnum() or after.isalnum():
+                continue
+            matches.append(keyword)
+        if matches:
+            keyword = matches[0]
+            keyword_data = keywords[keyword]
+            if extra and "COLORED" in keyword_data["formatting"]:
+                plain_text += text[index:index + len(keyword)]
+                index += len(keyword)
+                continue
+            if plain_text:
+                segments.append({"text": plain_text, "formatting": []})
+                plain_text = ""
+            segments.append({
+                "text": text[index:index + len(keyword)],
+                "formatting": keyword_data["formatting"],
+                "canonical": keyword_data["canonical"],
+                "definition": keyword_data["definition"]
+            })
+            index += len(keyword)
+        else:
+            plain_text += text[index]
+            index += 1
+    if plain_text:
+        segments.append({"text": plain_text, "formatting": []})
+    return segments
+
+def parse_description(description):
+    extra = None
+    match = re.search(r'\?\?(.*?)\?\?', description)
+    if match:
+        extra = match.group(1).strip()
+        description = re.sub(r'\?\?.*?\?\?', '', description).strip()
+    keywords = load_keywords()
+    return {
+        "default": description,
+        "extra": extra,
+        "default_segments": format_description(description, keywords),
+        "extra_segments": format_description(extra, keywords, extra=True)
+            if extra else []
+    }
+
+def load_keywords():
+    lines = load_txt("data/system/keywords.txt")
+    keywords = {}
+    current_section = None
+    def register(names, section, definition=None):
+        canonical = names[0]
+        for name in names:
+            keywords[name] = {
+                "formatting": [section],
+                "canonical": canonical,
+                "definition": definition
+            }
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            current_section = line[1:-1]
+            continue
+        if line == "{stats}" and current_section == "COLORED":
+            for stat_line in load_txt("data/features/stats.txt"):
+                stat_line = stat_line.strip()
+                if not stat_line or stat_line.startswith("["):
+                    continue
+                stat_name = stat_line.split("<", 1)[0].split("{", 1)[0].strip()
+                register([stat_name], "COLORED")
+            continue
+        if current_section == "BOLDED":
+            keyword_part, _, definition_part = line.partition('"')
+            definition = definition_part.rsplit('"', 1)[0]
+        else:
+            keyword_part = line
+            definition = None
+        names = [name.strip() for name in keyword_part.split("|")]
+        register(names, current_section, definition)
+    return keywords
+
 def load_stats(stat_type=None):
     lines = load_txt("data/features/stats.txt")
     stats = {}
@@ -39,6 +142,7 @@ def load_stats(stat_type=None):
         abbreviation = abbreviation_match.group(1) if abbreviation_match else None
         description_match = re.search(r'"(.*?)"', line)
         description = description_match.group(1) if description_match else ""
+        description_data = parse_description(description)
         if "<" in line and ">" in line:
             initial_value = line.split("<", 1)[1].split(">", 1)[0].strip()
         if "{" in line and "}" in line:
@@ -53,6 +157,7 @@ def load_stats(stat_type=None):
             "default_value": default_value,
             "abbreviation": abbreviation,
             "description": description,
+            "description_data": description_data,
         }
     return stats
 
@@ -86,6 +191,41 @@ def calculate_expression(expression, variables):
     if not isinstance(result, (int, float)) or isinstance(result, bool):
         raise ValueError("Expression must produce a number.")
     return int(result) if isinstance(result, float) and result.is_integer() else result
+
+def process_description(description_data, player_stats):
+    import copy
+    result = copy.deepcopy(description_data)
+    variables = {}
+    for name, stat in player_stats.items():
+        value = stat["value"]
+        if isinstance(value, dict):
+            value = value["current"]
+        variables[name.casefold()] = value
+    calculations = []
+    keyword_definitions = {}
+    for segment_type in ("default_segments", "extra_segments"):
+        for segment in result[segment_type]:
+            if "BOLDED" in segment["formatting"]:
+                definition = segment.get("definition")
+                if definition:
+                    keyword_definitions[segment["canonical"]] = definition
+            if "UNDERLINED" not in segment["formatting"]:
+                continue
+            expression = segment["text"]
+            if not re.search(r"[a-zA-Z]", expression):
+                continue
+            try:
+                calculated = calculate_expression(expression.casefold(), variables)
+                calculations.append({"expression": expression, "result": calculated})
+                segment["text"] = str(calculated)
+            except (ValueError, SyntaxError, ZeroDivisionError):
+                continue
+    result["calculations"] = calculations
+    result["keywords"] = [
+        {"name": name, "definition": definition}
+        for name, definition in keyword_definitions.items()
+    ]
+    return result
 
 def parse_stat_value(value, variables=None):
     if "/" in value:
@@ -146,16 +286,6 @@ def load_dice_definitions():
         min_face = faces[0]
         max_face = faces[-1]
         shake_description, roll_description = descriptions.split("||", 1)
-        def parse_description(description):
-            extra = None
-            match = re.search(r'\?\?(.*?)\?\?', description)
-            if match:
-                extra = match.group(1).strip()
-                description = re.sub(r'\?\?.*?\?\?', '', description).strip()
-            return {
-                "default": description.strip(),
-                "extra": extra
-            }
         shake_description = parse_description(shake_description)
         roll_description = parse_description(roll_description)
         face_range = f"{min_face}~{max_face}"
@@ -163,6 +293,10 @@ def load_dice_definitions():
             description["default"] = description["default"].replace("`faces`", face_range)
             if description["extra"]:
                 description["extra"] = description["extra"].replace("`faces`", face_range)
+            for segment in description["default_segments"]:
+                segment["text"] = segment["text"].replace("faces", face_range)
+            for segment in description["extra_segments"]:
+                segment["text"] = segment["text"].replace("faces", face_range)
         dice_definitions[name.strip()] = {
             "name": name.strip(),
             "tier": current_tier,
@@ -184,3 +318,7 @@ if __name__ == "__main__":
         print(f"Shake Cost: {definition['shake_cost']} MP")
         print(f"Roll: {definition['descriptions']['roll']}")
         print(f"Shake: {definition['descriptions']['shake']}")
+    stats = load_stats()
+    for name, definition in stats.items():
+        print(f"\n{name}")
+        print(definition["description_data"])

@@ -32,6 +32,7 @@
             {% include "components/shop.html" %}
         </div>
         {% include "tooltips/odds.html" %}
+        {% include "tooltips/stats.html" %}
     </main>
     <script src="{{ url_for('static', filename='js/animations/background.js') }}"></script>
     <script src="{{ url_for('static', filename='js/animations/marquee.js') }}"></script>
@@ -40,5 +41,6 @@
     <script src="{{ url_for('static', filename='js/game/stats.js') }}"></script>
     <script src="{{ url_for('static', filename='js/game/traversal.js') }}"></script>
     <script src="{{ url_for('static', filename='js/overlays/actions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/overlays/tooltips.js') }}"></script>
 </body>
 </html>

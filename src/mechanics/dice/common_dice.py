@@ -49,4 +49,8 @@ def classic_dice_roll(dice_state):
     probabilities = list(weights.values())
     result = random.choices(faces, weights=probabilities, k=1)[0]
     dice_state["last_roll"] = result
+    dice_state["shake_bonuses"] = {
+        face: 0 for face in dice_state["faces"]
+    }
+    update_dice_weights(dice_state, update_top_face=False)
     return result

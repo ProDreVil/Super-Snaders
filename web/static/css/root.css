@@ -78,10 +78,9 @@
     );
     /* VITALITY STATS */
     --health-color: #42c96b;
-    --shield-color: #e3e8f0;
     --rejuvenation-color: #6fdc8c;
     --lifesteal-color: #2fa458;
-    --lives-color: #d96ba6;
+    --lives-color: #f3a2cf;
     /* MANAFLOW STATS */
     --mana-color: #4999e8;
     --replenishment-color: #72b4f0;

@@ -53,11 +53,11 @@ if (firstDie) {
             const dieSlug = status.name
                 .toLowerCase()
                 .replace(/'/g, "")
-                .replace(/\s+/g, "-");
+                .replace(/\s+/g, "–");
             currentDieImage = `${dieSlug}-flat.png`;
 
             if (updateFace) {
-                resultDisplay.textContent = "-";
+                resultDisplay.textContent = "–";
                 diePip.style.setProperty(
                     "--pip-image",
                     `url("/assets/images/build/dice/${currentFaceImages[status.top_face]}-pip.png")`
@@ -108,40 +108,44 @@ if (firstDie) {
             });
     }
 
-    infoButton.addEventListener("mouseenter", () => {
-        if (!diceStatusLoaded) return;
+    let oddsTooltipTimeout = null;
 
-        renderDiceOdds();
-        oddsTooltip.hidden = false;
-    });
-
-    infoButton.addEventListener("mousemove", (event) => {
+    function positionOddsTooltip(event) {
         oddsTooltip.style.left = `${event.clientX + 6}px`;
         oddsTooltip.style.top = `${event.clientY - oddsTooltip.offsetHeight - 6}px`;
+    }
+
+    infoButton.addEventListener("mouseenter", (event) => {
+        if (!diceStatusLoaded) return;
+
+        clearTimeout(oddsTooltipTimeout);
+
+        oddsTooltipTimeout = setTimeout(() => {
+            renderDiceOdds();
+
+            oddsTooltip.hidden = false;
+            positionOddsTooltip(event);
+            oddsTooltip.style.opacity = "0";
+
+            requestAnimationFrame(() => {
+                oddsTooltip.style.opacity = "1";
+            });
+        }, 200);
     });
 
+    infoButton.addEventListener("mousemove", positionOddsTooltip);
+
     infoButton.addEventListener("mouseleave", () => {
-        oddsTooltip.hidden = true;
+        clearTimeout(oddsTooltipTimeout);
+
+        oddsTooltip.style.opacity = "0";
+
+        setTimeout(() => {
+            oddsTooltip.hidden = true;
+        }, 150);
     });
 
     updateDiceStatus(true);
-
-    rollButton.addEventListener("click", async () => {
-        rollButton.disabled = true;
-
-        try {
-            const result = await requestDice("roll");
-            resultDisplay.textContent = result.last_roll;
-            diePip.style.setProperty(
-                "--pip-image",
-                `url("/assets/images/build/dice/${currentFaceImages[result.last_roll]}-pip.png")`
-            );
-        } catch (error) {
-            console.error("Dice roll error:", error);
-        } finally {
-            await updateDiceStatus();
-        }
-    });
 
     shakeButton.addEventListener("click", async () => {
         shakeButton.disabled = true;
@@ -160,6 +164,25 @@ if (firstDie) {
             console.error("Dice shake error:", error);
         } finally {
             await updateDiceStatus(true);
+            await updatePlayerStats();
+        }
+    });
+
+    rollButton.addEventListener("click", async () => {
+        rollButton.disabled = true;
+
+        try {
+            const result = await requestDice("roll");
+            resultDisplay.textContent = result.last_roll;
+            diePip.style.setProperty(
+                "--pip-image",
+                `url("/assets/images/build/dice/${currentFaceImages[result.last_roll]}-pip.png")`
+            );
+        } catch (error) {
+            console.error("Dice roll error:", error);
+        } finally {
+            await updateDiceStatus(false);
+            await updatePlayerStats();
         }
     });
 }

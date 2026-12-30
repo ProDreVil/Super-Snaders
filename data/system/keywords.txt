@@ -1,0 +1,16 @@
+[COLORED]
+{stats}
+Cards
+Dice
+Items
+Lives | Life
+
+[BOLDED]
+Afterturn "Ends exactly after your turn."
+Cycle "Ends after a full rotation. Starts at your turn, ends 1 turn before yours."
+Level up | Leveling up "Filling up your Experience bar."
+Round End "At the end of the round."
+Round Start "At the start the round"
+Traverse "The act of your character moving."
+Turn Start "At the start of your turn."
+Turn End "At the end of your turn"

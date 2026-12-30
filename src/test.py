@@ -1,6 +1,5 @@
-from utils.reader import load_stats
+from utils.reader import load_dice_definitions
+from pprint import pprint
 
-stats = load_stats()
-
-for name, definition in stats.items():
-    print(name, "->", definition["description"])
+dice = load_dice_definitions()
+pprint(dice["Classic Die"]["descriptions"]["shake"])

@@ -113,13 +113,26 @@
     min-width: 0;
 }
 
-.stat.health { --stat-color: var(--health-color); }
-.stat.mana { --stat-color: var(--mana-color); }
-.stat.experience { --stat-color: var(--experience-color); }
-
 .stat-name {
     color: var(--text-muted);
     font-size: 0.75rem;
+}
+
+.stat-value {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2rem;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.stat:hover .stat-value,
+.quick-access-stat:hover .stat-value,
+.unlocked-stat:hover .stat-value {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: rgb(from var(--stat-color) r g b / 80%);
+    text-underline-offset: 0.2rem;
 }
 
 .effects-area {

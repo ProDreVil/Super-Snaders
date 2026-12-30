@@ -360,6 +360,10 @@
     font-size: 0.8rem;
     line-height: 1;
     color: var(--text-primary);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    top: 0.5px;
+    left: -0.5px;
 }
 
 .die-value.die-value-disabled {
