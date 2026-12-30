@@ -238,7 +238,7 @@
     display: none;
 }
 
-.inventory-item {
+.action-item {
     gap: 0.35rem;
     padding: 0.35rem;
     background: var(--surface-slot);
@@ -247,10 +247,10 @@
 }
 
 /* =========================
-        INVENTORY
+        CARDS & DICE
 ========================= */
 
-.inventory-name {
+.action-name {
     font-family: var(--font-primary);
     font-weight: 600;
     font-size: 0.75rem;
@@ -262,7 +262,7 @@
     color: var(--text-primary);
 }
 
-.inventory-info {
+.action-info {
     top: -0.25rem;
     right: -0.25rem;
     width: 0.75rem;
@@ -283,13 +283,13 @@
     opacity: 0.8;
 }
 
-.inventory-info:hover,
-.inventory-info:focus-visible {
+.action-info:hover,
+.action-info:focus-visible {
     color: var(--tone);
     border-color: var(--tone);
 }
 
-.inventory-icon {
+.action-icon {
     height: 4.5rem;
     width: 6rem;
     aspect-ratio: 1;
@@ -320,7 +320,7 @@
     mask-repeat: no-repeat;
 }
 
-.inventory-cost {
+.action-cost {
     bottom: 0.2rem;
     align-items: baseline;
     margin: 0.15rem;
@@ -331,10 +331,10 @@
     color: var(--text-secondary);
 }
 
-.inventory-cost-s { left: 0.25rem; }
-.inventory-cost-r { right: 0.25rem; }
+.action-cost-s { left: 0.25rem; }
+.action-cost-r { right: 0.25rem; }
 
-.inventory-cost b {
+.action-cost b {
     font-family: var(--font-primary);
     font-size: 0.55rem;
     color: var(--text-muted);
@@ -375,17 +375,17 @@
         ACTIONS
 ========================= */
 
-.inventory-actions {
+.action-sub-area {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.35rem;
 }
 
-.inventory-actions.single {
+.action-sub-area.single {
     grid-template-columns: 1fr;
 }
 
-.inventory-button {
+.action-sub-button {
     padding: 0.2rem 0.25rem;
     background: var(--surface-slot);
     color: var(--text-secondary);
@@ -397,11 +397,11 @@
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.inventory-button:hover:not(:disabled) {
+.action-sub-button:hover:not(:disabled) {
     border-color: var(--tone);
 }
 
-.inventory-button:disabled {
+.action-sub-button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
@@ -420,7 +420,7 @@
         EMPTY STATE
 ========================= */
 
-.inventory-empty {
+.action-empty {
     padding: 0.75rem 1.5rem;
     border: 0.1rem dashed var(--border-default);
     border-radius: 0.35rem;

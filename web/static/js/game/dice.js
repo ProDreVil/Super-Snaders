@@ -16,16 +16,16 @@ async function requestDice(action, confirmed = false) {
     return result;
 }
 
-const firstDie = document.querySelector("#dice-slots .inventory-item");
+const firstDie = document.querySelector("#dice-slots .action-item");
 
 if (firstDie) {
     const rollButton = firstDie.querySelector(".die-roll");
-    const shakeButton = firstDie.querySelector(".inventory-actions button:first-child");
-    const shakeCostDisplay = firstDie.querySelector(".inventory-cost-s");
-    const rollCostDisplay = firstDie.querySelector(".inventory-cost-r");
+    const shakeButton = firstDie.querySelector(".action-sub-area button:first-child");
+    const shakeCostDisplay = firstDie.querySelector(".action-cost-s");
+    const rollCostDisplay = firstDie.querySelector(".action-cost-r");
     const resultDisplay = firstDie.querySelector(".die-value b");
     const diePip = firstDie.querySelector(".die-pip");
-    const infoButton = firstDie.querySelector(".inventory-info");
+    const infoButton = firstDie.querySelector(".action-info");
     const oddsTooltip = document.querySelector("#dice-odds-tooltip");
     const oddsContent = document.querySelector("#dice-odds-content");
     let currentOdds = {};
@@ -57,6 +57,7 @@ if (firstDie) {
             currentDieImage = `${dieSlug}-flat.png`;
 
             if (updateFace) {
+                resultDisplay.textContent = "-";
                 diePip.style.setProperty(
                     "--pip-image",
                     `url("/assets/images/build/dice/${currentFaceImages[status.top_face]}-pip.png")`

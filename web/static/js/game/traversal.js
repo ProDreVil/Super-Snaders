@@ -34,6 +34,33 @@ async function movePlayer(playerId, movement) {
     }
 }
 
+async function refreshActivePlayerUI() {
+    await updatePlayerStats();
+    await window.updateDiceStatus(true);
+}
+
+async function skipPlayer() {
+    const button = document.querySelector(".action-skip");
+    button.disabled = true;
+
+    try {
+        const response = await fetch("/api/skip", {
+            method: "POST"
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Skipping turn failed");
+        }
+
+        await refreshActivePlayerUI();
+    } catch (error) {
+        console.error("Skip error:", error);
+    } finally {
+        button.disabled = false;
+    }
+}
+
 async function goPlayer() {
     const button = document.querySelector(".action-go");
 
@@ -62,8 +89,7 @@ async function goPlayer() {
 
         window.actionsPanel.setMoveCount(0);
 
-        await updatePlayerStats();
-        await window.updateDiceStatus(true);
+        await refreshActivePlayerUI();
 
     } catch (error) {
         console.error("Go error:", error);
@@ -72,4 +98,5 @@ async function goPlayer() {
     }
 }
 
+document.querySelector(".action-skip").addEventListener("click", skipPlayer);
 document.querySelector(".action-go").addEventListener("click", goPlayer);
