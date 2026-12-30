@@ -132,9 +132,54 @@ async function toggleQuickAccess(statName) {
     }
 }
 
-async function updatePlayerStats() {
+async function updateStat(statName) {
+    const start = performance.now();
+
     const game = await fetchGameStatus();
-    const definitions = await fetchStatDefinitions();
+    console.log("Game fetch:", performance.now() - start);
+    if (!game) return;
+
+    const activePlayer = game.players[game.active_player];
+    if (!activePlayer) return;
+
+    const stat = activePlayer.stats[statName];
+
+    if (!stat) return;
+
+    const element = [...document.querySelectorAll("[data-stat]")]
+        .find(element => element.dataset.stat === statName);
+
+    if (!element) return;
+
+    const value = stat.value;
+    
+    element.dataset.statValue = typeof value === "object"
+        ? `${value.current}/${value.maximum}`
+        : value;
+
+    if (element.querySelector("[data-stat-progress]")) {
+        const percentage = value.maximum > 0
+            ? (value.current / value.maximum) * 100
+            : 0;
+
+        element.querySelector("[data-stat-progress]").style.width =
+            `${Math.min(100, Math.max(0, percentage))}%`;
+
+        element.querySelector("[data-stat-value]").textContent =
+            `${value.current}/${value.maximum}`;
+    } else {
+        element.querySelector(".stat-value").textContent =
+            typeof value === "object"
+                ? `${value.current}/${value.maximum}`
+                : value;
+    }
+}
+
+async function updatePlayerStats() {
+    const [game, definitions] = await Promise.all([
+        fetchGameStatus(),
+        fetchStatDefinitions()
+    ]);
 
     if (!game || !definitions) return;
 

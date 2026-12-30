@@ -94,7 +94,12 @@ reset_game_state()
 @app.route("/")
 def index():
     reset_game_state()
-    return render_template("index.html")
+
+    return render_template(
+        "index.html",
+        board=game_state["board"],
+        board_size=game_state["board_size"]
+    )
 
 ASSET_FOLDER = Path(__file__).resolve().parent.parent / "assets"
 

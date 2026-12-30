@@ -181,6 +181,7 @@ if (firstDie) {
 
         try {
             let result = await requestDice("shake");
+            updateStat("Mana");
 
             if (result.confirmation_required) {
                 run.cancel();
@@ -191,6 +192,7 @@ if (firstDie) {
 
                 run = DiceAnim.play("shake", firstDie, { faces: faceList() });
                 result = await requestDice("shake", true);
+                updateStat("Mana");
             }
         } catch (error) {
             console.error("Dice shake error:", error);
@@ -206,7 +208,6 @@ if (firstDie) {
 
             applyButtons(status);
             busy = false;
-            await updatePlayerStats();
         }
     });
 
@@ -223,6 +224,7 @@ if (firstDie) {
 
         try {
             result = await requestDice("roll");
+            updateStat("Mana");
         } catch (error) {
             console.error("Dice roll error:", error);
             run.cancel();
@@ -242,7 +244,6 @@ if (firstDie) {
 
             applyButtons(status);
             busy = false;
-            await updatePlayerStats();
         }
     });
 }

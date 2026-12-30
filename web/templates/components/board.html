@@ -1,10 +1,9 @@
 <section class="board-container container-panel solid-border w-auto flex-col flex-1">
     <div class="board-scroll relative flex-1">
         <div class="board-grid flex h-full flex-1 relative">
-            {% for row in range(10) %}
+            {% for row in board %}
                 <div class="board-row">
-                    {% for col in range(10) %}
-                        {% set tile = row * 10 + (9 - col if row % 2 else col) + 1 %}
+                    {% for tile in row %}
                         <div id="tile-{{ tile }}" class="board-tile flex-end relative {{ 'odd' if tile % 2 else 'even' }} {{ 'tile-start' if tile == 1 else '' }}">
                             <span class="tile-number">{{ tile }}</span>
                         </div>
