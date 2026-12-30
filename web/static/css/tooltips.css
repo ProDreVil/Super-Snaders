@@ -176,7 +176,7 @@
 }
 
 .stat-tooltip-hint {
-    margin-top: 0.5rem;
+    margin: 1rem 0 -0.5rem 0;
     font-size: 0.7rem;
     color: var(--text-secondary);
     opacity: 0.65;
@@ -194,47 +194,74 @@
 }
 
 .stat-tooltip-expanded {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
     box-sizing: border-box;
     width: 20rem;
     max-width: 20rem;
     margin: 0 -0.8rem -0.8rem;
     padding: 0.8rem;
     background: var(--surface-main);
-    font-family: var(--font-tertiary);
     border-top: 0.1rem dashed var(--border-default);
 }
 
+.stat-tooltip-expanded:has(.stat-tooltip-section:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-tooltip-expanded[hidden] {
+    display: none;
+}
+
 .stat-tooltip-section {
-    display: flex;
-    flex-direction: column;
     gap: 0.35rem;
 }
 
 .stat-tooltip-section + .stat-tooltip-section {
-    margin-top: 0.8rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--surface-panel);
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
 }
 
 .stat-tooltip-section-title {
-    font-family: var(--font-secondary);
     font-weight: 700;
     font-size: 0.8rem;
-    opacity: 0.75;
+    text-align: center;
+    padding-bottom: 0.4rem;
     margin-bottom: 0.15rem;
+    border-bottom: 0.1rem solid var(--border-default);
+}
+
+.stat-tooltip-calculation-entry {
+    border: 0.1rem dotted var(--border-default);
 }
 
 .stat-tooltip-calculation {
+    font-family: var(--font-tertiary);
     font-size: 0.8rem;
+    background: var(--surface-panel);
+    padding: 0.2rem 0.35rem;
+}
+
+.stat-tooltip-calculation-result {
+    font-family: var(--font-tertiary);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--surface-slot);
+    padding: 0.25rem 0.5rem;
 }
 
 .stat-tooltip-keyword {
-    display: flex;
-    flex-direction: column;
     gap: 0.15rem;
     font-size: 0.8rem;
 }
 
-/* .stat-tooltip-keyword strong {
-    font-family: var(--font-primary);
-} */
+.stat-tooltip-keyword strong {
+    font-size: 0.8rem;
+}
+
+.stat-tooltip-keyword span {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}

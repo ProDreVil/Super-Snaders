@@ -1,16 +1,25 @@
 [COLORED]
 {stats}
-Cards
-Dice
-Items
+Boosts | Boost
+Cards | Card
+Dice | Die
+Items | Item
 Lives | Life
+Quirks | Quirk
+Sacrifices | Sacrifice
 
 [BOLDED]
 Afterturn "Ends exactly after your turn."
+Boosts | Boost "Instant stat benefits that can stack."
+Cards | Card "Instant abilities that could be used on your turn."
 Cycle "Ends after a full rotation. Starts at your turn, ends 1 turn before yours."
+Dice | Die "Your primary tool to explore the board."
+Items | Item "Equipabbles that grants stats and a special."
 Level up | Leveling up "Filling up your Experience bar."
+Quirks | Quirk "Playful perks that change the way you play."
 Round End "At the end of the round."
 Round Start "At the start the round"
+Sacrifices | Sacrifice "Provides a blessing and a curse at a cost of a Max Life."
 Traverse "The act of your character moving."
 Turn Start "At the start of your turn."
 Turn End "At the end of your turn"

@@ -62,28 +62,28 @@
     align-items: center;
 }
 
-.dice-label {
-    color: var(--dice-label);
+.dice-color {
+    color: var(--dice-color);
 }
 
-.boosts-label {
-    color: var(--boosts-label);
+.boosts-color {
+    color: var(--boosts-color);
 }
 
-.quirks-label {
-    color: var(--quirks-label);
+.quirks-color {
+    color: var(--quirks-color);
 }
 
-.cards-label {
-    color: var(--cards-label);
+.cards-color {
+    color: var(--cards-color);
 }
 
-.items-label {
-    color: var(--items-label);
+.items-color {
+    color: var(--items-color);
 }
 
-.sacrifices-label {
-    color: var(--sacrifices-label);
+.sacrifices-color {
+    color: var(--sacrifices-color);
 }
 
 .inventory-slots {

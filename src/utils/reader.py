@@ -90,11 +90,17 @@ def load_keywords():
     def register(names, section, definition=None):
         canonical = names[0]
         for name in names:
-            keywords[name] = {
-                "formatting": [section],
-                "canonical": canonical,
-                "definition": definition
-            }
+            if name not in keywords:
+                keywords[name] = {
+                    "formatting": [],
+                    "canonical": canonical,
+                    "definition": None
+                }
+            entry = keywords[name]
+            if section not in entry["formatting"]:
+                entry["formatting"].append(section)
+            if definition:
+                entry["definition"] = definition
     for line in lines:
         line = line.strip()
         if not line:
@@ -161,6 +167,15 @@ def load_stats(stat_type=None):
         }
     return stats
 
+def substitute_expression(expression, variables):
+    for name, value in variables.items():
+        expression = re.sub(
+            rf"\b{re.escape(name)}\b",
+            lambda _: str(value),
+            expression
+        )
+    return expression
+
 def calculate_expression(expression, variables):
     variable_names = {}
     for index, (name, value) in enumerate(variables.items()):
@@ -215,8 +230,9 @@ def process_description(description_data, player_stats):
             if not re.search(r"[a-zA-Z]", expression):
                 continue
             try:
+                substituted = substitute_expression(expression.casefold(), variables)
                 calculated = calculate_expression(expression.casefold(), variables)
-                calculations.append({"expression": expression, "result": calculated})
+                calculations.append({"expression": expression, "substituted": substituted, "result": calculated})
                 segment["text"] = str(calculated)
             except (ValueError, SyntaxError, ZeroDivisionError):
                 continue

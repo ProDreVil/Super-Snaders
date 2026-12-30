@@ -350,7 +350,7 @@
     min-width: 1.5rem;
     padding: 0 0.35rem;
     border-radius: 999px;
-    border: 0.1rem solid color-mix(in srgb, var(--dice-label) 50%, transparent);
+    border: 0.1rem solid color-mix(in srgb, var(--dice-color) 50%, transparent);
     background: linear-gradient(var(--surface-panel)), var(--surface-recessed);
     transition: border-color 0.2s ease;
 }
@@ -362,8 +362,8 @@
     color: var(--text-primary);
     text-align: center;
     font-variant-numeric: tabular-nums;
-    top: 0.5px;
-    left: -0.5px;
+    top: 0.75px;
+    left: -0.75px;
 }
 
 .die-value.die-value-disabled {
@@ -430,6 +430,33 @@
     border-radius: 0.35rem;
     color: var(--text-muted);
     font-size: 0.85rem;
+}
+
+/* =========================
+        DICE ANIMATIONS
+   (append to actions.css)
+========================= */
+
+.action-icon {
+    isolation: isolate;          /* keeps the shadow behind the die, above the box background */
+}
+
+.die-flat,
+.die-pip {
+    will-change: transform;
+}
+
+.die-shadow {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 0.5rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6), transparent 70%);
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
 }
 
 /* =========================

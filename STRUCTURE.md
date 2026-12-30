@@ -36,14 +36,14 @@
                     ├── 8-bit-die-flat.png
                     ├── 8-pip.png
                     ├── 9-pip.png
+                    ├── aqua-die-cube.png
+                    ├── aqua-die-flat.png
+                    ├── azure-die-cube.png
+                    ├── azure-die-flat.png
                     ├── binary-die-cube.png
                     ├── binary-die-flat.png
-                    ├── blue_cube.png
-                    ├── blue_flat_blank.png
                     ├── broken-die-cube.png
                     ├── broken-die-flat.png
-                    ├── brown_cube.png
-                    ├── brown_flat_blank.png
                     ├── cardboard-die-cube.png
                     ├── cardboard-die-flat.png
                     ├── casino-die-cube.png
@@ -52,17 +52,19 @@
                     ├── chaos-die-flat.png
                     ├── cheese-die-cube.png
                     ├── cheese-die-flat.png
+                    ├── chrome-die-cube.png
+                    ├── chrome-die-flat.png
                     ├── classic-die-cube.png
                     ├── classic-die-flat.png
                     ├── clockwork-die-cube.png
                     ├── clockwork-die-flat.png
+                    ├── cocoa-die-cube.png
+                    ├── cocoa-die-flat.png
                     ├── coin-ladder.png
                     ├── coin-mugshot.png
                     ├── coin-snake.png
                     ├── cute-die-cube.png
                     ├── cute-die-flat.png
-                    ├── cyan_cube.png
-                    ├── cyan_flat_blank.png
                     ├── devils-die-cube.png
                     ├── devils-die-flat.png
                     ├── dodecahedron-die-flat.png
@@ -77,8 +79,6 @@
                     ├── glass-die-flat.png
                     ├── golden-die-cube.png
                     ├── golden-die-flat.png
-                    ├── gray-die-cube.png
-                    ├── gray-die-flat.png
                     ├── hologram-die-cube.png
                     ├── hologram-die-flat.png
                     ├── ice-die-cube.png
@@ -90,13 +90,13 @@
                     ├── metal-die-flat.png
                     ├── mimic-die-cube.png
                     ├── mimic-die-flat.png
+                    ├── mystic-die-cube.png
+                    ├── mystic-die-flat.png
                     ├── onion-die-cube.png
                     ├── onion-die-flat.png
                     ├── parity-die-cube.png
                     ├── parity-die-flat-even.png
                     ├── parity-die-flat-odd.png
-                    ├── purple_cube.png
-                    ├── purple_flat_blank.png
                     ├── rainbow-die-cube.png
                     ├── rainbow-die-flat.png
                     ├── retro-die-cube.png
@@ -114,20 +114,33 @@
             └── 📁emblems
                 └── 📁effects
                     ├── bleed-icon.png
+                    ├── boon-icon.png
                     ├── burn-icon.png
+                    ├── cripple-icon.png
                     ├── electrocute-icon.png
+                    ├── focus-icon.png
+                    ├── fortune-icon.png
+                    ├── haste-icon.png
+                    ├── invulnerable-icon.png
+                    ├── momentum-icon.png
+                    ├── prosperity-icon.png
+                    ├── resonance-icon.png
+                    ├── shield-icon.png
+                    ├── strength-icon.png
                 └── 📁fragments
                 └── 📁stats
                     ├── backtrack-generation-icon.png
                     ├── backtrack-icon.png
                     ├── cash-icon.png
-                    ├── crit-chance-icon.png
-                    ├── crit-multiplier-icon.png
+                    ├── counter-icon.png
+                    ├── critical-chance-icon.png
+                    ├── critical-multiplier-icon.png
                     ├── dice-cost-icon.png
                     ├── discount-icon.png
                     ├── dodge-icon.png
                     ├── economy-icon.png
                     ├── experience-icon.png
+                    ├── fatality-icon.png
                     ├── ferocity-icon.png
                     ├── health-icon.png
                     ├── hoppies-icon.png
@@ -194,6 +207,7 @@
             ├── tiles.txt
         └── 📁system
             ├── flow.txt
+            ├── keywords.txt
             ├── log.txt
             ├── names.txt
             ├── personalities.txt
@@ -322,9 +336,7 @@
                 ├── file.cpython-314.pyc
                 ├── reader.cpython-314.pyc
             ├── config.py
-            ├── font.py
             ├── reader.py
-            ├── themes.py
         ├── app.py
         ├── main.py
         ├── test.py
@@ -349,7 +361,7 @@
                     ├── sprites.js
                 └── 📁game
                     ├── dice.js
-                    ├── moves.js
+                    ├── stats.js
                     ├── traversal.js
                 └── 📁overlays
                     ├── actions.js

@@ -32,8 +32,26 @@ if (firstDie) {
     let diceStatusLoaded = false;
     let currentFaceImages = {};
     let currentDieImage = "";
+    let currentTopFace = null;
+    let busy = false;
 
-    async function updateDiceStatus(updateFace = false) {
+    const faceCss = face => `url("/assets/images/build/dice/${currentFaceImages[face]}-pip.png")`;
+    const faceList = () => [...new Set(Object.values(currentFaceImages))]
+        .map(name => `url("/assets/images/build/dice/${name}-pip.png")`);
+
+    function preloadFaces() {
+        new Set(Object.values(currentFaceImages)).forEach(name => {
+            new Image().src = `/assets/images/build/dice/${name}-pip.png`;
+        });
+    }
+
+    function applyButtons(status) {
+        if (!status) return;
+        shakeButton.disabled = !status.can_shake;
+        rollButton.disabled = !status.can_roll;
+    }
+
+    async function updateDiceStatus(updateFace = false, holdButtons = false) {
         try {
             const response = await fetch("/api/dice/status");
             const status = await response.json();
@@ -42,18 +60,19 @@ if (firstDie) {
                 throw new Error(status.error || "Failed to get dice status");
             }
 
-            shakeButton.disabled = !status.can_shake;
-            rollButton.disabled = !status.can_roll;
+            if (!holdButtons) applyButtons(status);
             shakeCostDisplay.textContent = status.shake_cost;
             rollCostDisplay.textContent = status.roll_cost;
             currentFaceImages = status.face_images;
             currentOdds = status.odds;
+            currentTopFace = status.top_face;
             diceStatusLoaded = true;
+            preloadFaces();
 
             const dieSlug = status.name
                 .toLowerCase()
                 .replace(/'/g, "")
-                .replace(/\s+/g, "–");
+                .replace(/\s+/g, "-");
             currentDieImage = `${dieSlug}-flat.png`;
 
             if (updateFace) {
@@ -64,8 +83,10 @@ if (firstDie) {
                 );
             }
 
+            return status;
         } catch (error) {
             console.error("Dice status error:", error);
+            return null;
         }
     }
 
@@ -147,41 +168,80 @@ if (firstDie) {
 
     updateDiceStatus(true);
 
+    /* ---------- SHAKE ----------
+       The animation starts on click and the server answers in parallel.
+       run.land() waits for the rattle to finish, then pops onto the new top face. */
     shakeButton.addEventListener("click", async () => {
+        if (busy) return;
+        busy = true;
         shakeButton.disabled = true;
+        rollButton.disabled = true;
+
+        let run = DiceAnim.play("shake", firstDie, { faces: faceList() });
 
         try {
             let result = await requestDice("shake");
 
             if (result.confirmation_required) {
+                run.cancel();
+
                 if (!window.confirm("Shake this die while reserving enough Mana for a roll?")) {
                     return;
                 }
 
+                run = DiceAnim.play("shake", firstDie, { faces: faceList() });
                 result = await requestDice("shake", true);
             }
         } catch (error) {
             console.error("Dice shake error:", error);
+            run.cancel();
         } finally {
-            await updateDiceStatus(true);
+            const status = await updateDiceStatus(false, true);
+
+            if (run.active && status) {
+                await run.land(faceCss(status.top_face), () => {
+                    resultDisplay.textContent = "-";
+                });
+            }
+
+            applyButtons(status);
+            busy = false;
             await updatePlayerStats();
         }
     });
 
+    /* ---------- ROLL ----------
+       Hops and spins while the server decides, then lands on the real result. */
     rollButton.addEventListener("click", async () => {
+        if (busy) return;
+        busy = true;
+        shakeButton.disabled = true;
         rollButton.disabled = true;
 
+        const run = DiceAnim.play("roll", firstDie, { faces: faceList() });
+        let result = null;
+
         try {
-            const result = await requestDice("roll");
-            resultDisplay.textContent = result.last_roll;
-            diePip.style.setProperty(
-                "--pip-image",
-                `url("/assets/images/build/dice/${currentFaceImages[result.last_roll]}-pip.png")`
-            );
+            result = await requestDice("roll");
         } catch (error) {
             console.error("Dice roll error:", error);
+            run.cancel();
         } finally {
-            await updateDiceStatus(false);
+            const status = await updateDiceStatus(false, true);
+
+            if (result) {
+                const show = () => { resultDisplay.textContent = result.last_roll; };
+
+                if (run.active) {
+                    await run.land(faceCss(result.last_roll), show);
+                } else {
+                    show();
+                    diePip.style.setProperty("--pip-image", faceCss(result.last_roll));
+                }
+            }
+
+            applyButtons(status);
+            busy = false;
             await updatePlayerStats();
         }
     });

@@ -74,6 +74,7 @@ function renderExpanded(calculations, keywords) {
 
         const section = document.createElement("div");
         section.classList.add("stat-tooltip-section");
+        section.classList.add("flex-col");
 
         const heading = document.createElement("div");
         heading.classList.add("stat-tooltip-section-title");
@@ -90,15 +91,23 @@ function renderExpanded(calculations, keywords) {
 
     addSection("Calculations", calculations, calculation => {
         const element = document.createElement("div");
-        element.classList.add("stat-tooltip-calculation");
-        element.textContent =
-            `${calculation.expression} = ${calculation.result}`;
+        element.classList.add("stat-tooltip-calculation-entry");
+        const expression = document.createElement("div");
+        expression.classList.add("stat-tooltip-calculation");
+        expression.textContent = calculation.expression;
+
+        const substituted = document.createElement("div");
+        substituted.classList.add("stat-tooltip-calculation-result");
+        substituted.textContent = `${calculation.substituted} = ${calculation.result}`;
+
+        element.append(expression, substituted);
         return element;
     });
 
     addSection("Keywords", keywords, keyword => {
         const element = document.createElement("div");
         element.classList.add("stat-tooltip-keyword");
+        element.classList.add("flex-col");
 
         const name = document.createElement("strong");
         name.textContent = keyword.name;
