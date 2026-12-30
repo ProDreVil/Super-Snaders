@@ -101,7 +101,9 @@
     --die-cost-color: #a6c94a;
     /* OFFENSE STATS */
     --power-color: #f0883e;
+    --fatality-color: #e8e4ee;
     --ferocity-color: #b8693a;
+    --counter-color: #d49a52;
     --critical-chance-color: #f89c4a;
     --critical-multiplier-color: #d9582f;
     /* DEFENSE STATS */
@@ -221,6 +223,12 @@
     --effect-invulnerable-accent: #ffe28a;
     --effect-focus-color: #e0559a;
     --effect-focus-accent: #f7a6cc;
+    --effect-momentum-color: #3b82d6;
+    --effect-momentum-accent: #9cc4f2;
+    --effect-prosperity-color: #1fa37a;
+    --effect-prosperity-accent: #a4e6cc;
+    --effect-resonance-color: #5560e0;
+    --effect-resonance-accent: #b4b9f7;
     --effect-shield-color: #aab0be;
     --effect-shield-accent: #e3e6ed;
     --effect-strength-color: #3e3d49;
