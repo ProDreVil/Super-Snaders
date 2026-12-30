@@ -14,13 +14,44 @@ async function fetchGameStatus() {
     }
 }
 
+async function fetchStatDefinitions() {
+    try {
+        const response = await fetch("/api/stats/definitions");
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Failed to fetch stat definitions");
+        }
+
+        return result;
+    } catch (error) {
+        console.error("Stat definitions error:", error);
+        return null;
+    }
+}
+
+function filterDisplayableStats(definitions) {
+    const displayableCategories = ["PRIMARY", "SECONDARY", "TERTIARY"];
+
+    return Object.entries(definitions).filter(
+        ([name, definition]) => displayableCategories.includes(definition.category)
+    );
+}
 
 async function updatePlayerStats() {
     const game = await fetchGameStatus();
-    if (!game) return;
+    const definitions = await fetchStatDefinitions();
+
+    if (!game || !definitions) return;
 
     const activePlayer = game.players[game.active_player];
     if (!activePlayer) return;
+
+    const displayableStats = filterDisplayableStats(definitions);
+
+    const unlockedStats = displayableStats.filter(
+        ([name]) => activePlayer.unlocked_stats.includes(name)
+    );
 
     document.querySelectorAll("[data-stat]").forEach(element => {
         const statName = element.dataset.stat;
@@ -51,3 +82,4 @@ async function updatePlayerStats() {
 }
 
 updatePlayerStats();
+console.log(unlockedStats);

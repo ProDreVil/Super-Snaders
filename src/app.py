@@ -9,6 +9,7 @@ from game.board import create_board, traverse_player
 from game.logic import turn_start, round_start, end_turn
 from mechanics.dice.dice import use_dice, get_dice_cost
 from mechanics.stats.stats import get_stat_value, change_stat
+from utils.reader import load_stats
 
 app = Flask(__name__, template_folder="../web/templates", static_folder="../web/static")
 
@@ -37,11 +38,16 @@ def api_game_status():
                 "name": player["name"],
                 "position": player["position"],
                 "stats": player["stats"],
+                "unlocked_stats": player["unlocked_stats"],
                 "move_counter": player["move_counter"],
             }
             for player_id, player in game_state["players"].items()
         }
     })
+
+@app.route("/api/stats/definitions")
+def api_stats_definitions():
+    return jsonify(load_stats())
 
 reset_game_state()
 

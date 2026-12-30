@@ -12,6 +12,7 @@ def assign_players(player_list, player_stats):
         players[player] = {
             "name": f"Player {player.split('-')[1]}",
             "stats": player_stats[player],
+            "unlocked_stats": list(player_stats[player].keys()),
             "dice": create_dice_state(dice_definition, len(player_list)),
             "position": 1,
             "stored_dice_results": [],

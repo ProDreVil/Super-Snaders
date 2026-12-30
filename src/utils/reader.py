@@ -17,7 +17,7 @@ def load_txt(relative_path):
 def rand_name():
     pass
 
-def load_stats(stat_type):
+def load_stats(stat_type=None):
     lines = load_txt("data/features/stats.txt")
     stats = {}
     current_section = None
@@ -28,12 +28,14 @@ def load_stats(stat_type):
         if line.startswith("[") and line.endswith("]"):
             current_section = line[1:-1]
             continue
-        if current_section != stat_type:
+        if stat_type is not None and current_section != stat_type:
             continue
         name = line.split("<", 1)[0].split("{", 1)[0].strip()
         initial_value = None
         point_value = None
         default_value = None
+        description_match = re.search(r'"(.*?)"', line)
+        description = description_match.group(1) if description_match else ""
         if "<" in line and ">" in line:
             initial_value = line.split("<", 1)[1].split(">", 1)[0].strip()
         if "{" in line and "}" in line:
@@ -42,9 +44,11 @@ def load_stats(stat_type):
             if len(values) > 1:
                 default_value = values[1].strip()
         stats[name] = {
+            "category": current_section,
             "initial_value": initial_value,
             "point_value": point_value,
-            "default_value": default_value
+            "default_value": default_value,
+            "description": description
         }
     return stats
 

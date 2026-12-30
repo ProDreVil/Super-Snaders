@@ -6,7 +6,10 @@ def players_stats(game_state, current_player):
 
 def initialize_stat(game_state, current_player, stat_name, stat_type):
     stats = players_stats(game_state, current_player)
+    unlocked_stats = game_state["players"][current_player]["unlocked_stats"]
     if stat_name in stats:
+        if stat_name not in unlocked_stats:
+            unlocked_stats.append(stat_name)
         return stats[stat_name]
     definition = load_stats(stat_type)[stat_name]
     default_value = definition["default_value"]
@@ -20,6 +23,7 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
             else None
         )
     }
+    unlocked_stats.append(stat_name)
     return stats[stat_name]
 
 def get_stat_value(game_state, current_player, stat_name, neutral_value=0):
