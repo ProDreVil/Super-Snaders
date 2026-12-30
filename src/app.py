@@ -39,6 +39,7 @@ def api_game_status():
                 "position": player["position"],
                 "stats": player["stats"],
                 "unlocked_stats": player["unlocked_stats"],
+                "quick_access": player["quick_access"],
                 "move_counter": player["move_counter"],
             }
             for player_id, player in game_state["players"].items()
@@ -48,6 +49,38 @@ def api_game_status():
 @app.route("/api/stats/definitions")
 def api_stats_definitions():
     return jsonify(load_stats())
+
+@app.route("/api/stats/quick-access", methods=["POST"])
+def api_update_quick_access():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request data"}), 400
+
+    stat_name = data.get("stat")
+    current_player = game_state["active_player"]
+    player = game_state["players"][current_player]
+
+    if stat_name not in player["unlocked_stats"]:
+        return jsonify({"error": "Stat is not unlocked"}), 400
+
+    if stat_name in ("Health", "Mana", "Experience"):
+        return jsonify({"error": "Resources cannot be moved"}), 400
+
+    quick_access = player["quick_access"]
+
+    if stat_name in quick_access:
+        quick_access.remove(stat_name)
+    else:
+        if len(quick_access) >= 6:
+            return jsonify({"error": "Quick Access is full"}), 400
+
+        quick_access.append(stat_name)
+
+    return jsonify({
+        "quick_access": quick_access,
+        "unlocked_stats": player["unlocked_stats"]
+    })
 
 reset_game_state()
 

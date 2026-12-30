@@ -1,3 +1,5 @@
+import random
+
 from game.log import system_message
 from utils.reader import load_stats, parse_stat_value
 
@@ -25,6 +27,23 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
     }
     unlocked_stats.append(stat_name)
     return stats[stat_name]
+
+def initialize_quick_access(game_state, current_player):
+    player = game_state["players"][current_player]
+    if "quick_access" in player:
+        return
+    stats = load_stats()
+    eligible_stats = [
+        name
+        for name, definition in stats.items()
+        if definition["category"] == "PRIMARY"
+        and name not in ("Health", "Mana", "Experience")
+        and name in player["unlocked_stats"]
+    ]
+    player["quick_access"] = random.sample(
+        eligible_stats,
+        min(4, len(eligible_stats))
+    )
 
 def get_stat_value(game_state, current_player, stat_name, neutral_value=0):
     stats = players_stats(game_state, current_player)

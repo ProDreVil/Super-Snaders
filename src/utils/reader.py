@@ -34,6 +34,9 @@ def load_stats(stat_type=None):
         initial_value = None
         point_value = None
         default_value = None
+        metadata_line = line.split('"', 1)[0]
+        abbreviation_match = re.search(r'#([^\s]+)', metadata_line)
+        abbreviation = abbreviation_match.group(1) if abbreviation_match else None
         description_match = re.search(r'"(.*?)"', line)
         description = description_match.group(1) if description_match else ""
         if "<" in line and ">" in line:
@@ -48,7 +51,8 @@ def load_stats(stat_type=None):
             "initial_value": initial_value,
             "point_value": point_value,
             "default_value": default_value,
-            "description": description
+            "abbreviation": abbreviation,
+            "description": description,
         }
     return stats
 

@@ -1,5 +1,5 @@
 [COMMON]
-Classic Die (F: 1=1-1, 2=2-1, 3=3-1, 4=4-1, 5=5-1, 6=6-1 | S: 10 MP | R: 75 MP) "Distribute (+0, +1, +2, +4, +8, +16) weights to all faces. ??The top face represents the face with the highest odds of appearing.?? || Roll a random face."
+Classic Die (F: 1=1-1, 2=2-1, 3=3-1, 4=4-1, 5=5-1, 6=6-1 | S: 10 MP | R: 75 MP) "Distribute (+0, +1, +2, +4, +8, +16) weights to all faces. ??The top face represents the face with the highest odds of appearing.?? || Roll a random face. ??Removes the bonus weights from the shake.??"
 
 [RARE]
 

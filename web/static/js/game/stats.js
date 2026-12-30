@@ -38,6 +38,96 @@ function filterDisplayableStats(definitions) {
     );
 }
 
+function createStatElement(name, definition, stat, type) {
+    const element = document.createElement("div");
+    const iconName = name.toLowerCase().replace(/\s+/g, "-");
+    const value = stat.value;
+
+    if (type === "resource") {
+        element.style.setProperty("--stat-color", `var(--${iconName}-color)`);
+        element.className = `stat ${iconName}`;
+        element.innerHTML = `
+            <img src="../../../assets/images/emblems/stats/${iconName}-icon.png" class="stat-icon">
+            <div class="stat-bar flex-1 relative">
+                <div class="stat-progress w-full h-full" data-stat-progress></div>
+            </div>
+            <p class="stat-value important" data-stat-value></p>
+        `;
+
+        const percentage = value.maximum > 0
+            ? (value.current / value.maximum) * 100
+            : 0;
+
+        element.querySelector("[data-stat-progress]").style.width =
+            `${Math.min(100, Math.max(0, percentage))}%`;
+
+        element.querySelector("[data-stat-value]").textContent =
+            `${value.current}/${value.maximum}`;
+
+    } else if (type === "quick-access") {
+        element.style.setProperty("--stat-color", `var(--${iconName}-color)`);
+        element.className = "quick-access-stat flex-row flex-centered";
+        element.innerHTML = `
+            <img src="../../../assets/images/emblems/stats/${iconName}-icon.png" class="stat-icon">
+            <p class="stat-value"></p>
+        `;
+
+        element.querySelector(".stat-value").textContent =
+            typeof value === "object"
+                ? `${value.current}/${value.maximum}`
+                : value;
+
+    } else {
+        element.className = "unlocked-stat flex-centered";
+        element.innerHTML = `
+            <img src="../../../assets/images/emblems/stats/${iconName}-icon.png" class="stat-icon">
+            <p class="stat-value"></p>
+            <p class="stat-name"></p>
+        `;
+
+        element.querySelector(".stat-value").textContent =
+            typeof value === "object"
+                ? `${value.current}/${value.maximum}`
+                : value;
+
+        element.querySelector(".stat-name").textContent =
+            definition.abbreviation || name;
+    }
+
+    element.dataset.stat = name;
+
+    if (type === "quick-access" || type === "unlocked") {
+        element.addEventListener("dblclick", () => {
+            toggleQuickAccess(name);
+        });
+    }
+
+    return element;
+}
+
+async function toggleQuickAccess(statName) {
+    try {
+        const response = await fetch("/api/stats/quick-access", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ stat: statName })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Failed to update Quick Access");
+        }
+
+        await updatePlayerStats();
+
+    } catch (error) {
+        console.error("Quick Access error:", error);
+    }
+}
+
 async function updatePlayerStats() {
     const game = await fetchGameStatus();
     const definitions = await fetchStatDefinitions();
@@ -49,37 +139,66 @@ async function updatePlayerStats() {
 
     const displayableStats = filterDisplayableStats(definitions);
 
-    const unlockedStats = displayableStats.filter(
-        ([name]) => activePlayer.unlocked_stats.includes(name)
-    );
+    const resourceContainer = document.querySelector(".resource-stats");
+    const resourceOrder = ["Health", "Mana", "Experience"];
+    resourceContainer.innerHTML = "";
 
-    document.querySelectorAll("[data-stat]").forEach(element => {
-        const statName = element.dataset.stat;
-        const stat = activePlayer.stats[statName];
-
+    resourceOrder.forEach(name => {
+        const definition = definitions[name];
+        const stat = activePlayer.stats[name];
         if (!stat) return;
 
         const value = stat.value;
-        const valueElement = element.querySelector("[data-stat-value]");
-        const progressElement = element.querySelector("[data-stat-progress]");
 
-        if (valueElement) {
-            if (typeof value === "object") {
-                valueElement.textContent = `${value.current}/${value.maximum}`;
-            } else {
-                valueElement.textContent = value;
-            }
+        if (
+            typeof value === "object" &&
+            value !== null &&
+            "current" in value &&
+            "maximum" in value
+        ) {
+            const element = createStatElement(name, definition, stat, "resource");
+            resourceContainer.appendChild(element);
         }
+    });
 
-        if (progressElement && typeof value === "object") {
-            const percentage = value.maximum > 0
-                ? (value.current / value.maximum) * 100
-                : 0;
+    const quickAccessContainer = document.querySelector(".quick-access-stats");
+    quickAccessContainer.innerHTML = "";
 
-            progressElement.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
-        }
+    const count = activePlayer.quick_access.length;
+    quickAccessContainer.style.justifyContent =
+        count === 1 ? "center" :
+        count === 2 ? "space-evenly" :
+        "space-between";
+
+    activePlayer.quick_access.forEach(name => {
+        const definition = definitions[name];
+        const stat = activePlayer.stats[name];
+
+        if (!definition || !stat) return;
+
+        const element = createStatElement(name, definition, stat, "quick-access");
+        quickAccessContainer.appendChild(element);
+    });
+
+    const unlockedContainer = document.querySelector(".unlocked-stats");
+    unlockedContainer.innerHTML = "";
+
+    const resourceNames = new Set(resourceOrder);
+    const quickAccessNames = new Set(activePlayer.quick_access);
+
+    const unlockedStats = displayableStats.filter(([name]) =>
+        activePlayer.unlocked_stats.includes(name) &&
+        !resourceNames.has(name) &&
+        !quickAccessNames.has(name)
+    );
+
+    unlockedStats.forEach(([name, definition]) => {
+        const stat = activePlayer.stats[name];
+        if (!stat) return;
+
+        const element = createStatElement(name, definition, stat, "unlocked");
+        unlockedContainer.appendChild(element);
     });
 }
 
 updatePlayerStats();
-console.log(unlockedStats);

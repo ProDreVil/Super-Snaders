@@ -31,23 +31,7 @@
 
 .quick-access-stat {
     flex: none;
-    gap: 0.15rem;
-}
-
-.quick-access-stat:nth-child(1) .stat-value {
-    color: var(--cash-color);
-}
-
-.quick-access-stat:nth-child(2) .stat-value {
-    color: var(--power-color);
-}
-
-.quick-access-stat:nth-child(3) .stat-value {
-    color: var(--moves-color);
-}
-
-.quick-access-stat:nth-child(4) .stat-value {
-    color: var(--backtrack-color);
+    gap: 0.25rem;
 }
 
 .stat-icon {
@@ -98,6 +82,10 @@
     color: var(--stat-color);
 }
 
+.quick-access-stat .stat-value {
+    color: var(--stat-color);
+}
+
 .important-stats {
     justify-content: space-between;
     gap: 0.5rem;
@@ -127,7 +115,7 @@
 
 .stat.health { --stat-color: var(--health-color); }
 .stat.mana { --stat-color: var(--mana-color); }
-.stat.exp { --stat-color: var(--exp-color); }
+.stat.experience { --stat-color: var(--experience-color); }
 
 .stat-name {
     color: var(--text-muted);

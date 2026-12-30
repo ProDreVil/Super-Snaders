@@ -80,13 +80,14 @@
     --health-color: #42c96b;
     --shield-color: #e3e8f0;
     --rejuvenation-color: #6fdc8c;
-    --lifesteal-icon: #2fa458;
+    --lifesteal-color: #2fa458;
+    --lives-color: #d96ba6;
     /* MANAFLOW STATS */
     --mana-color: #4999e8;
     --replenishment-color: #72b4f0;
     --manasteal-color: #3a7bd0;
     /* PROGRESS STATS */
-    --exp-color: #fcd116;
+    --experience-color: #fcd116;
     --level-color: #f5b82e;
     /* MONEY STATS */
     --cash-color: #8fd16a;
@@ -98,7 +99,7 @@
     --moves-multiplier-color: #7d5bd0;
     --backtrack-generation-color: #f0747f;
     --hoppies-color: #b49ae8;
-    --die-cost-color: #a6c94a;
+    --dice-cost-color: #a6c94a;
     /* OFFENSE STATS */
     --power-color: #f0883e;
     --fatality-color: #e8e4ee;
@@ -112,9 +113,12 @@
     --dodge-color: #aabfd6;
     --thorns-color: #b08e8a;
     /* HYBRID STATS */
+    --fragments-generation-color: #b49ae8;
     --regeneration-color: #55c6df;
+    --omnistat-color: #a064e0;
     --potency-color: #9cd7e8;
     /* ESOTERIC STATS */
+    --clash-range-color: #86a0bf;
     --luck-color: #22c0a8;
     --reroll-color: #b8b4d0;
     --mastery-color: #a064e0;

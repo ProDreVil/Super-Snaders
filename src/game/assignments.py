@@ -13,6 +13,13 @@ def assign_players(player_list, player_stats):
             "name": f"Player {player.split('-')[1]}",
             "stats": player_stats[player],
             "unlocked_stats": list(player_stats[player].keys()),
+            "quick_access": random.sample(
+                [
+                    name for name in player_stats[player]
+                    if name not in ("Health", "Mana", "Experience")
+                ],
+                4
+            ),
             "dice": create_dice_state(dice_definition, len(player_list)),
             "position": 1,
             "stored_dice_results": [],
