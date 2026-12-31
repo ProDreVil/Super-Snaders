@@ -248,3 +248,9 @@ async function moveSprite(playerId, path, onStep) {
     updateTileFormation(finalTile);
     updatePlayerIndicators();
 }
+
+window.AnimationSequence.register("movement", async (event) => {
+    if (event.path.length > 0) {
+        await queueMovement(event.player, event.path);
+    }
+});

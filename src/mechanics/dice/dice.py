@@ -30,6 +30,13 @@ def use_dice(action, dice_state, game_state, current_player, confirmed=False):
         return None
     system_message(f"{player_name} spent {cost} MP to {action} the {dice_state['name']}.", "DICE")
     result = actions[action](dice_state)
+    if action == "roll":
+        game_state.setdefault("game_events", []).append({
+            "type": "dice_result",
+            "player": current_player,
+            "result": result,
+            "die": dice_state["name"]
+        })
     system_message(f"{player_name}'s remaining Mana: {mana['current']}/{mana['maximum']} MP.", "DICE")
     return result
 

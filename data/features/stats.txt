@@ -1,6 +1,6 @@
 [PRIMARY]
 Backtrack <0> {10} #BKT "All damage received is accumulated here. Losing a Life sends you back `backtrack / 10` tiles, consuming Backtrack with excess preserved."
-Cash <100.3849538943947> {10} #CASH "Currency used to buy goods from the Shop."
+Cash <100.6969696969> {10} #CASH "Currency used to buy goods from the Shop."
 Counter <10%> {10%} #CNTR "Chance to deal `power` damage to the attacker."
 Economy <25> {5} #ECO "Produces Cash on round start."
 Experience <0/100> {10} #EXP "Determines the progress for you to Level Up. ??Gained from takedowns or moving.??"
@@ -10,7 +10,7 @@ Level <0> {1} #LVL "Leveling up causes you to unlock new things such as slots an
 Lives <`player_count - 1`> {1} #LIVE "Consumed when losing all Health, losing all Lives means DEATH!"
 Mana <100/100> {10} #MP "Resource consumed and required when using Dice or Cards."
 Moves <0> {1} #MOVE "The amount of tiles your character would traverse."
-Moves Multiplier <1.8x> {0.25x | 1x} #MVPL "Multiplies your total Moves, unused decimals are preserved for later use."
+Moves Multiplier <1.37x> {0.25x | 1x} #MVPL "Multiplies your total Moves, unused decimals are preserved for later use."
 Power <100> {10} #POW "Overpowers snake and deals damage to players on clash."
 Reroll <3> {1} #RRL "Amount of rerolls that can be performed."
 Replenishment <100> {10} #REPL "Refills Mana on turn end. ??Excess Mana gained is converted into Cash.??"

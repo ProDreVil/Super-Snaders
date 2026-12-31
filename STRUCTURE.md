@@ -318,6 +318,7 @@
                 ├── snakes.py
             └── 📁stats
                 └── 📁__pycache__
+                    ├── secondary_stats.cpython-314.pyc
                     ├── stats.cpython-314.pyc
                 ├── primary_stats.py
                 ├── secondary_stats.py
@@ -357,8 +358,11 @@
             └── 📁js
                 └── 📁animations
                     ├── background.js
+                    ├── counter-anims.js
+                    ├── dice-anims.js
                     ├── marquee.js
                     ├── sprites.js
+                    ├── stat-anims.js
                 └── 📁game
                     ├── dice.js
                     ├── stats.js

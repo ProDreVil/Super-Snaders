@@ -66,7 +66,7 @@
             types: {
                 "resource": true,
                 "quick-access": true,
-                "unlocked": false
+                "unlocked": true
             }
         },
 
@@ -160,7 +160,7 @@
                 displayCurrent: current * scale,
                 maximum: Number(value.maximum),
                 suffix,
-                precision: decimals(Number.parseFloat(pointValue)) || 0,
+                precision: 2,
                 step: Math.abs(Number.parseFloat(pointValue)) || 0,
                 text: null
             };
@@ -172,7 +172,7 @@
                 displayCurrent: value * scale,
                 maximum: null,
                 suffix,
-                precision: decimals(Number.parseFloat(pointValue)) || 0,
+                precision: 2,
                 step: Math.abs(Number.parseFloat(pointValue)) || 0,
                 text: null
             };
@@ -183,7 +183,7 @@
             displayCurrent: NaN,
             maximum: null,
             suffix: "",
-            precision: decimals(Number.parseFloat(pointValue)) || 0,
+            precision: 2,
             step: Math.abs(Number.parseFloat(pointValue)) || 0,
             text: String(value)
         };
@@ -204,7 +204,10 @@
     function finalText(st) {
         if (st.text !== null) return st.text;
 
-        const formatted = Number(st.displayCurrent.toFixed(2)).toString();
+        const formatted = Number(
+            st.displayCurrent.toFixed(st.precision)
+        ).toString();
+
         return withMax(st, formatted);
     }
 
@@ -351,16 +354,12 @@
         const token = {};
         node._tw = token;
 
-        const dec = Math.max(
-            decimals(fromNum),
-            decimals(next.displayCurrent),
-            next.precision
-        );
+        const dec = 2;
         const start = performance.now() + (o.delay || 0);
         const duration = T(config.value.duration);
 
         const show = n => {
-            const formatted = Number(n.toFixed(2)).toString();
+            const formatted = Number(n.toFixed(dec)).toString();
             const displayText = next.maximum !== null
                 ? withMax(next, formatted)
                 : `${formatted}${next.suffix}`;
@@ -385,16 +384,14 @@
                 const k = 1 - Math.pow(1 - t, 3);
 
                 if (t < 1) {
-                    const step = next.step * (next.suffix === "%" ? 100 : 1);
                     const distance = next.displayCurrent - fromNum;
-                    const steps = step > 0 ? Math.floor(Math.abs(distance) / step) : 0;
+                    const precision = next.suffix === "%" || !next.suffix &&
+                        Number.isInteger(next.current) ? 0 : 2;
 
-                    const progress = Math.floor(steps * k);
-                    const direction = Math.sign(distance);
-
-                    const current = steps > 0
-                        ? fromNum + direction * progress * step
-                        : fromNum;
+                    const raw = fromNum + distance * k;
+                    const current = precision === 0
+                        ? Math.round(raw)
+                        : raw;
 
                     show(current);
                     requestAnimationFrame(frame);
@@ -412,17 +409,18 @@
 
     /* ---------- reactions (pop, flash, delta) ---------- */
 
-    function floatDelta(el, type, diff) {
+    function floatDelta(el, type, diff, suffix = "") {
         const d = config.delta;
-        if (!d.enabled || !d.types[type]) return;
+        if (!d.enabled || !d.types[type]) return Promise.resolve();
 
-        const up = diff > 0;
-        const amount = Math.round(Math.abs(diff) * 100) / 100;
+        const displayDiff = diff * (suffix === "%" ? 100 : 1);
+        const up = displayDiff > 0;
+        const amount = Number(Math.abs(displayDiff).toFixed(2));
         const rise = type === "resource" ? L(d.rise) : Math.min(L(d.rise), 6);
 
         const span = document.createElement("span");
         span.className = `stat-delta ${up ? "gain" : "loss"}`;
-        span.textContent = `${up ? "+" : "\u2212"}${amount}`;
+        span.textContent = `${up ? "+" : "\u2212"}${amount}${suffix}`;
         el.appendChild(span);
 
         const animation = span.animate(
@@ -435,9 +433,9 @@
             { duration: T(d.duration), easing: "ease-out" }
         );
 
-        const remove = () => span.remove();
-        animation.onfinish = remove;
-        animation.oncancel = remove;
+        return animation.finished
+            .catch(() => {})
+            .finally(() => span.remove());
     }
 
     function changeRatio(prev, next) {
@@ -465,6 +463,7 @@
         const b = config.bar;
         const up = diff > 0;
         const big = (o.big ? 1.35 : 1) * intensityOf(o.ratio);
+        const animations = [];
 
         if (v.pop && p.value) {
             const color = up ? v.gainColor : v.lossColor;
@@ -479,14 +478,14 @@
                 frames[1].color = color;
             }
 
-            p.value.animate(frames, {
+            animations.push(p.value.animate(frames, {
                 duration: T(450),
                 easing: "cubic-bezier(0.34, 1.56, 0.64, 1)"
-            });
+            }));
         }
 
         if (v.icon && p.icon) {
-            p.icon.animate(
+            animations.push(p.icon.animate(
                 [
                     { transform: "scale(1) rotate(0deg)" },
                     { transform: `scale(${E(1.3, big)}) rotate(${-12 * config.exaggeration}deg)`, offset: 0.3 },
@@ -494,19 +493,19 @@
                     { transform: "scale(1) rotate(0deg)" }
                 ],
                 { duration: T(450), easing: "ease-out" }
-            );
+            ));
         }
 
         if (p.bar) {
             if (b.bump) {
-                p.bar.animate(
+                animations.push(p.bar.animate(
                     [
                         { scale: "1 1" },
                         { scale: `1 ${E(b.bumpScale, big)}`, offset: 0.35 },
                         { scale: "1 1" }
                     ],
                     { duration: T(420), easing: "ease-out" }
-                );
+                ));
             }
 
             if (b.shake && !up) {
@@ -520,20 +519,30 @@
                     frames.push({ translate: `${x}px 0` });
                 }
 
-                p.bar.animate(frames, { duration: T(380), easing: "linear" });
+                animations.push(
+                    p.bar.animate(frames, { duration: T(380), easing: "linear" })
+                );
             }
 
             if (b.flash && p.fill) {
                 const level = 1 + (b.flashBrightness - 1) * config.exaggeration * big;
 
-                p.fill.animate(
+                animations.push(p.fill.animate(
                     [{ filter: `brightness(${level})` }, { filter: "brightness(1)" }],
                     { duration: T(500), easing: "ease-out" }
-                );
+                ));
             }
         }
 
-        floatDelta(el, type, diff);
+        animations.push(floatDelta(el, type, diff, o.suffix));
+
+        return Promise.all(
+            animations.map(animation =>
+                animation instanceof Animation
+                    ? animation.finished.catch(() => {})
+                    : animation
+            )
+        );
     }
 
     /* ---------- render without animation ---------- */
@@ -579,15 +588,17 @@
         const count = tweenText(el, prev.current, full);
 
         try {
-            if (bar) await bar.finished;
-            else await count;
+            await Promise.all([
+                bar ? bar.finished : Promise.resolve(),
+                count
+            ]);
         } catch (error) {
             return;
         }
 
         if (el._wrapToken !== token) return;
 
-        react(el, type, gained, { big: true });
+        await react(el, type, gained, { big: true });
         await wait(T(config.wrap.pause));
 
         if (el._wrapToken !== token) return;
@@ -597,8 +608,17 @@
         p.fill.style.width = "0%";
         if (p.trail) p.trail.style.width = "0%";
 
-        setBar(el, percentOf(next), { fromZero: true, ghost: false });
-        tweenText(el, 0, next);
+        const finalBar = setBar(el, percentOf(next), {
+            fromZero: true,
+            ghost: false
+        });
+
+        const finalText = tweenText(el, 0, next);
+
+        await Promise.all([
+            finalBar ? finalBar.finished.catch(() => {}) : Promise.resolve(),
+            finalText
+        ]);
     }
 
     /* ---------- public: element level ---------- */
@@ -641,7 +661,7 @@
         }
     }
 
-    function update(el, type, value, pointValue = "") {
+    async function update(el, type, value, pointValue = "") {
         const next = normalize(value, pointValue);
         const prev = el._stat || null;
 
@@ -673,15 +693,30 @@
             (next.maximum !== prev.maximum || next.current < prev.current);
 
         if (wraps) {
-            playWrap(el, type, prev, next);
+            await playWrap(el, type, prev, next);
             return;
         }
 
-        if (isResource) setBar(el, percentOf(next));
+        const barAnimation = isResource
+            ? setBar(el, percentOf(next))
+            : null;
 
-        const from = Number.isFinite(el._shown) ? el._shown : prev.displayCurrent;
-        tweenText(el, from, next);
-        react(el, type, diff, { ratio: changeRatio(prev, next) });
+        const from = Number.isFinite(el._shown)
+            ? el._shown
+            : prev.displayCurrent;
+
+        const textAnimation = tweenText(el, from, next);
+
+        const reactionAnimation = react(el, type, diff, {
+            ratio: changeRatio(prev, next),
+            suffix: next.suffix
+        });
+
+        await Promise.all([
+            barAnimation ? barAnimation.finished.catch(() => {}) : Promise.resolve(),
+            textAnimation,
+            reactionAnimation
+        ]);
     }
 
     /* ---------- public: area level (player switch) ---------- */
@@ -773,20 +808,26 @@
         (area._leave || []).forEach(a => a.cancel());
         area._leave = null;
 
-        if (!on() || config.player.style === "none") return;
+        if (!on() || config.player.style === "none") {
+            return Promise.resolve();
+        }
 
         const dir = area._dir || resolveDirection(o.direction);
         area._dir = null;
         const p = config.player;
 
-        nodes.forEach((node, i) => {
+        const animations = nodes.map((node, i) =>
             node.animate(frames("in", dir), {
                 duration: T(p.inDuration),
                 delay: T(i * p.stagger),
                 easing: "cubic-bezier(0.22, 1, 0.36, 1)",
                 fill: "backwards"
-            });
-        });
+            })
+        );
+
+        return Promise.all(
+            animations.map(animation => animation.finished.catch(() => {}))
+        );
     }
 
     /* ---------- config ---------- */

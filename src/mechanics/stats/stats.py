@@ -6,6 +6,9 @@ from utils.reader import load_stats, parse_stat_value
 def players_stats(game_state, current_player):
     return game_state["players"][current_player]["stats"]
 
+def clear_stat_events(game_state):
+    game_state["stat_events"] = []
+
 def initialize_stat(game_state, current_player, stat_name, stat_type):
     stats = players_stats(game_state, current_player)
     unlocked_stats = game_state["players"][current_player]["unlocked_stats"]
@@ -56,13 +59,34 @@ def change_stat(game_state, current_player, stat_name, amount, bypass_limits=Fal
     stat = stats[stat_name]
     value = stat["value"]
     if isinstance(value, dict):
-        new_value = value["current"] + amount
+        old_value = value["current"]
+        new_value = old_value + amount
         if not bypass_limits:
             new_value = max(0, min(new_value, value["maximum"]))
         value["current"] = new_value
-        return value["current"]
-    new_value = value + amount
-    stat["value"] = new_value
+    else:
+        old_value = value
+        new_value = old_value + amount
+        stat["value"] = new_value
+    if old_value != new_value:
+        event_data = {
+            "player": current_player,
+            "stat": stat_name,
+            "old_value": old_value,
+            "new_value": new_value
+        }
+        game_state.setdefault("stat_events", []).append(event_data.copy())
+        game_event_data = event_data.copy()
+        if isinstance(value, dict):
+            game_event_data["old_value"] = {
+                "current": old_value,
+                "maximum": value["maximum"]
+            }
+            game_event_data["new_value"] = value.copy()
+        game_state.setdefault("game_events", []).append({
+            "type": "stat_change",
+            **game_event_data
+        })
     return new_value
 
 def upgrade_stat(game_state, current_player, stat_name, multiplier=1):

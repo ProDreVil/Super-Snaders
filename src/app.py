@@ -6,10 +6,11 @@ from pathlib import Path
 
 from game.assignments import create_game_state
 from game.board import create_board, traverse_player
-from game.logic import turn_start, round_start, end_turn
+from game.logic import clear_game_events
+from game.progression import turn_start, round_start, end_turn
 from mechanics.dice.dice import use_dice, get_dice_cost
 from mechanics.stats.secondary_stats import multiply_die_value_by_moves_multiplier
-from mechanics.stats.stats import change_stat
+from mechanics.stats.stats import change_stat, clear_stat_events
 from utils.reader import load_stats, process_description
 
 app = Flask(__name__, template_folder="../web/templates", static_folder="../web/static")
@@ -24,6 +25,7 @@ def reset_game_state():
     game_state["active_player"] = current_player
     round_start(game_state)
     turn_start(current_player, game_state)
+    clear_game_events(game_state)
     board_size, board = create_board(PLAYER_COUNT)
     game_state["board_size"] = board_size
     game_state["board"] = board
@@ -183,6 +185,7 @@ def api_dice():
 
 @app.route("/api/go", methods=["POST"])
 def api_go():
+    clear_stat_events(game_state)
     current_player = game_state["active_player"]
     player = game_state["players"][current_player]
     dice_state = player["dice"]
@@ -204,6 +207,15 @@ def api_go():
 
     result = traverse_player(current_player, move_counter, game_state)
 
+    game_state.setdefault("game_events", []).append({
+        "type": "movement",
+        "player": current_player,
+        "start": result["start"],
+        "destination": result["destination"],
+        "path": result["path"],
+        "won": result["won"]
+    })
+
     player["move_counter"] = 0
     dice_state["last_roll"] = None
 
@@ -212,24 +224,35 @@ def api_go():
     if not result["won"]:
         next_player = end_turn(current_player, game_state)
 
-    return jsonify({
+    response = {
         **result,
         "player": current_player,
         "move_counter": move_counter,
         "remaining_moves": player["stats"]["Moves"]["value"],
         "next_player": next_player,
-    })
+        "stat_events": game_state["stat_events"],
+        "game_events": game_state["game_events"].copy(),
+    }
+
+    clear_game_events(game_state)
+    return jsonify(response)
 
 @app.route("/api/skip", methods=["POST"])
 def api_skip():
+    clear_stat_events(game_state)
     current_player = game_state["active_player"]
     next_player = end_turn(current_player, game_state)
 
-    return jsonify({
+    response = {
         "skipped": True,
         "player": current_player,
-        "next_player": next_player
-    })
+        "next_player": next_player,
+        "stat_events": game_state["stat_events"],
+        "game_events": game_state["game_events"].copy(),
+    }
+
+    clear_game_events(game_state)
+    return jsonify(response)
 
 if __name__ == "__main__":
     app.run(debug=True)

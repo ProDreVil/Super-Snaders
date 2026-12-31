@@ -1,3 +1,4 @@
+
 const statState = {
     playerKey: null,
     direction: 1,
@@ -86,6 +87,27 @@ function statTypeOf(element) {
     return "unlocked";
 }
 
+async function animateStatChange(event) {
+    if (String(event.player) !== statState.playerKey) return;
+
+    const element = [...document.querySelectorAll("[data-stat]")]
+        .find(element => element.dataset.stat === event.stat);
+
+    if (!element || !window.StatAnim) return;
+
+    const pointValue = element.dataset.pointValue || "";
+    const definition = { point_value: pointValue };
+
+    element.dataset.statValue = statValueText(event.new_value, definition);
+
+    await StatAnim.update(
+        element,
+        statTypeOf(element),
+        event.new_value,
+        pointValue
+    );
+}
+
 function createStatElement(name, definition, stat, type) {
     const element = document.createElement("div");
     const iconName = name.toLowerCase().replace(/\s+/g, "-");
@@ -153,8 +175,7 @@ function createStatElement(name, definition, stat, type) {
     return element;
 }
 
-// Updates an existing element in place instead of rebuilding it.
-function refreshStatElement(element, definition, stat, type) {
+async function refreshStatElement(element, definition, stat, type) {
     const value = stat.value;
 
     element.dataset.statValue = statValueText(value, definition);
@@ -164,7 +185,12 @@ function refreshStatElement(element, definition, stat, type) {
     }
 
     if (window.StatAnim) {
-        StatAnim.update(element, type, value, element.dataset.pointValue || "");
+        await StatAnim.update(
+            element,
+            type,
+            value,
+            element.dataset.pointValue || ""
+        );
         return;
     }
 
@@ -184,8 +210,6 @@ function refreshStatElement(element, definition, stat, type) {
     }
 }
 
-// Puts the elements in the wanted order without touching the ones already in place,
-// so running CSS animations are not restarted.
 function syncChildren(container, elements) {
     let cursor = container.firstElementChild;
 
@@ -204,19 +228,23 @@ function syncChildren(container, elements) {
     }
 }
 
-function syncStatGroup(container, entries, fresh, group) {
+async function syncStatGroup(container, entries, fresh, group) {
     const existing = new Map(
         [...container.children].map(child => [child.dataset.stat, child])
     );
 
     const desired = [];
     const created = [];
+    const updates = [];
+    const entrances = [];
 
     entries.forEach((entry, index) => {
         let element = fresh ? null : existing.get(entry.name);
 
         if (element) {
-            refreshStatElement(element, entry.definition, entry.stat, entry.type);
+            updates.push(
+                refreshStatElement(element, entry.definition, entry.stat, entry.type)
+            );
         } else {
             element = createStatElement(entry.name, entry.definition, entry.stat, entry.type);
             created.push({ element, entry, index });
@@ -225,13 +253,25 @@ function syncStatGroup(container, entries, fresh, group) {
         desired.push(element);
     });
 
+    await Promise.all(updates);
+
     syncChildren(container, desired);
 
     created.forEach(({ element, entry, index }) => {
         if (window.StatAnim) {
-            StatAnim.enter(element, entry.type, entry.stat.value, { fresh, group, index }, element.dataset.pointValue || "");
+            entrances.push(
+                StatAnim.enter(
+                    element,
+                    entry.type,
+                    entry.stat.value,
+                    { fresh, group, index },
+                    element.dataset.pointValue || ""
+                )
+            );
         }
     });
+
+    await Promise.all(entrances);
 }
 
 function playerDirection(previousKey, key, players) {
@@ -280,14 +320,12 @@ async function updateStat(statName) {
     console.log("Game fetch:", performance.now() - start);
     if (!game) return;
 
-    // A full refresh is already switching players
     if (statState.transition) return;
 
     const activePlayer = game.players[game.active_player];
     if (!activePlayer) return;
 
     const stat = activePlayer.stats[statName];
-
     if (!stat) return;
 
     const element = [...document.querySelectorAll("[data-stat]")]
@@ -295,7 +333,7 @@ async function updateStat(statName) {
 
     if (!element) return;
 
-    refreshStatElement(element, null, stat, statTypeOf(element));
+    await refreshStatElement(element, null, stat, statTypeOf(element));
 }
 
 async function updatePlayerStats() {
@@ -322,7 +360,9 @@ async function updatePlayerStats() {
         statState.needsFresh = true;
 
         if (hadPlayer && window.StatAnim) {
-            statState.transition = StatAnim.leave(area, { direction: statState.direction });
+            statState.transition = StatAnim.leave(area, {
+                direction: statState.direction
+            });
         }
     }
 
@@ -330,21 +370,27 @@ async function updatePlayerStats() {
 
     if (pending) {
         await pending;
-        if (statState.transition === pending) statState.transition = null;
+
+        if (statState.transition === pending) {
+            statState.transition = null;
+        }
+
         if (seq !== updateSeq) return;
     }
 
     const fresh = statState.needsFresh;
     statState.needsFresh = false;
 
-    renderStats(activePlayer, definitions, fresh);
+    await renderStats(activePlayer, definitions, fresh);
 
     if (fresh && window.StatAnim) {
-        StatAnim.enterArea(area, { direction: statState.direction });
+        await StatAnim.enterArea(area, {
+            direction: statState.direction
+        });
     }
 }
 
-function renderStats(activePlayer, definitions, fresh) {
+async function renderStats(activePlayer, definitions, fresh) {
     const displayableStats = filterDisplayableStats(definitions);
 
     const resourceContainer = document.querySelector(".resource-stats");
@@ -377,7 +423,7 @@ function renderStats(activePlayer, definitions, fresh) {
         }
     });
 
-    syncStatGroup(resourceContainer, resourceEntries, fresh, 0);
+    await syncStatGroup(resourceContainer, resourceEntries, fresh, 0);
 
     const count = activePlayer.quick_access.length;
     quickAccessContainer.style.justifyContent =
@@ -396,7 +442,7 @@ function renderStats(activePlayer, definitions, fresh) {
         quickAccessEntries.push({ name, definition, stat, type: "quick-access" });
     });
 
-    syncStatGroup(quickAccessContainer, quickAccessEntries, fresh, 1);
+    await syncStatGroup(quickAccessContainer, quickAccessEntries, fresh, 1);
 
     const resourceNames = new Set(resourceOrder);
     const quickAccessNames = new Set(activePlayer.quick_access);
@@ -416,7 +462,9 @@ function renderStats(activePlayer, definitions, fresh) {
             unlockedEntries.push({ name, definition, stat, type: "unlocked" });
         });
 
-    syncStatGroup(unlockedContainer, unlockedEntries, fresh, 2);
+    await syncStatGroup(unlockedContainer, unlockedEntries, fresh, 2);
 }
+
+window.AnimationSequence.register("stat_change", animateStatChange);
 
 updatePlayerStats();

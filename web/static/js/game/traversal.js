@@ -53,6 +53,9 @@ async function skipPlayer() {
             throw new Error(result.error || "Skipping turn failed");
         }
 
+        window.EventDispatcher.dispatchGameEvents(result.game_events);
+        await window.AnimationSequence.play();
+
         await refreshActivePlayerUI();
     } catch (error) {
         console.error("Skip error:", error);
@@ -77,16 +80,18 @@ async function goPlayer() {
             throw new Error(result.error || "Movement failed");
         }
 
-        window.actionsPanel.setMoveCount(result.move_counter);
+        console.log("GO RESPONSE:", result);
+        console.log("STAT EVENTS:", result.game_events?.filter(
+            event => event.type === "stat_change" && event.stat === "Moves"
+        ));
 
-        if (result.path.length > 0) {
-            await queueMovement(
-                result.player,
-                result.path,
-                remaining => window.actionsPanel.setMoveCount(remaining)
-            );
-        }
+        window.EventDispatcher.dispatchGameEvents(
+            result.game_events,
+            result.move_counter
+        );
 
+        await window.AnimationSequence.play();
+        
         window.actionsPanel.setMoveCount(0);
 
         await refreshActivePlayerUI();

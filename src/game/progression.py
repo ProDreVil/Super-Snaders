@@ -3,7 +3,9 @@ from game.ai import bot_turn
 from game.assignments import create_game_state
 from game.board import create_board, display_board
 from game.log import save_log, start_log, system_message
-from game.logic import (player_turn, turn_start, turn_end, round_start, round_end)
+from game.logic import player_turn
+from mechanics.stats.secondary_stats import apply_hoppies
+from mechanics.stats.stats import replenish_mana
 from utils.config import MAX_ROUNDS
 
 def start_game():
@@ -15,6 +17,37 @@ def start_game():
     game_state = create_game_state(player_count)
     game_state["board_size"] = board_size
     game_loop(game_state)
+
+def round_start(game_state):
+    current_round = game_state["current_turn"]
+    system_message(f"Round {current_round} started.", "ROUND")
+
+def round_end(game_state):
+    current_round = game_state["current_turn"]
+    system_message(f"Round {current_round} ended.", "ROUND")
+
+def turn_start(current_player, game_state):
+    player = game_state["players"][current_player]
+    player_name = player["name"]
+    bonus_moves = apply_hoppies(game_state, current_player)
+    system_message(f"{player_name} gained {bonus_moves} Moves from Hoppies.", "MOVES")
+
+def turn_end(current_player, game_state):
+    replenish_mana(game_state, current_player)
+
+def end_turn(current_player, game_state):
+    turn_end(current_player, game_state)
+    turn_order = list(game_state["turn_order"].values())
+    current_index = turn_order.index(current_player)
+    next_index = (current_index + 1) % len(turn_order)
+    next_player = turn_order[next_index]
+    if next_index == 0:
+        round_end(game_state)
+        game_state["current_turn"] += 1
+        round_start(game_state)
+    game_state["active_player"] = next_player
+    turn_start(next_player, game_state)
+    return next_player
 
 def game_loop(game_state):
     while game_state["current_turn"] < MAX_ROUNDS:
