@@ -3,6 +3,7 @@ const handlers = {};
 
 let isPlaying = false;
 let currentId = null;
+let currentAnimation = null;
 let nextId = 1;
 
 function createAnimation(type, data = {}, id = null) {
@@ -76,17 +77,26 @@ async function play() {
         while (queue.length > 0) {
             const animation = queue.shift();
             currentId = animation.id;
+            currentAnimation = animation;
 
             const handler = handlers[animation.type];
 
-            if (handler) {
-                await handler(animation.data, animation);
-            } else {
-                console.warn(`No handler registered for: ${animation.type}`);
+            try {
+                if (handler) {
+                    await handler(animation.data, animation);
+                } else {
+                    console.warn(`No handler registered for: ${animation.type}`);
+                }
+            } catch (error) {
+                console.error(
+                    `Animation failed: ${animation.id} (${animation.type})`,
+                    error
+                );
             }
         }
     } finally {
         currentId = null;
+        currentAnimation = null;
         isPlaying = false;
         window.actionsPanel?.setActionsDisabled(false);
     }
@@ -104,6 +114,22 @@ function pendingCount() {
     return queue.length;
 }
 
+function getState() {
+    return {
+        isPlaying,
+        current: currentAnimation
+            ? {
+                ...currentAnimation,
+                data: { ...currentAnimation.data }
+            }
+            : null,
+        pending: queue.map(animation => ({
+            ...animation,
+            data: { ...animation.data }
+        }))
+    };
+}
+
 window.AnimationSequence = {
     add,
     insertBefore,
@@ -112,6 +138,7 @@ window.AnimationSequence = {
     register,
     play,
     clear,
+    getState,
     isQueuePlaying,
     pendingCount
 };

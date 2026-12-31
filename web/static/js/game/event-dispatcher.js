@@ -1,31 +1,38 @@
 // EVENT DISPATCHER
 
 const sequence = window.AnimationSequence;
+const eventHandlers = {};
+
+function registerEventHandler(eventType, handler) {
+    eventHandlers[eventType] = handler;
+}
 
 function dispatchGameEvents(events, moveCounter) {
     if (!Array.isArray(events)) return;
 
     events.forEach(event => {
-        switch (event.type) {
-            case "stat_change":
-                sequence.add("stat_change", event);
-                break;
+        const handler = eventHandlers[event.type];
 
-            case "dice_result":
-                break;
-
-            case "movement":
-            sequence.add("movement", {
-                ...event,
-                move_counter: moveCounter
-            });
-            break;
-
-            default:
-                console.warn(`Unknown game event: ${event.type}`);
+        if (!handler) {
+            console.warn(`Unknown game event: ${event.type}`);
+            return;
         }
+
+        handler(event, moveCounter);
     });
 }
+
+// Built-in event handlers
+registerEventHandler("stat_change", event => {
+    sequence.add("stat_change", event);
+});
+
+registerEventHandler("movement", (event, moveCounter) => {
+    sequence.add("movement", {
+        ...event,
+        move_counter: moveCounter
+    });
+});
 
 sequence.register("movement", async event => {
     window.actionsPanel.setMoveCount(event.move_counter);
@@ -41,5 +48,6 @@ sequence.register("movement", async event => {
 });
 
 window.EventDispatcher = {
-    dispatchGameEvents
+    dispatchGameEvents,
+    registerEventHandler
 };
