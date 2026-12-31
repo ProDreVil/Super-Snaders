@@ -205,18 +205,55 @@ def api_go():
 
     change_stat(game_state, current_player, "Moves", -move_counter)
 
-    player["move_counter"] = move_counter
-
     result = traverse_player(current_player, move_counter, game_state)
 
-    game_state.setdefault("game_events", []).append({
-        "type": "movement",
-        "player": current_player,
-        "start": result["start"],
-        "destination": result["destination"],
-        "path": result["path"],
-        "won": result["won"]
-    })
+    player["move_counter"] = (len(result["path"]) if result["interrupted"] else move_counter)
+
+    refunded_moves = 0
+    refund_event = None
+
+    if result["life_lost"]:
+        refunded_moves = move_counter - len(result["path"])
+        
+        if refunded_moves > 0:
+            change_stat(
+                game_state,
+                current_player,
+                "Moves",
+                refunded_moves
+            )
+
+            if result["backtrack_path"]:
+                refund_event = game_state["game_events"][-1].copy()
+                game_state["game_events"][-1]["backtrack_refund"] = True
+
+    events = game_state.setdefault("game_events", [])
+
+    if result["path"]:
+        events.append({
+            "type": "movement",
+            "player": current_player,
+            "start": result["start"],
+            "destination": (
+                result["path"][-1]
+                if result["interrupted"]
+                else result["destination"]
+            ),
+            "path": result["path"],
+            "steps": result["steps"],
+            "won": False if result["interrupted"] else result["won"]
+        })
+
+    if result["backtrack_path"]:
+        events.append({
+            "type": "backtrack_movement",
+            "player": current_player,
+            "start": result["path"][-1],
+            "destination": result["destination"],
+            "path": result["backtrack_path"],
+            "steps": result["backtrack_steps"],
+            "refund_event": refund_event
+        })
 
     player["move_counter"] = 0
     dice_state["last_roll"] = None

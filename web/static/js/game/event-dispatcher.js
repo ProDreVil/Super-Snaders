@@ -2,6 +2,7 @@
 
 const sequence = window.AnimationSequence;
 const eventHandlers = {};
+let movementEventId = null;
 
 function registerEventHandler(eventType, handler) {
     eventHandlers[eventType] = handler;
@@ -9,6 +10,8 @@ function registerEventHandler(eventType, handler) {
 
 function dispatchGameEvents(events, moveCounter) {
     if (!Array.isArray(events)) return;
+
+    movementEventId = null;
 
     events.forEach(event => {
         const handler = eventHandlers[event.type];
@@ -24,16 +27,37 @@ function dispatchGameEvents(events, moveCounter) {
 
 // Built-in event handlers
 registerEventHandler("stat_change", event => {
+    if (
+        event.traversal_tile !== undefined ||
+        event.backtrack_tile !== undefined ||
+        event.backtrack_refund
+    ) return;
+
     sequence.add("stat_change", event);
 });
 
 registerEventHandler("movement", (event, moveCounter) => {
-    sequence.add("movement", {
+    movementEventId = sequence.add("movement", {
         ...event,
         move_counter: moveCounter
     });
 });
 
+registerEventHandler("backtrack_movement", event => {
+    const data = { ...event };
+
+    if (movementEventId) {
+        sequence.insertAfter(
+            movementEventId,
+            "backtrack_movement",
+            data
+        );
+    } else {
+        sequence.add("backtrack_movement", data);
+    }
+});
+
+// Movement animation
 sequence.register("movement", async event => {
     window.actionsPanel.setMoveCount(event.move_counter);
     await new Promise(resolve => setTimeout(resolve, 1200));
@@ -42,9 +66,52 @@ sequence.register("movement", async event => {
         await queueMovement(
             event.player,
             event.path,
-            remaining => window.actionsPanel.setMoveCount(remaining)
+            (remaining, index) => {
+                window.actionsPanel.setMoveCount(
+                    event.move_counter - index - 1
+                );
+            },
+            {
+                onTile: (tile, index) => {
+                    const step = event.steps?.[index];
+
+                    step?.stat_events?.forEach(statEvent => {
+                        window.animateStatChange(statEvent);
+                    });
+
+                    if (step?.dead) {
+                        document.getElementById(event.player)?.classList.add("eliminated");
+
+                        document.querySelector(
+                            `.player-indicator[data-player="${event.player}"]`
+                        )?.classList.add("eliminated");
+                    }
+                }
+            }
         );
     }
+});
+
+// Backtrack animation
+sequence.register("backtrack_movement", async event => {
+    if (event.refund_event) {
+        window.animateStatChange(event.refund_event);
+    }
+    await queueMovement(
+        event.player,
+        event.path,
+        undefined,
+        {
+            speedMultiplier: 3,
+            onTile: (tile, index) => {
+                const step = event.steps?.[index];
+
+                step?.stat_events?.forEach(statEvent => {
+                    window.animateStatChange(statEvent);
+                });
+            }
+        }
+    );
 });
 
 window.EventDispatcher = {

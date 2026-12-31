@@ -177,6 +177,27 @@
     border-top: none;
 }
 
+/* Eliminated player */
+.player-sprite.eliminated {
+    animation: player-eliminate 0.6s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes player-eliminate {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Disable eliminated player's indicator */
+.player-indicator.eliminated {
+    display: none !important;
+}
+
 /* NEEDED FUNCTION SOON */
 
 /* .board-tile.texture-1 {

@@ -17,8 +17,13 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
             unlocked_stats.append(stat_name)
         return stats[stat_name]
     definition = load_stats(stat_type)[stat_name]
+    initial_value = definition["initial_value"]
     default_value = definition["default_value"]
-    value = parse_stat_value(default_value) if default_value is not None else 0
+    value = (
+        parse_stat_value(initial_value)
+        if initial_value is not None
+        else 0
+    )
     stats[stat_name] = {
         "value": value,
         "point_value": parse_stat_value(definition["point_value"]),
@@ -127,3 +132,43 @@ def spend_mana(game_state, current_player, amount, reserve=0):
         return False
     change_stat(game_state, current_player, "Mana", -amount)
     return True
+
+def is_dead(game_state, current_player):
+    player = game_state["players"][current_player]
+    stats = player["stats"]
+    health = stats["Health"]["value"]["current"]
+    lives = stats["Lives"]["value"]
+    return player.get("alive", True) is False or (health <= 0 and lives <= 0)
+
+def apply_damage(game_state, current_player, amount):
+    return take_damage(game_state, current_player, amount)
+
+def take_damage(game_state, current_player, amount):
+    player = game_state["players"][current_player]
+    stats = player["stats"]
+    if player.get("alive", True) is False:
+        return {"dead": True, "life_lost": False, "backtrack_tiles": 0}
+    health = stats["Health"]["value"]
+    change_stat(game_state, current_player, "Backtrack", amount)
+    change_stat(game_state, current_player, "Health", -amount)
+    if health["current"] > 0:
+        return {"dead": False, "life_lost": False, "backtrack_tiles": 0}
+    if stats["Lives"]["value"] <= 0:
+        player["alive"] = False
+        return {"dead": True, "life_lost": False, "backtrack_tiles": 0}
+    change_stat(game_state, current_player, "Lives", -1)
+    change_stat(
+        game_state,
+        current_player,
+        "Health",
+        health["maximum"] - health["current"]
+    )
+    backtrack = stats["Backtrack"]["value"]
+    available_tiles = max(0, player["position"] - 1)
+    backtrack_tiles = min(int(backtrack // 10), available_tiles)
+    change_stat(game_state, current_player, "Backtrack", -(backtrack_tiles * 10))
+    return {
+        "dead": False,
+        "life_lost": True,
+        "backtrack_tiles": backtrack_tiles
+    }

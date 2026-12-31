@@ -40,7 +40,6 @@ def climb_ladder():
 def clash():
     pass
 
-
 def record_event(game_state, event_type, **data):
     game_state.setdefault("game_events", []).append({
         "type": event_type,

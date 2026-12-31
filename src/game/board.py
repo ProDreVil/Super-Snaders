@@ -1,9 +1,11 @@
 from game.log import system_message
-from utils.config import BOARD_TILES_MULTIPLIER
+from mechanics.stats.primary_stats import gain_experience
+from mechanics.stats.stats import apply_damage, change_stat
+from utils.config import BOARD_TILES_MULTIPLIER, BOARD_COLS
 
 def create_board(player_count):
     board_size = player_count * BOARD_TILES_MULTIPLIER
-    cols = 10
+    cols = BOARD_COLS
     rows = board_size // cols
     board = [
         list(range(row * cols + 1, (row + 1) * cols + 1))
@@ -32,26 +34,80 @@ def calculate_traversal_path(position, movement, board_size):
     return list(range(position + 1, destination + 1))
 
 def traverse_player(current_player, movement, game_state):
-    player_state = game_state["players"][current_player]
-    player_name = player_state["name"]
-    old_position = player_state["position"]
-    board_size = game_state["board_size"]
-    path = calculate_traversal_path(old_position, movement, board_size)
-    if not path:
+    player = game_state["players"][current_player]
+    if player.get("alive", True) is False:
         return {
             "path": [],
-            "start": old_position,
-            "destination": old_position,
-            "won": old_position >= board_size
+            "backtrack_path": [],
+            "steps": [],
+            "backtrack_steps": [],
+            "start": player["position"],
+            "destination": player["position"],
+            "interrupted": True,
+            "dead": True,
+            "won": False
         }
-    destination = path[-1]
-    player_state["position"] = destination
-    system_message(f"{player_name} traversed from tile {old_position} to tile {destination}.", "MOVEMENT")
+    player_name = player["name"]
+    start = player["position"]
+    board_size = game_state["board_size"]
+    path = []
+    backtrack_path = []
+    steps = []
+    backtrack_steps = []
+    interrupted = False
+    dead = False
+    life_lost = False
+    events = game_state.setdefault("game_events", [])
+    for tile in calculate_traversal_path(start, movement, board_size):
+        player["position"] = tile
+        path.append(tile)
+        event_start = len(events)
+        gain_experience(game_state, current_player, 10)
+        damage_result = apply_damage(game_state, current_player, 5)
+        tile_events = []
+        for event in events[event_start:]:
+            if event["type"] == "stat_change":
+                event["traversal_tile"] = tile
+                tile_events.append(event.copy())
+        steps.append({
+            "tile": tile,
+            "stat_events": tile_events,
+            "life_lost": damage_result["life_lost"],
+            "dead": damage_result["dead"]
+        })
+        if damage_result["dead"]:
+            dead = True
+            interrupted = True
+            break
+        if damage_result["life_lost"]:
+            life_lost = True
+            interrupted = True
+            backtrack_tiles = damage_result["backtrack_tiles"]
+            backtrack_path = list(range(player["position"] - 1, player["position"] - backtrack_tiles - 1, -1))
+            for backtrack_tile in backtrack_path:
+                player["position"] = backtrack_tile
+                event_start = len(events)
+                gain_experience(game_state, current_player, 10)
+                tile_events = []
+                for event in events[event_start:]:
+                    if event["type"] == "stat_change":
+                        event["backtrack_tile"] = backtrack_tile
+                        tile_events.append(event.copy())
+                backtrack_steps.append({"tile": backtrack_tile, "stat_events": tile_events})
+            break
+    destination = player["position"]
+    system_message(f"{player_name} traversed from tile {start} to tile {destination}.", "MOVEMENT")
     return {
         "path": path,
-        "start": old_position,
+        "backtrack_path": backtrack_path,
+        "steps": steps,
+        "backtrack_steps": backtrack_steps,
+        "start": start,
         "destination": destination,
-        "won": destination >= board_size
+        "interrupted": interrupted,
+        "life_lost": life_lost,
+        "dead": dead,
+        "won": destination >= board_size and not dead
     }
 
 def move_player(current_player, movement, game_state):

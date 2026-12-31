@@ -167,15 +167,15 @@ updatePlayerIndicators();
 
 let movementQueue = Promise.resolve();
 
-function queueMovement(playerId, path, onStep) {
+function queueMovement(playerId, path, onStep, options = {}) {
     movementQueue = movementQueue
-        .then(() => moveSprite(playerId, path, onStep))
+        .then(() => moveSprite(playerId, path, onStep, options))
         .catch(error => console.error("Animation error:", error));
 
     return movementQueue;
 }
 
-async function moveSprite(playerId, path, onStep) {
+async function moveSprite(playerId, path, onStep, options = {}) {
     if (!Array.isArray(path) || path.length === 0) return;
     
     const sprite = document.getElementById(playerId);
@@ -199,8 +199,10 @@ async function moveSprite(playerId, path, onStep) {
 
         if (!tile) break;
 
-        const duration = minDuration +
+        const baseDuration = minDuration +
             (maxDuration - minDuration) * Math.exp(-acceleration * i);
+
+        const duration = baseDuration / (options.speedMultiplier ?? 1);
 
         const tileRect = tile.getBoundingClientRect();
         const layerRect = layer.getBoundingClientRect();
@@ -212,7 +214,7 @@ async function moveSprite(playerId, path, onStep) {
         rotation.style.animationDuration = `${duration}ms`;
 
         rotation.classList.remove("animate");
-        onStep?.(path.length - i - 1);
+        onStep?.(path.length - i - 1, i);
         void rotation.offsetWidth;
         rotation.classList.add("animate");
 
@@ -242,6 +244,8 @@ async function moveSprite(playerId, path, onStep) {
 
         finalTile = nextTile;
         rotation.classList.remove("animate");
+
+        options.onTile?.(nextTile, i);
     }
 
     playerPositions[playerId] = finalTile;

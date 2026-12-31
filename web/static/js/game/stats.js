@@ -88,6 +88,12 @@ function statTypeOf(element) {
 }
 
 async function animateStatChange(event) {
+    console.log("STAT PLAYER CHECK:", {
+    eventPlayer: event.player,
+    displayedPlayer: statState.playerKey,
+    stat: event.stat,
+    value: event.new_value
+});
     if (String(event.player) !== statState.playerKey) return;
 
     const element = [...document.querySelectorAll("[data-stat]")]
@@ -482,5 +488,7 @@ async function renderStats(activePlayer, definitions, fresh) {
 }
 
 window.AnimationSequence.register("stat_change", animateStatChange);
+
+window.animateStatChange = animateStatChange;
 
 updatePlayerStats();

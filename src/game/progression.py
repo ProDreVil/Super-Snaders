@@ -4,6 +4,7 @@ from game.assignments import create_game_state
 from game.board import create_board, display_board
 from game.log import save_log, start_log, system_message
 from game.logic import player_turn
+from mechanics.stats.primary_stats import generate_economy
 from mechanics.stats.secondary_stats import apply_hoppies
 from mechanics.stats.stats import replenish_mana
 from utils.config import MAX_ROUNDS
@@ -21,6 +22,10 @@ def start_game():
 def round_start(game_state):
     current_round = game_state["current_turn"]
     system_message(f"Round {current_round} started.", "ROUND")
+    if current_round > 1:
+        for player_id, player in game_state["players"].items():
+            if player.get("alive", True):
+                generate_economy(game_state, player_id)
 
 def round_end(game_state):
     current_round = game_state["current_turn"]
@@ -35,13 +40,28 @@ def turn_start(current_player, game_state):
 def turn_end(current_player, game_state):
     replenish_mana(game_state, current_player)
 
+
 def end_turn(current_player, game_state):
-    turn_end(current_player, game_state)
+    player = game_state["players"][current_player]
+    if player.get("alive", True):
+        turn_end(current_player, game_state)
     turn_order = list(game_state["turn_order"].values())
     current_index = turn_order.index(current_player)
-    next_index = (current_index + 1) % len(turn_order)
-    next_player = turn_order[next_index]
-    if next_index == 0:
+    next_player = None
+    wrapped = False
+    for offset in range(1, len(turn_order) + 1):
+        next_index = (current_index + offset) % len(turn_order)
+        candidate = turn_order[next_index]
+        if current_index + offset >= len(turn_order):
+            wrapped = True
+        if game_state["players"][candidate].get("alive", True):
+            next_player = candidate
+            break
+    if next_player is None:
+        game_state["active_player"] = None
+        system_message("All players have been eliminated.", "INFO")
+        return None
+    if wrapped:
         round_end(game_state)
         game_state["current_turn"] += 1
         round_start(game_state)
