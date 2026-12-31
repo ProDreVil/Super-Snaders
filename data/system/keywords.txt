@@ -12,6 +12,7 @@ Sacrifices | Sacrifice
 Afterturn "Ends exactly after your turn."
 Boosts | Boost "Instant stat benefits that can stack."
 Cards | Card "Instant abilities that could be used on your turn."
+Clash "An action where players or snakes fight to deal damage."
 Cycle "Ends after a full rotation. Starts at your turn, ends 1 turn before yours."
 Dice | Die "Your primary tool to explore the board."
 Items | Item "Equipabbles that grants stats and a special."

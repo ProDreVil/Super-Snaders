@@ -143,20 +143,50 @@
         return dec > 0 ? n.toFixed(dec) : String(Math.round(n));
     }
 
-    function normalize(value) {
+    function normalize(value, pointValue = "") {
+        const suffix = pointValue.endsWith("%")
+            ? "%"
+            : pointValue.endsWith("x")
+                ? "x"
+                : "";
+
+        const scale = suffix === "%" ? 100 : 1;
+
         if (value !== null && typeof value === "object") {
+            const current = Number(value.current);
+
             return {
-                current: Number(value.current),
+                current,
+                displayCurrent: current * scale,
                 maximum: Number(value.maximum),
+                suffix,
+                precision: decimals(Number.parseFloat(pointValue)) || 0,
+                step: Math.abs(Number.parseFloat(pointValue)) || 0,
                 text: null
             };
         }
 
         if (typeof value === "number") {
-            return { current: value, maximum: null, text: null };
+            return {
+                current: value,
+                displayCurrent: value * scale,
+                maximum: null,
+                suffix,
+                precision: decimals(Number.parseFloat(pointValue)) || 0,
+                step: Math.abs(Number.parseFloat(pointValue)) || 0,
+                text: null
+            };
         }
 
-        return { current: NaN, maximum: null, text: String(value) };
+        return {
+            current: NaN,
+            displayCurrent: NaN,
+            maximum: null,
+            suffix: "",
+            precision: decimals(Number.parseFloat(pointValue)) || 0,
+            step: Math.abs(Number.parseFloat(pointValue)) || 0,
+            text: String(value)
+        };
     }
 
     function same(a, b) {
@@ -166,12 +196,24 @@
     }
 
     function withMax(st, currentText) {
-        return st.maximum !== null ? `${currentText}/${st.maximum}` : currentText;
+        return st.maximum !== null
+            ? `${currentText}/${st.maximum}`
+            : `${currentText}${st.suffix}`;
     }
 
     function finalText(st) {
         if (st.text !== null) return st.text;
-        return withMax(st, String(st.current));
+
+        const formatted = Number(st.displayCurrent.toFixed(2)).toString();
+        return withMax(st, formatted);
+    }
+
+    function formatAnimatedHTML(value) {
+        const match = String(value).match(/^(-?\d+)(\.\d+)?(.*)$/);
+
+        if (!match) return value;
+
+        return `${match[1]}<span class="stat-decimal">${match[2] || ""}</span>${match[3]}`;
     }
 
     function percentOf(st) {
@@ -298,23 +340,33 @@
             on() &&
             next.text === null &&
             Number.isFinite(fromNum) &&
-            Number.isFinite(next.current);
+            Number.isFinite(next.displayCurrent);
 
-        if (!canCount || fromNum === next.current) {
-            node.textContent = finalText(next);
-            el._shown = next.current;
+        if (!canCount || fromNum === next.displayCurrent) {
+            node.innerHTML = formatAnimatedHTML(finalText(next));
+            el._shown = next.displayCurrent;
             return Promise.resolve();
         }
 
         const token = {};
         node._tw = token;
 
-        const dec = Math.max(decimals(fromNum), decimals(next.current));
+        const dec = Math.max(
+            decimals(fromNum),
+            decimals(next.displayCurrent),
+            next.precision
+        );
         const start = performance.now() + (o.delay || 0);
         const duration = T(config.value.duration);
 
         const show = n => {
-            node.textContent = withMax(next, formatNumber(n, dec));
+            const formatted = Number(n.toFixed(2)).toString();
+            const displayText = next.maximum !== null
+                ? withMax(next, formatted)
+                : `${formatted}${next.suffix}`;
+
+            node.innerHTML = formatAnimatedHTML(displayText);
+
             el._shown = n;
         };
 
@@ -333,11 +385,22 @@
                 const k = 1 - Math.pow(1 - t, 3);
 
                 if (t < 1) {
-                    show(fromNum + (next.current - fromNum) * k);
+                    const step = next.step * (next.suffix === "%" ? 100 : 1);
+                    const distance = next.displayCurrent - fromNum;
+                    const steps = step > 0 ? Math.floor(Math.abs(distance) / step) : 0;
+
+                    const progress = Math.floor(steps * k);
+                    const direction = Math.sign(distance);
+
+                    const current = steps > 0
+                        ? fromNum + direction * progress * step
+                        : fromNum;
+
+                    show(current);
                     requestAnimationFrame(frame);
                 } else {
-                    node.textContent = finalText(next);
-                    el._shown = next.current;
+                    node.innerHTML = formatAnimatedHTML(finalText(next));
+                    el._shown = next.displayCurrent;
                     node._tw = null;
                     resolve();
                 }
@@ -479,11 +542,11 @@
         const p = parts(el);
 
         if (p.value) {
-            p.value.textContent = finalText(st);
+            p.value.innerHTML = formatAnimatedHTML(finalText(st));
             p.value._tw = null;
         }
 
-        el._shown = st.current;
+        el._shown = st.displayCurrent;
 
         if (p.fill) {
             const width = `${percentOf(st)}%`;
@@ -506,7 +569,11 @@
 
         const p = parts(el);
         const gained = prev.maximum - prev.current + next.current;
-        const full = { current: prev.maximum, maximum: prev.maximum, text: null };
+        const full = normalize(
+            prev.maximum,
+            el.dataset.pointValue || ""
+        );
+        full.maximum = prev.maximum;
 
         const bar = setBar(el, 100);
         const count = tweenText(el, prev.current, full);
@@ -536,8 +603,8 @@
 
     /* ---------- public: element level ---------- */
 
-    function enter(el, type, value, o = {}) {
-        const next = normalize(value);
+    function enter(el, type, value, o = {}, pointValue = "") {
+        const next = normalize(value, pointValue);
         el._stat = next;
         ensureTrail(el);
         finalRender(el, next);
@@ -574,8 +641,8 @@
         }
     }
 
-    function update(el, type, value) {
-        const next = normalize(value);
+    function update(el, type, value, pointValue = "") {
+        const next = normalize(value, pointValue);
         const prev = el._stat || null;
 
         el._stat = next;
@@ -612,7 +679,7 @@
 
         if (isResource) setBar(el, percentOf(next));
 
-        const from = Number.isFinite(el._shown) ? el._shown : prev.current;
+        const from = Number.isFinite(el._shown) ? el._shown : prev.displayCurrent;
         tweenText(el, from, next);
         react(el, type, diff, { ratio: changeRatio(prev, next) });
     }

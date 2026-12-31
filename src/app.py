@@ -8,7 +8,8 @@ from game.assignments import create_game_state
 from game.board import create_board, traverse_player
 from game.logic import turn_start, round_start, end_turn
 from mechanics.dice.dice import use_dice, get_dice_cost
-from mechanics.stats.stats import get_stat_value, change_stat
+from mechanics.stats.secondary_stats import multiply_die_value_by_moves_multiplier
+from mechanics.stats.stats import change_stat
 from utils.reader import load_stats, process_description
 
 app = Flask(__name__, template_folder="../web/templates", static_folder="../web/static")
@@ -191,11 +192,7 @@ def api_go():
     if dice_result is None:
         return jsonify({"error": "Roll a die first"}), 400
 
-    multiplier = get_stat_value(
-        game_state, current_player, "Moves Multiplier", 1
-    )
-
-    moves_gain = dice_result * multiplier
+    moves_gain = multiply_die_value_by_moves_multiplier(game_state, current_player, dice_result)
     change_stat(game_state, current_player, "Moves", moves_gain)
 
     moves = player["stats"]["Moves"]["value"]

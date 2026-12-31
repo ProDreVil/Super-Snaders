@@ -47,10 +47,37 @@ function filterDisplayableStats(definitions) {
     );
 }
 
-function statValueText(value) {
-    return typeof value === "object" && value !== null
-        ? `${value.current}/${value.maximum}`
-        : value;
+function statValueText(value, definition) {
+    const format = number => Number(Number(number).toFixed(2));
+
+    if (typeof value === "object" && value !== null) {
+        return `${format(value.current)}/${format(value.maximum)}`;
+    }
+
+    const pointValue = definition?.point_value || "";
+    const numericValue = Number(value);
+
+    if (!Number.isFinite(numericValue)) {
+        return value;
+    }
+
+    if (pointValue.endsWith("%")) {
+        return `${format(numericValue * 100)}%`;
+    }
+
+    if (pointValue.endsWith("x")) {
+        return `${format(numericValue)}x`;
+    }
+
+    return format(numericValue);
+}
+
+function formatStatHTML(value) {
+    const match = String(value).match(/^(-?\d+)(\.\d+)?(.*)$/);
+
+    if (!match) return value;
+
+    return `${match[1]}<span class="stat-decimal">${match[2] || ""}</span>${match[3]}`;
 }
 
 function statTypeOf(element) {
@@ -83,8 +110,8 @@ function createStatElement(name, definition, stat, type) {
         element.querySelector("[data-stat-progress]").style.width =
             `${Math.min(100, Math.max(0, percentage))}%`;
 
-        element.querySelector("[data-stat-value]").textContent =
-            `${value.current}/${value.maximum}`;
+        element.querySelector("[data-stat-value]").innerHTML =
+            formatStatHTML(`${value.current}/${value.maximum}`);
 
     } else if (type === "quick-access") {
         element.style.setProperty("--stat-color", `var(--${iconName}-color)`);
@@ -94,7 +121,8 @@ function createStatElement(name, definition, stat, type) {
             <p class="stat-value"></p>
         `;
 
-        element.querySelector(".stat-value").textContent = statValueText(value);
+        element.querySelector(".stat-value").innerHTML =
+            formatStatHTML(statValueText(value, definition));
 
     } else {
         element.className = "unlocked-stat flex-centered";
@@ -104,14 +132,16 @@ function createStatElement(name, definition, stat, type) {
             <p class="stat-name"></p>
         `;
 
-        element.querySelector(".stat-value").textContent = statValueText(value);
+        element.querySelector(".stat-value").innerHTML =
+            formatStatHTML(statValueText(value, definition));
 
         element.querySelector(".stat-name").textContent =
             definition.abbreviation || name;
     }
 
     element.dataset.stat = name;
-    element.dataset.statValue = statValueText(value);
+    element.dataset.pointValue = definition.point_value || "";
+    element.dataset.statValue = statValueText(value, definition);
     element.dataset.statDescription = JSON.stringify(definition.description_data || {});
 
     if (type === "quick-access" || type === "unlocked") {
@@ -127,14 +157,14 @@ function createStatElement(name, definition, stat, type) {
 function refreshStatElement(element, definition, stat, type) {
     const value = stat.value;
 
-    element.dataset.statValue = statValueText(value);
+    element.dataset.statValue = statValueText(value, definition);
 
     if (definition) {
         element.dataset.statDescription = JSON.stringify(definition.description_data || {});
     }
 
     if (window.StatAnim) {
-        StatAnim.update(element, type, value);
+        StatAnim.update(element, type, value, element.dataset.pointValue || "");
         return;
     }
 
@@ -147,7 +177,11 @@ function refreshStatElement(element, definition, stat, type) {
             `${Math.min(100, Math.max(0, percentage))}%`;
     }
 
-    element.querySelector(".stat-value").textContent = statValueText(value);
+    const valueElement = element.querySelector(".stat-value");
+
+    if (valueElement) {
+        valueElement.innerHTML = formatStatHTML(statValueText(value, definition));
+    }
 }
 
 // Puts the elements in the wanted order without touching the ones already in place,
@@ -195,7 +229,7 @@ function syncStatGroup(container, entries, fresh, group) {
 
     created.forEach(({ element, entry, index }) => {
         if (window.StatAnim) {
-            StatAnim.enter(element, entry.type, entry.stat.value, { fresh, group, index });
+            StatAnim.enter(element, entry.type, entry.stat.value, { fresh, group, index }, element.dataset.pointValue || "");
         }
     });
 }

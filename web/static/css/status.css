@@ -139,6 +139,10 @@
     text-underline-offset: 0.2rem;
 }
 
+.stat-decimal {
+    font-size: 0.85em;
+}
+
 .effects-area {
     gap: 1rem;
     background-color: var(--surface-slot);

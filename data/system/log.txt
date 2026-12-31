@@ -12,3 +12,653 @@
 (2026-12-31 10:17:19) [REPLENISHMENT] Player 2 converted 5.0 excess Mana into 5.0 Cash.
 (2026-12-31 10:17:19) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
 (2026-12-31 10:17:19) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:20:07) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:20:08) [ROUND] Round 1 started.
+(2026-12-31 10:20:08) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:20:08) [INFO] Board size: 200 tiles.
+(2026-12-31 10:21:40) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:21:41) [ROUND] Round 1 started.
+(2026-12-31 10:21:41) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:21:41) [INFO] Board size: 200 tiles.
+(2026-12-31 10:23:31) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 10:23:31) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 10:23:32) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 10:23:32) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 10:23:35) [MOVEMENT] Player 2 traversed from tile 1 to tile 4.
+(2026-12-31 10:23:35) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 10:23:35) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 10:23:35) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:23:41) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 10:23:41) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 10:23:42) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 10:23:42) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 10:23:44) [MOVEMENT] Player 1 traversed from tile 1 to tile 7.
+(2026-12-31 10:23:44) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 10:23:44) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 10:23:44) [ROUND] Round 1 ended.
+(2026-12-31 10:23:44) [ROUND] Round 2 started.
+(2026-12-31 10:23:44) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:24:14) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:24:14) [ROUND] Round 1 started.
+(2026-12-31 10:24:14) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:24:14) [INFO] Board size: 200 tiles.
+(2026-12-31 10:24:20) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 10:24:20) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 10:24:22) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 10:24:22) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 10:24:24) [MOVEMENT] Player 2 traversed from tile 1 to tile 6.
+(2026-12-31 10:24:24) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 10:24:24) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 10:24:24) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:29:33) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:29:34) [ROUND] Round 1 started.
+(2026-12-31 10:29:34) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:29:34) [INFO] Board size: 200 tiles.
+(2026-12-31 10:29:39) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 10:29:39) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 10:29:40) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 10:29:40) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 10:29:42) [MOVEMENT] Player 1 traversed from tile 1 to tile 5.
+(2026-12-31 10:29:42) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 10:29:42) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 10:29:42) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:29:47) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 10:29:47) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 10:29:49) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 10:29:49) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 10:29:50) [MOVEMENT] Player 2 traversed from tile 1 to tile 4.
+(2026-12-31 10:29:50) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 10:29:50) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 10:29:50) [ROUND] Round 1 ended.
+(2026-12-31 10:29:50) [ROUND] Round 2 started.
+(2026-12-31 10:29:50) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:32:39) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:32:39) [ROUND] Round 1 started.
+(2026-12-31 10:32:39) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:32:39) [INFO] Board size: 200 tiles.
+(2026-12-31 10:36:41) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:36:41) [ROUND] Round 1 started.
+(2026-12-31 10:36:41) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:36:41) [INFO] Board size: 200 tiles.
+(2026-12-31 10:37:52) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:37:52) [ROUND] Round 1 started.
+(2026-12-31 10:37:52) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:37:52) [INFO] Board size: 200 tiles.
+(2026-12-31 10:38:15) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:38:15) [ROUND] Round 1 started.
+(2026-12-31 10:38:15) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:38:15) [INFO] Board size: 200 tiles.
+(2026-12-31 10:38:44) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:38:44) [ROUND] Round 1 started.
+(2026-12-31 10:38:44) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:38:44) [INFO] Board size: 200 tiles.
+(2026-12-31 10:39:09) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:39:09) [ROUND] Round 1 started.
+(2026-12-31 10:39:09) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:39:09) [INFO] Board size: 200 tiles.
+(2026-12-31 10:39:35) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:39:35) [ROUND] Round 1 started.
+(2026-12-31 10:39:35) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:39:35) [INFO] Board size: 200 tiles.
+(2026-12-31 10:39:39) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:39:39) [ROUND] Round 1 started.
+(2026-12-31 10:39:39) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:39:39) [INFO] Board size: 200 tiles.
+(2026-12-31 10:39:46) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:39:46) [ROUND] Round 1 started.
+(2026-12-31 10:39:46) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:39:46) [INFO] Board size: 200 tiles.
+(2026-12-31 10:39:54) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:39:54) [ROUND] Round 1 started.
+(2026-12-31 10:39:54) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:39:54) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:00) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:40:00) [ROUND] Round 1 started.
+(2026-12-31 10:40:00) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:00) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:06) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:40:06) [ROUND] Round 1 started.
+(2026-12-31 10:40:06) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:06) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:13) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:40:13) [ROUND] Round 1 started.
+(2026-12-31 10:40:13) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:13) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:27) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:40:27) [ROUND] Round 1 started.
+(2026-12-31 10:40:27) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:27) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:36) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:40:36) [ROUND] Round 1 started.
+(2026-12-31 10:40:36) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:36) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:43) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:40:43) [ROUND] Round 1 started.
+(2026-12-31 10:40:43) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:43) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:51) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:40:51) [ROUND] Round 1 started.
+(2026-12-31 10:40:51) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:40:51) [INFO] Board size: 200 tiles.
+(2026-12-31 10:40:59) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:41:00) [ROUND] Round 1 started.
+(2026-12-31 10:41:00) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:41:00) [INFO] Board size: 200 tiles.
+(2026-12-31 10:41:07) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:41:07) [ROUND] Round 1 started.
+(2026-12-31 10:41:07) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:41:07) [INFO] Board size: 200 tiles.
+(2026-12-31 10:41:15) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:41:15) [ROUND] Round 1 started.
+(2026-12-31 10:41:15) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:41:15) [INFO] Board size: 200 tiles.
+(2026-12-31 10:41:21) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:41:21) [ROUND] Round 1 started.
+(2026-12-31 10:41:21) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:41:21) [INFO] Board size: 200 tiles.
+(2026-12-31 10:42:22) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:42:22) [ROUND] Round 1 started.
+(2026-12-31 10:42:22) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:42:22) [INFO] Board size: 200 tiles.
+(2026-12-31 10:42:37) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:42:38) [ROUND] Round 1 started.
+(2026-12-31 10:42:38) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:42:38) [INFO] Board size: 200 tiles.
+(2026-12-31 10:42:46) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:42:46) [ROUND] Round 1 started.
+(2026-12-31 10:42:46) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:42:46) [INFO] Board size: 200 tiles.
+(2026-12-31 10:43:40) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:43:40) [ROUND] Round 1 started.
+(2026-12-31 10:43:40) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:43:40) [INFO] Board size: 200 tiles.
+(2026-12-31 10:43:57) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:43:57) [ROUND] Round 1 started.
+(2026-12-31 10:43:57) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:43:57) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:02) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:44:02) [ROUND] Round 1 started.
+(2026-12-31 10:44:02) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:02) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:08) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:44:08) [ROUND] Round 1 started.
+(2026-12-31 10:44:08) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:08) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:12) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:44:12) [ROUND] Round 1 started.
+(2026-12-31 10:44:12) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:12) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:16) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:44:16) [ROUND] Round 1 started.
+(2026-12-31 10:44:16) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:16) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:21) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:44:21) [ROUND] Round 1 started.
+(2026-12-31 10:44:21) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:21) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:26) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:44:26) [ROUND] Round 1 started.
+(2026-12-31 10:44:26) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:26) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:37) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:44:37) [ROUND] Round 1 started.
+(2026-12-31 10:44:37) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:37) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:43) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:44:43) [ROUND] Round 1 started.
+(2026-12-31 10:44:43) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:43) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:48) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:44:48) [ROUND] Round 1 started.
+(2026-12-31 10:44:48) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:48) [INFO] Board size: 200 tiles.
+(2026-12-31 10:44:57) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:44:57) [ROUND] Round 1 started.
+(2026-12-31 10:44:57) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:44:57) [INFO] Board size: 200 tiles.
+(2026-12-31 10:45:01) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:45:01) [ROUND] Round 1 started.
+(2026-12-31 10:45:01) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:45:01) [INFO] Board size: 200 tiles.
+(2026-12-31 10:45:06) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:45:06) [ROUND] Round 1 started.
+(2026-12-31 10:45:06) [MOVES] Player 2 gained 0 Moves from Hoppies.
+(2026-12-31 10:45:06) [INFO] Board size: 200 tiles.
+(2026-12-31 10:45:13) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:45:13) [ROUND] Round 1 started.
+(2026-12-31 10:45:13) [MOVES] Player 1 gained 0 Moves from Hoppies.
+(2026-12-31 10:45:13) [INFO] Board size: 200 tiles.
+(2026-12-31 10:48:46) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:48:53) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:48:53) [ROUND] Round 1 started.
+(2026-12-31 10:48:53) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 10:48:53) [INFO] Board size: 200 tiles.
+(2026-12-31 10:57:10) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:57:10) [ROUND] Round 1 started.
+(2026-12-31 10:57:10) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 10:57:10) [INFO] Board size: 200 tiles.
+(2026-12-31 10:59:19) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 10:59:19) [ROUND] Round 1 started.
+(2026-12-31 10:59:19) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 10:59:19) [INFO] Board size: 200 tiles.
+(2026-12-31 10:59:59) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 10:59:59) [ROUND] Round 1 started.
+(2026-12-31 10:59:59) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:00:00) [INFO] Board size: 200 tiles.
+(2026-12-31 11:03:27) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:03:27) [ROUND] Round 1 started.
+(2026-12-31 11:03:27) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:03:27) [INFO] Board size: 200 tiles.
+(2026-12-31 11:05:26) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:05:26) [ROUND] Round 1 started.
+(2026-12-31 11:05:26) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:05:26) [INFO] Board size: 200 tiles.
+(2026-12-31 11:15:49) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:15:49) [ROUND] Round 1 started.
+(2026-12-31 11:15:49) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:15:49) [INFO] Board size: 200 tiles.
+(2026-12-31 11:16:02) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:16:02) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 11:16:05) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 11:16:05) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 11:16:07) [MOVEMENT] Player 2 traversed from tile 1 to tile 9.
+(2026-12-31 11:16:07) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 11:16:07) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:16:07) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:16:12) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:16:12) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 11:16:14) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 11:16:14) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 11:16:19) [MOVEMENT] Player 1 traversed from tile 1 to tile 11.
+(2026-12-31 11:16:19) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 11:16:19) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:16:19) [ROUND] Round 1 ended.
+(2026-12-31 11:16:19) [ROUND] Round 2 started.
+(2026-12-31 11:16:19) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:19:16) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:19:16) [ROUND] Round 1 started.
+(2026-12-31 11:19:16) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:19:16) [INFO] Board size: 200 tiles.
+(2026-12-31 11:19:19) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:19:19) [ROUND] Round 1 started.
+(2026-12-31 11:19:19) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:19:19) [INFO] Board size: 200 tiles.
+(2026-12-31 11:19:21) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:19:21) [ROUND] Round 1 started.
+(2026-12-31 11:19:21) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:19:21) [INFO] Board size: 200 tiles.
+(2026-12-31 11:19:23) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:19:23) [ROUND] Round 1 started.
+(2026-12-31 11:19:23) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:19:23) [INFO] Board size: 200 tiles.
+(2026-12-31 11:24:11) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:24:11) [ROUND] Round 1 started.
+(2026-12-31 11:24:11) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:24:11) [INFO] Board size: 200 tiles.
+(2026-12-31 11:24:13) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:24:13) [ROUND] Round 1 started.
+(2026-12-31 11:24:13) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:24:13) [INFO] Board size: 200 tiles.
+(2026-12-31 11:24:15) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:24:15) [ROUND] Round 1 started.
+(2026-12-31 11:24:15) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:24:15) [INFO] Board size: 200 tiles.
+(2026-12-31 11:24:48) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:24:48) [ROUND] Round 1 started.
+(2026-12-31 11:24:48) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:24:48) [INFO] Board size: 200 tiles.
+(2026-12-31 11:24:58) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:24:58) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:24:58) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:04) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:04) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:04) [ROUND] Round 1 ended.
+(2026-12-31 11:25:04) [ROUND] Round 2 started.
+(2026-12-31 11:25:04) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:06) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:06) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:06) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:10) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:10) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:10) [ROUND] Round 2 ended.
+(2026-12-31 11:25:10) [ROUND] Round 3 started.
+(2026-12-31 11:25:10) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:12) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:12) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:12) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:14) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:14) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:14) [ROUND] Round 3 ended.
+(2026-12-31 11:25:14) [ROUND] Round 4 started.
+(2026-12-31 11:25:14) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:16) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:16) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:16) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:18) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:18) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:18) [ROUND] Round 4 ended.
+(2026-12-31 11:25:18) [ROUND] Round 5 started.
+(2026-12-31 11:25:18) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:20) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:20) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:20) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:25:22) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:25:22) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:25:22) [ROUND] Round 5 ended.
+(2026-12-31 11:25:22) [ROUND] Round 6 started.
+(2026-12-31 11:25:22) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:26:31) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:26:31) [ROUND] Round 1 started.
+(2026-12-31 11:26:31) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:26:31) [INFO] Board size: 200 tiles.
+(2026-12-31 11:26:36) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:26:36) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:26:36) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:26:38) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:26:38) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:26:38) [ROUND] Round 1 ended.
+(2026-12-31 11:26:38) [ROUND] Round 2 started.
+(2026-12-31 11:26:38) [MOVES] Player 2 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:26:40) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:26:40) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:26:40) [MOVES] Player 1 gained 4.0 Moves from Hoppies.
+(2026-12-31 11:26:59) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:26:59) [ROUND] Round 1 started.
+(2026-12-31 11:26:59) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:26:59) [INFO] Board size: 200 tiles.
+(2026-12-31 11:27:04) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:27:04) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:27:04) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:27:06) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:27:06) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:27:06) [ROUND] Round 1 ended.
+(2026-12-31 11:27:06) [ROUND] Round 2 started.
+(2026-12-31 11:27:06) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:12) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:32:12) [ROUND] Round 1 started.
+(2026-12-31 11:32:12) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:12) [INFO] Board size: 200 tiles.
+(2026-12-31 11:32:17) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:17) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:17) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:19) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:19) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:19) [ROUND] Round 1 ended.
+(2026-12-31 11:32:19) [ROUND] Round 2 started.
+(2026-12-31 11:32:19) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:22) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:22) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:22) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:26) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:26) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:26) [ROUND] Round 2 ended.
+(2026-12-31 11:32:26) [ROUND] Round 3 started.
+(2026-12-31 11:32:26) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:29) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:29) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:29) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:31) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:31) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:31) [ROUND] Round 3 ended.
+(2026-12-31 11:32:31) [ROUND] Round 4 started.
+(2026-12-31 11:32:31) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:35) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:35) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:35) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:32:37) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:32:37) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:32:37) [ROUND] Round 4 ended.
+(2026-12-31 11:32:37) [ROUND] Round 5 started.
+(2026-12-31 11:32:37) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:34:53) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:34:53) [ROUND] Round 1 started.
+(2026-12-31 11:34:53) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:34:53) [INFO] Board size: 200 tiles.
+(2026-12-31 11:34:57) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:34:57) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:34:57) [MOVES] Player 2 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:34:59) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:34:59) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:34:59) [ROUND] Round 1 ended.
+(2026-12-31 11:34:59) [ROUND] Round 2 started.
+(2026-12-31 11:34:59) [MOVES] Player 1 gained 8.0 Moves from Hoppies.
+(2026-12-31 11:35:17) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:35:17) [ROUND] Round 1 started.
+(2026-12-31 11:35:17) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:35:17) [INFO] Board size: 200 tiles.
+(2026-12-31 11:35:23) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:35:23) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:35:23) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:35:26) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:35:26) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:35:26) [ROUND] Round 1 ended.
+(2026-12-31 11:35:26) [ROUND] Round 2 started.
+(2026-12-31 11:35:26) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:35:31) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:35:31) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:35:31) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:35:34) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:35:34) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:35:34) [ROUND] Round 2 ended.
+(2026-12-31 11:35:34) [ROUND] Round 3 started.
+(2026-12-31 11:35:34) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:35:38) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:35:38) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:35:38) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:35:46) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:35:46) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 11:35:48) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:35:48) [DICE] Player 2's remaining Mana: 80.0/100 MP.
+(2026-12-31 11:35:52) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 11:35:52) [DICE] Player 2's remaining Mana: 5.0/100 MP.
+(2026-12-31 11:35:54) [MOVEMENT] Player 2 traversed from tile 1 to tile 24.
+(2026-12-31 11:35:54) [REPLENISHMENT] Player 2 converted 5.0 excess Mana into 5.0 Cash.
+(2026-12-31 11:35:54) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:35:54) [ROUND] Round 3 ended.
+(2026-12-31 11:35:54) [ROUND] Round 4 started.
+(2026-12-31 11:35:54) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:36:03) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:36:03) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 11:36:05) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 11:36:05) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 11:36:07) [MOVEMENT] Player 1 traversed from tile 1 to tile 38.
+(2026-12-31 11:36:07) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 11:36:07) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:36:07) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:36:54) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:36:54) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:36:54) [ROUND] Round 4 ended.
+(2026-12-31 11:36:54) [ROUND] Round 5 started.
+(2026-12-31 11:36:54) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:36:56) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:36:56) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:36:56) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:37:04) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:37:04) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 11:37:05) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 11:37:05) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 11:37:07) [MOVEMENT] Player 2 traversed from tile 24 to tile 44.
+(2026-12-31 11:37:07) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 11:37:07) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:37:07) [ROUND] Round 5 ended.
+(2026-12-31 11:37:07) [ROUND] Round 6 started.
+(2026-12-31 11:37:07) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:37:16) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 11:37:16) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 11:37:16) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 11:37:16) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 11:37:18) [MOVEMENT] Player 1 traversed from tile 38 to tile 54.
+(2026-12-31 11:37:18) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 11:37:18) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:37:18) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:39:35) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:39:35) [ROUND] Round 1 started.
+(2026-12-31 11:39:35) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:39:35) [INFO] Board size: 200 tiles.
+(2026-12-31 11:40:09) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:40:09) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:40:09) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:40:12) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:40:12) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:40:12) [ROUND] Round 1 ended.
+(2026-12-31 11:40:12) [ROUND] Round 2 started.
+(2026-12-31 11:40:12) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:42:55) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:42:55) [ROUND] Round 1 started.
+(2026-12-31 11:42:55) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:42:55) [INFO] Board size: 200 tiles.
+(2026-12-31 11:43:02) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:43:02) [ROUND] Round 1 started.
+(2026-12-31 11:43:02) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:43:02) [INFO] Board size: 200 tiles.
+(2026-12-31 11:43:07) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:43:07) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:43:07) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:43:09) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:43:09) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:43:09) [ROUND] Round 1 ended.
+(2026-12-31 11:43:09) [ROUND] Round 2 started.
+(2026-12-31 11:43:09) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:43:14) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:43:14) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:43:14) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:45:01) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:45:01) [ROUND] Round 1 started.
+(2026-12-31 11:45:01) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:45:01) [INFO] Board size: 200 tiles.
+(2026-12-31 11:45:03) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:45:03) [ROUND] Round 1 started.
+(2026-12-31 11:45:03) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:45:03) [INFO] Board size: 200 tiles.
+(2026-12-31 11:45:08) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:45:08) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:45:08) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:45:10) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:45:10) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:45:10) [ROUND] Round 1 ended.
+(2026-12-31 11:45:10) [ROUND] Round 2 started.
+(2026-12-31 11:45:10) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:47:53) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:47:53) [ROUND] Round 1 started.
+(2026-12-31 11:47:53) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:47:53) [INFO] Board size: 200 tiles.
+(2026-12-31 11:50:04) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:50:04) [ROUND] Round 1 started.
+(2026-12-31 11:50:04) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:50:04) [INFO] Board size: 200 tiles.
+(2026-12-31 11:51:31) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:51:32) [ROUND] Round 1 started.
+(2026-12-31 11:51:32) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:51:32) [INFO] Board size: 200 tiles.
+(2026-12-31 11:52:50) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:52:50) [ROUND] Round 1 started.
+(2026-12-31 11:52:50) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:52:50) [INFO] Board size: 200 tiles.
+(2026-12-31 11:53:32) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:53:32) [ROUND] Round 1 started.
+(2026-12-31 11:53:32) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:53:32) [INFO] Board size: 200 tiles.
+(2026-12-31 11:53:35) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:53:35) [ROUND] Round 1 started.
+(2026-12-31 11:53:35) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:53:35) [INFO] Board size: 200 tiles.
+(2026-12-31 11:53:39) [REPLENISHMENT] Player 2 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:53:39) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 11:53:39) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:53:42) [REPLENISHMENT] Player 1 converted 100 excess Mana into 100.0 Cash.
+(2026-12-31 11:53:42) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 11:53:42) [ROUND] Round 1 ended.
+(2026-12-31 11:53:42) [ROUND] Round 2 started.
+(2026-12-31 11:53:42) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:54:32) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:54:32) [ROUND] Round 1 started.
+(2026-12-31 11:54:32) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:54:32) [INFO] Board size: 200 tiles.
+(2026-12-31 11:55:28) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:55:28) [ROUND] Round 1 started.
+(2026-12-31 11:55:28) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:55:28) [INFO] Board size: 200 tiles.
+(2026-12-31 11:55:42) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 11:55:42) [ROUND] Round 1 started.
+(2026-12-31 11:55:42) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:55:42) [INFO] Board size: 200 tiles.
+(2026-12-31 11:55:53) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 11:55:53) [ROUND] Round 1 started.
+(2026-12-31 11:55:53) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 11:55:53) [INFO] Board size: 200 tiles.
+(2026-12-31 12:12:21) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:12:21) [ROUND] Round 1 started.
+(2026-12-31 12:12:21) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:12:21) [INFO] Board size: 200 tiles.
+(2026-12-31 12:12:25) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:12:25) [ROUND] Round 1 started.
+(2026-12-31 12:12:25) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:12:25) [INFO] Board size: 200 tiles.
+(2026-12-31 12:12:36) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 12:12:36) [ROUND] Round 1 started.
+(2026-12-31 12:12:36) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:12:36) [INFO] Board size: 200 tiles.
+(2026-12-31 12:12:51) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:12:51) [ROUND] Round 1 started.
+(2026-12-31 12:17:09) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:17:09) [ROUND] Round 1 started.
+(2026-12-31 12:17:09) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:17:09) [INFO] Board size: 200 tiles.
+(2026-12-31 12:17:14) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:17:14) [ROUND] Round 1 started.
+(2026-12-31 12:17:14) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:17:14) [INFO] Board size: 200 tiles.
+(2026-12-31 12:17:15) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:17:15) [ROUND] Round 1 started.
+(2026-12-31 12:17:15) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:17:15) [INFO] Board size: 200 tiles.
+(2026-12-31 12:19:28) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:19:28) [ROUND] Round 1 started.
+(2026-12-31 12:19:28) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:19:28) [INFO] Board size: 200 tiles.
+(2026-12-31 12:19:31) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 12:19:31) [ROUND] Round 1 started.
+(2026-12-31 12:19:31) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:19:31) [INFO] Board size: 200 tiles.
+(2026-12-31 12:20:03) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 12:20:03) [ROUND] Round 1 started.
+(2026-12-31 12:20:03) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:20:03) [INFO] Board size: 200 tiles.
+(2026-12-31 12:20:12) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:20:12) [ROUND] Round 1 started.
+(2026-12-31 12:20:12) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:20:12) [INFO] Board size: 200 tiles.
+(2026-12-31 12:22:31) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:22:31) [ROUND] Round 1 started.
+(2026-12-31 12:22:31) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:22:31) [INFO] Board size: 200 tiles.
+(2026-12-31 12:22:36) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 12:22:36) [ROUND] Round 1 started.
+(2026-12-31 12:22:36) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:22:36) [INFO] Board size: 200 tiles.
+(2026-12-31 12:22:37) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 12:22:38) [ROUND] Round 1 started.
+(2026-12-31 12:22:38) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:22:38) [INFO] Board size: 200 tiles.
+(2026-12-31 12:22:49) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 12:22:49) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 12:22:52) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 12:22:52) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 12:22:56) [MOVEMENT] Player 1 traversed from tile 1 to tile 13.
+(2026-12-31 12:22:56) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 12:22:56) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 12:22:56) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:23:12) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 12:23:12) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 12:23:14) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 12:23:14) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 12:23:19) [MOVEMENT] Player 2 traversed from tile 1 to tile 15.
+(2026-12-31 12:23:19) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 12:23:19) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 12:23:19) [ROUND] Round 1 ended.
+(2026-12-31 12:23:19) [ROUND] Round 2 started.
+(2026-12-31 12:23:19) [MOVES] Player 1 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:24:28) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 12:24:28) [ROUND] Round 1 started.
+(2026-12-31 12:24:28) [MOVES] Player 2 gained 7.2 Moves from Hoppies.
+(2026-12-31 12:24:28) [INFO] Board size: 200 tiles.

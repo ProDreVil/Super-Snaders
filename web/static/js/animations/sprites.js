@@ -58,10 +58,7 @@ function updatePlayerIndicators() {
     if (!viewport || !indicators) return;
 
     const viewportRect = viewport.getBoundingClientRect();
-    const centerX = viewportRect.width / 2;
-    const centerY = viewportRect.height / 2;
-
-    const directions = ["left", "right", "up", "down"];
+    const indicatorsRect = indicators.getBoundingClientRect();
 
     Object.keys(playerPositions).forEach(playerId => {
         const sprite = document.getElementById(playerId);
@@ -73,49 +70,56 @@ function updatePlayerIndicators() {
 
         const spriteRect = sprite.getBoundingClientRect();
 
-        const outside =
-            spriteRect.right <= viewportRect.left ||
-            spriteRect.left >= viewportRect.right ||
-            spriteRect.bottom <= viewportRect.top ||
-            spriteRect.top >= viewportRect.bottom;
+        const above = spriteRect.bottom <= viewportRect.top;
+        const below = spriteRect.top >= viewportRect.bottom;
 
-        if (!outside) {
+        if (!above && !below) {
             indicator.style.visibility = "hidden";
             return;
         }
 
-        const targetX = spriteRect.left + spriteRect.width / 2 - viewportRect.left;
-        const targetY = spriteRect.top + spriteRect.height / 2 - viewportRect.top;
+        // Follow the player's horizontal position.
+        const targetX =
+            spriteRect.left + spriteRect.width / 2 - indicatorsRect.left;
 
-        const dx = targetX - centerX;
-        const dy = targetY - centerY;
+        const margin = indicator.offsetWidth / 2 + 4;
 
-        const halfWidth = centerX - indicator.offsetWidth / 2 - 4;
-        const halfHeight = centerY - indicator.offsetHeight / 2 - 4;
+        const x = Math.max(
+            margin,
+            Math.min(indicators.clientWidth - margin, targetX)
+        );
 
-        const tx = dx === 0 ? Infinity : halfWidth / Math.abs(dx);
-        const ty = dy === 0 ? Infinity : halfHeight / Math.abs(dy);
-
-        const horizontal = tx < ty;
-        const scale = Math.min(tx, ty);
-
-        const x = centerX + dx * scale;
-        const y = centerY + dy * scale;
+        // Stay on the nearest vertical edge.
+        const y = above
+            ? margin
+            : indicators.clientHeight - margin;
 
         indicator.style.left = `${x}px`;
         indicator.style.top = `${y}px`;
         indicator.style.visibility = "visible";
 
-        directions.forEach(direction =>
-            indicator.classList.remove(`point-${direction}`)
-        );
-
-        const direction = horizontal
-            ? (dx < 0 ? "left" : "right")
-            : (dy < 0 ? "up" : "down");
-
-        indicator.classList.add(`point-${direction}`);
+        indicator.classList.remove("point-up", "point-down");
+        indicator.classList.add(above ? "point-up" : "point-down");
     });
+}
+
+function trackPlayerIndicators(animation) {
+    let frameId;
+
+    function update() {
+        updatePlayerIndicators();
+
+        if (
+            animation.playState === "running" ||
+            animation.playState === "pending"
+        ) {
+            frameId = requestAnimationFrame(update);
+        }
+    }
+
+    frameId = requestAnimationFrame(update);
+
+    return () => cancelAnimationFrame(frameId);
 }
 
 function positionSprite(playerId, tileNumber, offset = [0, 0]) {
@@ -224,7 +228,10 @@ async function moveSprite(playerId, path, onStep) {
             }
         );
 
+        const stopTracking = trackPlayerIndicators(animation);
+
         await animation.finished;
+        stopTracking();
 
         sprite.style.left = `${x}px`;
         sprite.style.top = `${y}px`;
