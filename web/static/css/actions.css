@@ -98,15 +98,39 @@
     font-weight: 800;
     font-size: calc(var(--counter-size) * 0.4);
     touch-action: none;
-    transition: width 0.25s ease, height 0.25s ease, font-size 0.25s ease;
+    position: relative;
+    transform-origin: 50% 90%;
 }
 
-.move-counter.no-anim {
-    transition: none;
+/* balloon look (toggled from MoveCounter.config.look) */
+.move-counter.has-glint {
+    background:
+        radial-gradient(ellipse 26% 18% at 30% 24%, rgba(255, 255, 255, 0.28), transparent 70%),
+        linear-gradient(var(--primary-soft), var(--primary-soft)),
+        var(--surface-panel);
 }
 
-.move-counter.bump {
-    animation: counter-bump 0.25s ease;
+.move-counter.has-knot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-top: 0.1rem;
+    translate: -50% 0;
+    border-left: 0.3rem solid transparent;
+    border-right: 0.3rem solid transparent;
+    border-bottom: 0.4rem solid var(--primary-color);
+}
+
+/* pulse ring (toggled from MoveCounter.config.ring) */
+.move-counter::after {
+    content: "";
+    position: absolute;
+    inset: -0.55rem;
+    border: 0.2rem solid var(--pulse, var(--primary-color));
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .move-counter:focus-visible {

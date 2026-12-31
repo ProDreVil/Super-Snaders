@@ -73,28 +73,14 @@
             } catch (e) {}
         }
 
-        /* ----- counter: call this from game.js ----- */
-        function setMoveCount(n, animate = true) {
-            const t = Math.min(Math.max(n / COUNTER_FULL_AT, 0), 1);
-            const size = COUNTER_MIN + (COUNTER_MAX - COUNTER_MIN) * Math.sqrt(t);
-
-            if (!animate) counter.classList.add('no-anim');
-            counter.textContent = n;
-            counter.style.setProperty('--counter-size', size.toFixed(2) + 'rem');
-            counter.style.setProperty('--counter-base', COUNTER_MIN + 'rem');
-            counter.setAttribute('aria-label', `Moves: ${n}. Drag to move this panel.`);
-
-            if (animate && n > lastCount) {
-                counter.classList.remove('bump');
-                void counter.offsetWidth;
-                counter.classList.add('bump');
-            }
-            if (!animate) {
-                void counter.offsetWidth;
-                counter.classList.remove('no-anim');
-            }
-            lastCount = n;
-        }
+        /* ----- counter: call these from game.js ----- */
+        const mc = MoveCounter.create(counter, {
+            min: COUNTER_MIN,
+            max: COUNTER_MAX,
+            fullAt: COUNTER_FULL_AT,
+            start: lastCount
+        });
+        const setMoveCount = mc.set;
 
         // keep the counter's center fixed while it grows, so it doesn't jump under the cursor
         new ResizeObserver(() => {
@@ -290,7 +276,7 @@
             placeDefault();
         }
 
-        window.actionsPanel = { setMoveCount, renderSlots };
+        window.actionsPanel = { setMoveCount, fillMoves: mc.fill, decayMoves: mc.decay, renderSlots };
     }
 
     if (document.readyState === 'loading') {

@@ -49,11 +49,11 @@
         var(--stat-color) 35%,
         var(--stat-empty-color)
     );
-    background-image: repeating-linear-gradient(
+    /* background-image: repeating-linear-gradient(
         135deg,
         transparent 0 6px,
         color-mix(in srgb, var(--stat-color) 18%, transparent) 6px 12px
-    );
+    ); */
     border: 0.1rem solid color-mix(
         in srgb,
         var(--stat-color) 60%,
@@ -169,4 +169,128 @@
     box-shadow:
         inset 0 0 0 1px var(--effect-border-inner),
         inset 0 0 0 2px var(--effect-border-outer);
+}
+
+/* =========================
+   STAT ANIMATIONS
+   Append to status.css
+========================= */
+
+/* ANCHORS */
+.stat,
+.quick-access-stat,
+.unlocked-stat {
+    position: relative;
+}
+
+.stat .stat-value {
+    transform-origin: left center;
+}
+
+.quick-access-stat .stat-value,
+.unlocked-stat .stat-value {
+    transform-origin: center;
+}
+
+/* SCROLLING EMPTY BAR */
+.stat-bar {
+    background-image: none;
+}
+
+.stat-bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -18px;
+    right: -18px;
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        color-mix(in srgb, var(--stat-color) 18%, transparent) 6px 12px
+    );
+    animation-name: var(--stripe-anim, stat-stripes);
+    animation-duration: var(--stripe-duration, 1400ms);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: var(--stripe-direction, normal);
+    will-change: transform;
+}
+
+/* 12px stripe period at 135deg = 12 * sqrt(2) horizontally */
+@keyframes stat-stripes {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(16.9706px);
+    }
+}
+
+/* BAR LAYERS (stripes < trail < fill < border) */
+.stat-trail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    border-radius: inherit;
+    background-color: color-mix(in srgb, var(--stat-color), white 55%);
+}
+
+.stat-trail[data-kind="loss"] {
+    background-color: var(--trail-loss-color, color-mix(in srgb, var(--stat-color), white 75%));
+}
+
+.stat-progress {
+    position: relative;
+    z-index: 2;
+}
+
+.stat-bar::after {
+    z-index: 3;
+}
+
+/* VALUE CHANGE */
+.stat-value {
+    display: inline-block;
+}
+
+.stat-delta {
+    position: absolute;
+    right: 0;
+    top: 0.25rem;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.6),
+        0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.quick-access-stat .stat-delta,
+.unlocked-stat .stat-delta {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.stat-delta.gain {
+    color: var(--stat-gain-color, #9bf0b0);
+}
+
+.stat-delta.loss {
+    color: var(--stat-loss-color, #ff7683);
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .stat-bar::before {
+        animation: none;
+    }
 }
