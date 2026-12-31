@@ -28,6 +28,55 @@
         let anchor = null;             // the counter's center, so growing keeps it put
         let drag = null;
         let lastCount = Number(counter.textContent) || 0;
+        let sequenceDisabled = false;
+        let statusTransitionDisabled = false;
+        const requestDisabled = new WeakSet();
+        const originalDisabled = new WeakMap();
+
+        function updateButtonState(button) {
+            if (!originalDisabled.has(button)) {
+                originalDisabled.set(button, button.disabled);
+            }
+
+            button.disabled =
+                originalDisabled.get(button) ||
+                sequenceDisabled ||
+                statusTransitionDisabled ||
+                requestDisabled.has(button);
+        }
+
+        function updateAllButtons() {
+            panel.querySelectorAll('button').forEach(updateButtonState);
+        }
+
+        const buttonObserver = new MutationObserver(updateAllButtons);
+
+        buttonObserver.observe(panel, {
+            childList: true,
+            subtree: true
+        });
+
+        updateAllButtons();
+
+        function setActionsDisabled(disabled) {
+            sequenceDisabled = disabled;
+            updateAllButtons();
+        }
+
+        function setStatusTransitionDisabled(disabled) {
+            statusTransitionDisabled = disabled;
+            updateAllButtons();
+        }
+
+        function setRequestDisabled(button, disabled) {
+            if (disabled) {
+                requestDisabled.add(button);
+            } else {
+                requestDisabled.delete(button);
+            }
+
+            updateButtonState(button);
+        }
 
         function counterCenter() {
             const c = counter.getBoundingClientRect();
@@ -276,7 +325,15 @@
             placeDefault();
         }
 
-        window.actionsPanel = { setMoveCount, fillMoves: mc.fill, decayMoves: mc.decay, renderSlots };
+        window.actionsPanel = {
+            setMoveCount,
+            fillMoves: mc.fill,
+            decayMoves: mc.decay,
+            renderSlots,
+            setActionsDisabled,
+            setStatusTransitionDisabled,
+            setRequestDisabled
+        };
     }
 
     if (document.readyState === 'loading') {

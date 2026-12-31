@@ -70,6 +70,7 @@ async function play() {
     if (isPlaying) return;
 
     isPlaying = true;
+    window.actionsPanel?.setActionsDisabled(true);
 
     try {
         while (queue.length > 0) {
@@ -87,6 +88,7 @@ async function play() {
     } finally {
         currentId = null;
         isPlaying = false;
+        window.actionsPanel?.setActionsDisabled(false);
     }
 }
 

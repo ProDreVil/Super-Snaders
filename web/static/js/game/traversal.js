@@ -41,7 +41,7 @@ async function refreshActivePlayerUI() {
 
 async function skipPlayer() {
     const button = document.querySelector(".action-skip");
-    button.disabled = true;
+    window.actionsPanel.setRequestDisabled(button, true);
 
     try {
         const response = await fetch("/api/skip", {
@@ -60,14 +60,14 @@ async function skipPlayer() {
     } catch (error) {
         console.error("Skip error:", error);
     } finally {
-        button.disabled = false;
+        window.actionsPanel.setRequestDisabled(button, false);
     }
 }
 
 async function goPlayer() {
     const button = document.querySelector(".action-go");
 
-    button.disabled = true;
+    window.actionsPanel.setRequestDisabled(button, true);
 
     try {
         const response = await fetch("/api/go", {
@@ -99,7 +99,7 @@ async function goPlayer() {
     } catch (error) {
         console.error("Go error:", error);
     } finally {
-        button.disabled = false;
+        window.actionsPanel.setRequestDisabled(button, false);
     }
 }
 

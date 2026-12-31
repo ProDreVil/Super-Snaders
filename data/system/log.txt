@@ -526,3 +526,362 @@
 (2026-12-31 16:14:18) [ROUND] Round 1 ended.
 (2026-12-31 16:14:18) [ROUND] Round 2 started.
 (2026-12-31 16:14:18) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:20:24) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 16:20:24) [ROUND] Round 1 started.
+(2026-12-31 16:20:24) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:20:24) [INFO] Board size: 200 tiles.
+(2026-12-31 16:20:30) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:20:30) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:20:32) [MOVEMENT] Player 2 traversed from tile 1 to tile 7.
+(2026-12-31 16:20:32) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:20:32) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:20:32) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:20:46) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:20:46) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:20:48) [MOVEMENT] Player 1 traversed from tile 1 to tile 10.
+(2026-12-31 16:20:48) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:20:48) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:20:48) [ROUND] Round 1 ended.
+(2026-12-31 16:20:48) [ROUND] Round 2 started.
+(2026-12-31 16:20:48) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:23:38) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 16:23:38) [ROUND] Round 1 started.
+(2026-12-31 16:23:38) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:23:38) [INFO] Board size: 200 tiles.
+(2026-12-31 16:23:40) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:23:40) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:23:41) [MOVEMENT] Player 1 traversed from tile 1 to tile 7.
+(2026-12-31 16:23:41) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:23:41) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:23:41) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:23:49) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 16:23:49) [ROUND] Round 1 started.
+(2026-12-31 16:23:49) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:23:49) [INFO] Board size: 200 tiles.
+(2026-12-31 16:23:51) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:23:51) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:23:52) [MOVEMENT] Player 2 traversed from tile 1 to tile 10.
+(2026-12-31 16:23:52) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:23:52) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:23:52) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:24:17) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 16:24:17) [ROUND] Round 1 started.
+(2026-12-31 16:24:17) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:24:17) [INFO] Board size: 200 tiles.
+(2026-12-31 16:24:19) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:24:19) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:24:20) [MOVEMENT] Player 1 traversed from tile 1 to tile 9.
+(2026-12-31 16:24:20) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:24:20) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:24:20) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:24:22) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 16:24:22) [ROUND] Round 1 started.
+(2026-12-31 16:24:22) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:24:22) [INFO] Board size: 200 tiles.
+(2026-12-31 16:24:24) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:24:24) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:24:25) [MOVEMENT] Player 1 traversed from tile 1 to tile 10.
+(2026-12-31 16:24:25) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:24:25) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:24:25) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:24:31) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 16:24:31) [ROUND] Round 1 started.
+(2026-12-31 16:24:31) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:24:31) [INFO] Board size: 200 tiles.
+(2026-12-31 16:24:33) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:24:33) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:24:35) [MOVEMENT] Player 2 traversed from tile 1 to tile 10.
+(2026-12-31 16:24:35) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:24:35) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:24:35) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:26:21) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:26:21) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:26:22) [MOVEMENT] Player 1 traversed from tile 1 to tile 14.
+(2026-12-31 16:26:22) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:26:22) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:26:22) [ROUND] Round 1 ended.
+(2026-12-31 16:26:22) [ROUND] Round 2 started.
+(2026-12-31 16:26:22) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:26:32) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:26:32) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:26:33) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:26:33) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 16:26:34) [MOVEMENT] Player 2 traversed from tile 10 to tile 21.
+(2026-12-31 16:26:34) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 16:26:34) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:26:34) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:26:45) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:26:46) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:26:46) [MOVEMENT] Player 1 traversed from tile 14 to tile 27.
+(2026-12-31 16:26:46) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:26:46) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:26:46) [ROUND] Round 2 ended.
+(2026-12-31 16:26:46) [ROUND] Round 3 started.
+(2026-12-31 16:26:46) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:26:56) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:26:56) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:26:57) [MOVEMENT] Player 2 traversed from tile 21 to tile 31.
+(2026-12-31 16:26:57) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:26:57) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:26:57) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:27:07) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:27:07) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:27:07) [MOVEMENT] Player 1 traversed from tile 27 to tile 39.
+(2026-12-31 16:27:07) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:27:07) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:27:07) [ROUND] Round 3 ended.
+(2026-12-31 16:27:07) [ROUND] Round 4 started.
+(2026-12-31 16:27:07) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:27:17) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:27:17) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:27:18) [MOVEMENT] Player 2 traversed from tile 31 to tile 44.
+(2026-12-31 16:27:18) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:27:18) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:27:18) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:29:05) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:29:05) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:29:06) [MOVEMENT] Player 1 traversed from tile 39 to tile 50.
+(2026-12-31 16:29:06) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:29:06) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:29:06) [ROUND] Round 4 ended.
+(2026-12-31 16:29:06) [ROUND] Round 5 started.
+(2026-12-31 16:29:06) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:29:16) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:29:16) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:29:17) [MOVEMENT] Player 2 traversed from tile 44 to tile 55.
+(2026-12-31 16:29:17) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:29:17) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:29:17) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:29:28) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:29:28) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:29:33) [MOVEMENT] Player 1 traversed from tile 50 to tile 58.
+(2026-12-31 16:29:33) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:29:33) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:29:33) [ROUND] Round 5 ended.
+(2026-12-31 16:29:33) [ROUND] Round 6 started.
+(2026-12-31 16:29:33) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:29:44) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:29:44) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:29:53) [MOVEMENT] Player 2 traversed from tile 55 to tile 66.
+(2026-12-31 16:29:53) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:29:53) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:29:53) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:38:41) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 16:38:42) [ROUND] Round 1 started.
+(2026-12-31 16:38:42) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:38:42) [INFO] Board size: 200 tiles.
+(2026-12-31 16:38:46) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:38:46) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:38:47) [MOVEMENT] Player 2 traversed from tile 1 to tile 9.
+(2026-12-31 16:38:47) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:38:47) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:38:47) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:38:58) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:38:58) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:38:59) [MOVEMENT] Player 1 traversed from tile 1 to tile 7.
+(2026-12-31 16:38:59) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:38:59) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:38:59) [ROUND] Round 1 ended.
+(2026-12-31 16:38:59) [ROUND] Round 2 started.
+(2026-12-31 16:38:59) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:39:11) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:39:11) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:39:14) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:39:14) [DICE] Player 2's remaining Mana: 80.0/100 MP.
+(2026-12-31 16:39:15) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:39:15) [DICE] Player 2's remaining Mana: 5.0/100 MP.
+(2026-12-31 16:39:18) [MOVEMENT] Player 2 traversed from tile 9 to tile 22.
+(2026-12-31 16:39:18) [REPLENISHMENT] Player 2 converted 5.0 excess Mana into 5.0 Cash.
+(2026-12-31 16:39:18) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:39:18) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:39:31) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:39:31) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:39:32) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:39:32) [DICE] Player 1's remaining Mana: 80.0/100 MP.
+(2026-12-31 16:39:33) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:39:33) [DICE] Player 1's remaining Mana: 5.0/100 MP.
+(2026-12-31 16:39:34) [MOVEMENT] Player 1 traversed from tile 7 to tile 14.
+(2026-12-31 16:39:34) [REPLENISHMENT] Player 1 converted 5.0 excess Mana into 5.0 Cash.
+(2026-12-31 16:39:34) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:39:34) [ROUND] Round 2 ended.
+(2026-12-31 16:39:34) [ROUND] Round 3 started.
+(2026-12-31 16:39:34) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:39:47) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:39:47) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:39:48) [MOVEMENT] Player 2 traversed from tile 22 to tile 32.
+(2026-12-31 16:39:48) [REPLENISHMENT] Player 2 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:39:48) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:39:48) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:39:58) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:39:58) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:39:58) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:39:58) [DICE] Player 1's remaining Mana: 80.0/100 MP.
+(2026-12-31 16:40:01) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:40:01) [DICE] Player 1's remaining Mana: 5.0/100 MP.
+(2026-12-31 16:40:04) [MOVEMENT] Player 1 traversed from tile 14 to tile 22.
+(2026-12-31 16:40:04) [REPLENISHMENT] Player 1 converted 5.0 excess Mana into 5.0 Cash.
+(2026-12-31 16:40:04) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:40:04) [ROUND] Round 3 ended.
+(2026-12-31 16:40:04) [ROUND] Round 4 started.
+(2026-12-31 16:40:04) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:40:52) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:40:52) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:40:54) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:40:54) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 16:40:56) [MOVEMENT] Player 2 traversed from tile 32 to tile 43.
+(2026-12-31 16:40:56) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 16:40:56) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:40:56) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:41:43) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:41:43) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:41:44) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:41:44) [DICE] Player 1's remaining Mana: 80.0/100 MP.
+(2026-12-31 16:41:44) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:41:44) [DICE] Player 1's remaining Mana: 5.0/100 MP.
+(2026-12-31 16:41:47) [MOVEMENT] Player 1 traversed from tile 22 to tile 35.
+(2026-12-31 16:41:47) [REPLENISHMENT] Player 1 converted 5.0 excess Mana into 5.0 Cash.
+(2026-12-31 16:41:47) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:41:47) [ROUND] Round 4 ended.
+(2026-12-31 16:41:47) [ROUND] Round 5 started.
+(2026-12-31 16:41:47) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:45:17) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 16:45:17) [ROUND] Round 1 started.
+(2026-12-31 16:45:17) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:45:17) [INFO] Board size: 200 tiles.
+(2026-12-31 16:45:19) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:45:19) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:45:21) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:45:22) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 16:45:23) [MOVEMENT] Player 1 traversed from tile 1 to tile 10.
+(2026-12-31 16:45:23) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 16:45:23) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:45:23) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:50:12) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 16:50:12) [ROUND] Round 1 started.
+(2026-12-31 16:50:12) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:50:12) [INFO] Board size: 200 tiles.
+(2026-12-31 16:50:15) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:50:15) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:50:16) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:50:16) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 16:50:17) [MOVEMENT] Player 2 traversed from tile 1 to tile 7.
+(2026-12-31 16:50:17) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 16:50:17) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:50:17) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:52:46) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 16:52:46) [ROUND] Round 1 started.
+(2026-12-31 16:52:46) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:52:46) [INFO] Board size: 200 tiles.
+(2026-12-31 16:52:48) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:52:48) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:52:49) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:52:49) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 16:52:51) [MOVEMENT] Player 2 traversed from tile 1 to tile 14.
+(2026-12-31 16:52:51) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 16:52:51) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 16:52:51) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:56:58) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 16:56:58) [ROUND] Round 1 started.
+(2026-12-31 16:56:58) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:56:58) [INFO] Board size: 200 tiles.
+(2026-12-31 16:57:03) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:57:03) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 16:57:05) [MOVEMENT] Player 1 traversed from tile 1 to tile 13.
+(2026-12-31 16:57:05) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 16:57:05) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:57:05) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:57:07) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 16:57:07) [ROUND] Round 1 started.
+(2026-12-31 16:57:07) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 16:57:07) [INFO] Board size: 200 tiles.
+(2026-12-31 16:57:10) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 16:57:10) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 16:57:11) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 16:57:11) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 16:57:13) [MOVEMENT] Player 1 traversed from tile 1 to tile 10.
+(2026-12-31 16:57:13) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 16:57:13) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 16:57:13) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:00:04) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 17:00:04) [ROUND] Round 1 started.
+(2026-12-31 17:00:04) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:00:04) [INFO] Board size: 200 tiles.
+(2026-12-31 17:00:06) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:00:07) [ROUND] Round 1 started.
+(2026-12-31 17:00:07) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:00:07) [INFO] Board size: 200 tiles.
+(2026-12-31 17:00:10) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 17:00:10) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 17:00:12) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 17:00:12) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 17:00:13) [MOVEMENT] Player 2 traversed from tile 1 to tile 7.
+(2026-12-31 17:00:13) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 17:00:13) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 17:00:13) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:00:25) [DICE] Player 1 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 17:00:25) [DICE] Player 1's remaining Mana: 90.0/100 MP.
+(2026-12-31 17:00:26) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 17:00:26) [DICE] Player 1's remaining Mana: 15.0/100 MP.
+(2026-12-31 17:00:27) [MOVEMENT] Player 1 traversed from tile 1 to tile 11.
+(2026-12-31 17:00:27) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 17:00:27) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 17:00:27) [ROUND] Round 1 ended.
+(2026-12-31 17:00:27) [ROUND] Round 2 started.
+(2026-12-31 17:00:27) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:01:46) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:01:46) [ROUND] Round 1 started.
+(2026-12-31 17:01:46) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:01:46) [INFO] Board size: 200 tiles.
+(2026-12-31 17:01:48) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 17:01:48) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 17:01:49) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 17:01:49) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 17:01:50) [MOVEMENT] Player 2 traversed from tile 1 to tile 11.
+(2026-12-31 17:01:50) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 17:01:50) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 17:01:50) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:02:50) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:02:50) [ROUND] Round 1 started.
+(2026-12-31 17:02:50) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:02:50) [INFO] Board size: 200 tiles.
+(2026-12-31 17:02:52) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:02:53) [ROUND] Round 1 started.
+(2026-12-31 17:02:53) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:02:53) [INFO] Board size: 200 tiles.
+(2026-12-31 17:02:53) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:02:53) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:02:53) [INFO] Turn order: player-2 -> player-1
+(2026-12-31 17:02:53) [INFO] Turn order: player-1 -> player-2
+(2026-12-31 17:02:53) [ROUND] Round 1 started.
+(2026-12-31 17:02:53) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:02:53) [INFO] Board size: 200 tiles.
+(2026-12-31 17:02:53) [ROUND] Round 1 started.
+(2026-12-31 17:02:53) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:02:53) [INFO] Board size: 200 tiles.
+(2026-12-31 17:02:53) [INFO] Board size: 200 tiles.
+(2026-12-31 17:02:54) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:02:54) [INFO] Board size: 200 tiles.
+(2026-12-31 17:02:57) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 17:02:57) [DICE] Player 2's remaining Mana: 25.0/100 MP.
+(2026-12-31 17:03:01) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 17:03:01) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 17:03:02) [MOVEMENT] Player 2 traversed from tile 1 to tile 13.
+(2026-12-31 17:03:02) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 17:03:02) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 17:03:02) [MOVES] Player 1 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:03:13) [DICE] Player 1 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 17:03:13) [DICE] Player 1's remaining Mana: 25.0/100 MP.
+(2026-12-31 17:03:14) [MOVEMENT] Player 1 traversed from tile 1 to tile 18.
+(2026-12-31 17:03:14) [REPLENISHMENT] Player 1 converted 25.0 excess Mana into 25.0 Cash.
+(2026-12-31 17:03:14) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
+(2026-12-31 17:03:14) [ROUND] Round 1 ended.
+(2026-12-31 17:03:14) [ROUND] Round 2 started.
+(2026-12-31 17:03:14) [MOVES] Player 2 gained 5.48 Moves from Hoppies.
+(2026-12-31 17:03:26) [DICE] Player 2 spent 10.0 MP to shake the Classic Die.
+(2026-12-31 17:03:26) [DICE] Player 2's remaining Mana: 90.0/100 MP.
+(2026-12-31 17:03:27) [DICE] Player 2 spent 75.0 MP to roll the Classic Die.
+(2026-12-31 17:03:27) [DICE] Player 2's remaining Mana: 15.0/100 MP.
+(2026-12-31 17:03:29) [MOVEMENT] Player 2 traversed from tile 13 to tile 27.
+(2026-12-31 17:03:29) [REPLENISHMENT] Player 2 converted 15.0 excess Mana into 15.0 Cash.
+(2026-12-31 17:03:29) [REPLENISHMENT] Player 2 replenished Mana: 100/100 MP.
+(2026-12-31 17:03:29) [MOVES] Player 1 gained 5.48 Moves from Hoppies.

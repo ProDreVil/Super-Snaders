@@ -100,6 +100,14 @@ async function animateStatChange(event) {
 
     element.dataset.statValue = statValueText(event.new_value, definition);
 
+    console.log("STAT ANIMATION:", JSON.stringify({
+    stat: event.stat,
+    old: event.old_value,
+    next: event.new_value,
+    shown: element._shown,
+    logical: element._stat
+}));
+
     await StatAnim.update(
         element,
         statTypeOf(element),
@@ -290,6 +298,68 @@ function playerDirection(previousKey, key, players) {
     return forward <= count / 2 ? 1 : -1;
 }
 
+async function updatePlayerStats() {
+    const seq = ++updateSeq;
+
+    window.actionsPanel?.setStatusTransitionDisabled(true);
+
+    try {
+        const [game, definitions] = await Promise.all([
+            fetchGameStatus(),
+            fetchStatDefinitions()
+        ]);
+
+        if (!game || !definitions || seq !== updateSeq) return;
+
+        const activePlayer = game.players[game.active_player];
+        if (!activePlayer) return;
+
+        const area = document.querySelector(".stats-area");
+        const key = String(game.active_player);
+
+        if (statState.playerKey !== key) {
+            const hadPlayer = statState.playerKey !== null;
+
+            statState.direction = playerDirection(statState.playerKey, key, game.players);
+            statState.playerKey = key;
+            statState.needsFresh = true;
+
+            if (hadPlayer && window.StatAnim) {
+                statState.transition = StatAnim.leave(area, {
+                    direction: statState.direction
+                });
+            }
+        }
+
+        const pending = statState.transition;
+
+        if (pending) {
+            await pending;
+
+            if (statState.transition === pending) {
+                statState.transition = null;
+            }
+
+            if (seq !== updateSeq) return;
+        }
+
+        const fresh = statState.needsFresh;
+        statState.needsFresh = false;
+
+        await renderStats(activePlayer, definitions, fresh);
+
+        if (fresh && window.StatAnim) {
+            await StatAnim.enterArea(area, {
+                direction: statState.direction
+            });
+        }
+    } finally {
+        if (seq === updateSeq) {
+            window.actionsPanel?.setStatusTransitionDisabled(false);
+        }
+    }
+}
+
 async function toggleQuickAccess(statName) {
     try {
         const response = await fetch("/api/stats/quick-access", {
@@ -334,60 +404,6 @@ async function updateStat(statName) {
     if (!element) return;
 
     await refreshStatElement(element, null, stat, statTypeOf(element));
-}
-
-async function updatePlayerStats() {
-    const seq = ++updateSeq;
-
-    const [game, definitions] = await Promise.all([
-        fetchGameStatus(),
-        fetchStatDefinitions()
-    ]);
-
-    if (!game || !definitions || seq !== updateSeq) return;
-
-    const activePlayer = game.players[game.active_player];
-    if (!activePlayer) return;
-
-    const area = document.querySelector(".stats-area");
-    const key = String(game.active_player);
-
-    if (statState.playerKey !== key) {
-        const hadPlayer = statState.playerKey !== null;
-
-        statState.direction = playerDirection(statState.playerKey, key, game.players);
-        statState.playerKey = key;
-        statState.needsFresh = true;
-
-        if (hadPlayer && window.StatAnim) {
-            statState.transition = StatAnim.leave(area, {
-                direction: statState.direction
-            });
-        }
-    }
-
-    const pending = statState.transition;
-
-    if (pending) {
-        await pending;
-
-        if (statState.transition === pending) {
-            statState.transition = null;
-        }
-
-        if (seq !== updateSeq) return;
-    }
-
-    const fresh = statState.needsFresh;
-    statState.needsFresh = false;
-
-    await renderStats(activePlayer, definitions, fresh);
-
-    if (fresh && window.StatAnim) {
-        await StatAnim.enterArea(area, {
-            direction: statState.direction
-        });
-    }
 }
 
 async function renderStats(activePlayer, definitions, fresh) {

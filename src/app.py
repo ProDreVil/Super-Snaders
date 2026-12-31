@@ -178,6 +178,8 @@ def api_dice():
     if isinstance(result, dict) and result.get("confirmation_required"):
         return jsonify(result)
 
+    clear_game_events(game_state)
+
     return jsonify({
         "result": result,
         "last_roll": player["dice"]["last_roll"]
