@@ -237,12 +237,22 @@
     --effect-strength-color: #3e3d49;
     --effect-strength-accent: #7c7b8a;
     /* NEGATIVE EFFECTS */
+    --effect-bleed-color: #e0243c;
+    --effect-bleed-accent: #a81b2d;
     --effect-burn-color: #ff6a2b;
     --effect-burn-accent: #ffc83d;
     --effect-electrocute-color: #f0c43a;
     --effect-electrocute-accent: #d9701c;
-    --effect-bleed-color: #e0243c;
-    --effect-bleed-accent: #a81b2d;
+    --effect-poison-color: #8ccf3f;
+    --effect-poison-accent: #e1f5a8;
+    --effect-slow-color: #5f9c96;
+    --effect-slow-accent: #bfe0db;
+    --effect-vulnerable-color: #c8607a;
+    --effect-vulnerable-accent: #f0b3c1;
+    --effect-weakness-color: #7f93b8;
+    --effect-weakness-accent: #c9d4ea;
+    --effect-wither-color: #3a2a35;
+    --effect-wither-accent: #a5677f;
     /* LABEL */
     --dice-color: #f2f0f7;
     --boosts-color: #e6c45c;

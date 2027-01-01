@@ -88,12 +88,6 @@ function statTypeOf(element) {
 }
 
 async function animateStatChange(event) {
-    console.log("STAT PLAYER CHECK:", {
-    eventPlayer: event.player,
-    displayedPlayer: statState.playerKey,
-    stat: event.stat,
-    value: event.new_value
-});
     if (String(event.player) !== statState.playerKey) return;
 
     const element = [...document.querySelectorAll("[data-stat]")]
@@ -105,14 +99,6 @@ async function animateStatChange(event) {
     const definition = { point_value: pointValue };
 
     element.dataset.statValue = statValueText(event.new_value, definition);
-
-    console.log("STAT ANIMATION:", JSON.stringify({
-    stat: event.stat,
-    old: event.old_value,
-    next: event.new_value,
-    shown: element._shown,
-    logical: element._stat
-}));
 
     await StatAnim.update(
         element,

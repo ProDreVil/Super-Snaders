@@ -22,10 +22,6 @@ def start_game():
 def round_start(game_state):
     current_round = game_state["current_turn"]
     system_message(f"Round {current_round} started.", "ROUND")
-    if current_round > 1:
-        for player_id, player in game_state["players"].items():
-            if player.get("alive", True):
-                generate_economy(game_state, player_id)
 
 def round_end(game_state):
     current_round = game_state["current_turn"]
@@ -34,12 +30,12 @@ def round_end(game_state):
 def turn_start(current_player, game_state):
     player = game_state["players"][current_player]
     player_name = player["name"]
+    generate_economy(game_state, current_player)
     bonus_moves = apply_hoppies(game_state, current_player)
     system_message(f"{player_name} gained {bonus_moves} Moves from Hoppies.", "MOVES")
 
 def turn_end(current_player, game_state):
     replenish_mana(game_state, current_player)
-
 
 def end_turn(current_player, game_state):
     player = game_state["players"][current_player]

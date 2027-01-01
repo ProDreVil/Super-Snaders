@@ -9,4 +9,7 @@ def apply_hoppies(game_state, current_player):
 
 def multiply_die_value_by_moves_multiplier(game_state, current_player, dice_value):
     multiplier = get_stat_value(game_state, current_player, "Moves Multiplier")
+    print("MULTIPLIER:", get_stat_value(
+    game_state, current_player, "Moves Multiplier"
+))
     return dice_value * multiplier

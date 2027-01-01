@@ -12,13 +12,16 @@ def assign_players(player_list, player_stats):
         players[player] = {
             "name": f"Player {player.split('-')[1]}",
             "stats": player_stats[player],
-            "unlocked_stats": list(player_stats[player].keys()),
+            "unlocked_stats": list(load_stats("PRIMARY").keys()),
             "quick_access": random.sample(
                 [
-                    name for name in player_stats[player]
+                    name for name in load_stats("PRIMARY")
                     if name not in ("Health", "Mana", "Experience")
                 ],
-                4
+                min(4, len([
+                    name for name in load_stats("PRIMARY")
+                    if name not in ("Health", "Mana", "Experience")
+                ]))
             ),
             "dice": create_dice_state(dice_definition, len(player_list)),
             "position": 1,
@@ -42,13 +45,25 @@ def assign_turn_order(player_count):
 
 def define_stats(player_list):
     primary_stats = load_stats("PRIMARY")
+    secondary_stats = load_stats("SECONDARY")
+    all_stats = {
+        **primary_stats,
+        **{
+            name: stat
+            for name, stat in secondary_stats.items()
+            if stat["default_value"] is not None
+        }
+    }
     variables = {"player_count": len(player_list)}
     player_stats = {}
     for player in player_list:
         player_stats[player] = {}
-        for name, stat in primary_stats.items():
+        for name, stat in all_stats.items():
+            initial_value = stat["initial_value"]
+            if initial_value is None:
+                initial_value = stat["default_value"]
             player_stats[player][name] = {
-                "value": parse_stat_value(stat["initial_value"], variables),
+                "value": parse_stat_value(initial_value, variables),
                 "point_value": parse_stat_value(stat["point_value"]),
                 "default_value": (
                     parse_stat_value(stat["default_value"])

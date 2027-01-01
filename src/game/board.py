@@ -62,8 +62,8 @@ def traverse_player(current_player, movement, game_state):
         player["position"] = tile
         path.append(tile)
         event_start = len(events)
-        gain_experience(game_state, current_player, 10)
-        damage_result = apply_damage(game_state, current_player, 5)
+        gain_experience(game_state, current_player, 1)
+        damage_result = apply_damage(game_state, current_player, 0)
         tile_events = []
         for event in events[event_start:]:
             if event["type"] == "stat_change":
@@ -87,7 +87,7 @@ def traverse_player(current_player, movement, game_state):
             for backtrack_tile in backtrack_path:
                 player["position"] = backtrack_tile
                 event_start = len(events)
-                gain_experience(game_state, current_player, 10)
+                gain_experience(game_state, current_player, 1)
                 tile_events = []
                 for event in events[event_start:]:
                     if event["type"] == "stat_change":
