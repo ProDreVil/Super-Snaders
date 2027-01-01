@@ -1,9 +1,10 @@
 from pathlib import Path
 import ast
+import math
 import operator
-import re
 import os
 import sys
+import re
 
 from utils import config
 
@@ -185,11 +186,15 @@ def substitute_expression(expression, variables):
         expression = re.sub(rf"\b{re.escape(name)}\b", lambda _: str(value), expression)
     return expression
 
-def calculate_expression(expression, variables):
+def calculate_expression(expression, variables, return_dependencies=False):
     variable_names = {}
+    dependencies = []
     for index, (name, value) in enumerate(variables.items()):
         placeholder = f"variable_{index}"
-        expression = re.sub(rf"\b{re.escape(name)}\b", placeholder, expression)
+        pattern = rf"\b{re.escape(name)}\b"
+        if re.search(pattern, expression):
+            dependencies.append(name)
+        expression = re.sub(pattern, placeholder, expression)
         variable_names[placeholder] = value
     operators = {
         ast.Add: operator.add,
@@ -199,6 +204,15 @@ def calculate_expression(expression, variables):
         ast.FloorDiv: operator.floordiv,
         ast.Mod: operator.mod,
     }
+    functions = {
+        "round": round,
+        "floor": math.floor,
+        "ceil": math.ceil,
+        "trunc": math.trunc,
+        "abs": abs,
+        "min": min,
+        "max": max
+    }
     def evaluate(node):
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
             return node.value
@@ -206,6 +220,14 @@ def calculate_expression(expression, variables):
             return variable_names[node.id]
         if isinstance(node, ast.BinOp) and type(node.op) in operators:
             return operators[type(node.op)](evaluate(node.left), evaluate(node.right))
+        if isinstance(node, ast.Call):
+            if not isinstance(node.func, ast.Name):
+                raise ValueError("Unsupported function call.")
+            function = functions.get(node.func.id)
+            if function is None or node.keywords:
+                raise ValueError("Unsupported function.")
+            arguments = [evaluate(arg) for arg in node.args]
+            return function(*arguments)
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
             value = evaluate(node.operand)
             return value if isinstance(node.op, ast.UAdd) else -value
@@ -214,7 +236,10 @@ def calculate_expression(expression, variables):
     result = evaluate(tree.body)
     if not isinstance(result, (int, float)) or isinstance(result, bool):
         raise ValueError("Expression must produce a number.")
-    return int(result) if isinstance(result, float) and result.is_integer() else result
+    result = int(result) if isinstance(result, float) and result.is_integer() else result
+    if return_dependencies:
+        return result, dependencies
+    return result
 
 def process_description(description_data, player_stats):
     import copy
@@ -243,8 +268,17 @@ def process_description(description_data, player_stats):
                 continue
             try:
                 substituted = substitute_expression(expression.casefold(), variables)
-                calculated = calculate_expression(expression.casefold(), variables)
-                calculations.append({"expression": expression, "substituted": substituted, "result": calculated})
+                calculated, dependencies = calculate_expression(expression.casefold(), variables, return_dependencies=True)
+                stat_dependencies = [
+                    name for name in player_stats
+                    if name.casefold() in dependencies
+                ]
+                calculations.append({
+                    "expression": expression,
+                    "substituted": substituted,
+                    "result": calculated,
+                    "dependencies": stat_dependencies
+                })
                 segment["text"] = str(calculated)
             except (ValueError, SyntaxError, ZeroDivisionError):
                 continue

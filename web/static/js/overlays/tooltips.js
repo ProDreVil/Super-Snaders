@@ -13,6 +13,10 @@ let mouseX = 0;
 let mouseY = 0;
 let shiftHeld = false;
 
+let tooltipRefreshTimeout = null;
+let tooltipRefreshSequence = 0;
+const pendingTooltipChanges = new Set();
+
 function positionStatTooltip() {
     const offset = 16;
     const rect = statTooltip.getBoundingClientRect();
@@ -121,6 +125,101 @@ function renderExpanded(calculations, keywords) {
 
     statTooltipExpanded.hidden =
         calculations.length === 0 && keywords.length === 0;
+}
+
+
+function refreshStatTooltip(changedStat, newValue, player) {
+    if (!hoveredStat || statTooltip.hidden) return;
+
+    const target = hoveredStat;
+    const statName = target.dataset.stat;
+
+    const playerKey = String(player ?? statState.playerKey);
+
+    if (playerKey !== statState.playerKey) return;
+
+    if (changedStat === statName && newValue !== undefined) {
+        statTooltipValue.textContent = statValueText(
+            newValue,
+            { point_value: target.dataset.pointValue || "" }
+        );
+    }
+
+    pendingTooltipChanges.add(changedStat);
+    clearTimeout(tooltipRefreshTimeout);
+
+    const sequence = ++tooltipRefreshSequence;
+
+    tooltipRefreshTimeout = setTimeout(async () => {
+        if (hoveredStat !== target || statTooltip.hidden) return;
+
+        const changedStats = [...pendingTooltipChanges];
+
+        const descriptionData = JSON.parse(
+            target.dataset.statDescription
+        );
+
+        const affected = (descriptionData.calculations || []).some(
+            calculation => calculation.dependencies?.some(
+                dependency => changedStats.includes(dependency)
+            )
+        );
+
+        if (!affected) {
+            pendingTooltipChanges.clear();
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/stats/definitions?player=${encodeURIComponent(playerKey)}`);
+            if (!response.ok) return;
+
+            const definitions = await response.json();
+
+            if (
+                sequence !== tooltipRefreshSequence ||
+                hoveredStat !== target ||
+                statTooltip.hidden
+            ) return;
+
+            const updatedDescription =
+                definitions[statName]?.description_data;
+
+            if (!updatedDescription) return;
+
+            target.dataset.statDescription =
+                JSON.stringify(updatedDescription);
+
+            renderDescriptionSegments(
+                statTooltipDescription,
+                updatedDescription.default_segments || []
+            );
+
+            renderDescriptionSegments(
+                statTooltipExtra,
+                updatedDescription.extra_segments || []
+            );
+
+            renderExpanded(
+                updatedDescription.calculations || [],
+                updatedDescription.keywords || []
+            );
+
+            const hasDetails =
+                (updatedDescription.calculations?.length || 0) > 0 ||
+                (updatedDescription.keywords?.length || 0) > 0;
+
+            statTooltipHint.hidden = !hasDetails;
+            statTooltipExtra.hidden =
+                !updatedDescription.extra_segments?.length;
+            statTooltipExpanded.hidden = !shiftHeld || !hasDetails;
+
+            pendingTooltipChanges.clear();
+
+        } catch (error) {
+            console.error("Tooltip refresh error:", error);
+        }
+    }, 100);
 }
 
 function showStatTooltip(stat) {

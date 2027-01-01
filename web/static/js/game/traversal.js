@@ -75,9 +75,9 @@ async function goPlayer() {
     window.actionsPanel.setRequestDisabled(button, true);
 
     try {
-        const response = await fetch("/api/go", {
-            method: "POST"
-        });
+        window.playerTransitionInProgress = true;
+
+        const response = await fetch("/api/go", { method: "POST" });
 
         const result = await response.json();
 
@@ -100,6 +100,7 @@ async function goPlayer() {
     } catch (error) {
         console.error("Go error:", error);
     } finally {
+        window.playerTransitionInProgress = false;
         window.actionsPanel.setRequestDisabled(button, false);
     }
 }

@@ -7,7 +7,6 @@ const statState = {
 };
 
 const pendingStatEvents = {};
-const previousCashValues = {};
 const processingStatEvents = {};
 
 let updateSeq = 0;
@@ -91,31 +90,6 @@ function statTypeOf(element) {
     return "unlocked";
 }
 
-function animateIncomingCash(event) {
-    if (!event || !window.StatAnim) return;
-
-    const element = [...document.querySelectorAll("[data-stat]")]
-        .find(el => el.dataset.stat === "Cash");
-
-    if (!element) return;
-
-    const pointValue = element.dataset.pointValue || "";
-
-    StatAnim.prepare(element, event.old_value, pointValue);
-
-    element.dataset.statValue = statValueText(
-        event.new_value,
-        { point_value: pointValue }
-    );
-
-    return StatAnim.update(
-        element,
-        statTypeOf(element),
-        event.new_value,
-        pointValue
-    );
-}
-
 async function playStatChange(event) {
     const element = [...document.querySelectorAll("[data-stat]")]
         .find(element => element.dataset.stat === event.stat);
@@ -138,6 +112,7 @@ async function playStatChange(event) {
 }
 
 async function animateStatChange(event) {
+    refreshStatTooltip(event.stat, event.new_value, event.player);
     // Traversal-related events retain their independent animations.
     const independent =
         event.traversal_tile !== undefined ||
@@ -477,6 +452,8 @@ async function updatePlayerStats() {
 }
 
 async function toggleQuickAccess(statName) {
+    if (window.playerTransitionInProgress) return;
+
     try {
         const response = await fetch("/api/stats/quick-access", {
             method: "POST",

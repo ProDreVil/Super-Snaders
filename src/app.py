@@ -54,16 +54,16 @@ def api_game_status():
 @app.route("/api/stats/definitions")
 def api_stats_definitions():
     definitions = load_stats()
-
-    active_player = game_state["players"][game_state["active_player"]]
-    player_stats = active_player["stats"]
-
+    player_id = request.args.get("player", game_state["active_player"])
+    player = game_state["players"].get(player_id)
+    if not player:
+        return jsonify({"error": "Invalid player"}), 400
+    player_stats = player["stats"]
     for definition in definitions.values():
         definition["description_data"] = process_description(
             definition["description_data"],
             player_stats
         )
-
     return jsonify(definitions)
 
 
@@ -270,7 +270,6 @@ def api_go():
             "steps": result["steps"],
             "won": False if result["interrupted"] else result["won"]
         })
-
     if result["backtrack_path"]:
         events.append({
             "type": "backtrack_movement",
@@ -281,18 +280,14 @@ def api_go():
             "steps": result["backtrack_steps"],
             "refund_event": refund_event
         })
-
     player["move_counter"] = 0
     dice_state["last_roll"] = None
     dice_state["original_roll"] = None
     dice_state["critical"] = False
     dice_state["critical_multiplier"] = 1
-
     next_player = None
-
     if not result["won"]:
         next_player = end_turn(current_player, game_state)
-
     response = {
         **result,
         "player": current_player,
@@ -302,7 +297,6 @@ def api_go():
         "stat_events": game_state["stat_events"],
         "game_events": game_state["game_events"].copy(),
     }
-
     clear_game_events(game_state)
     return jsonify(response)
 

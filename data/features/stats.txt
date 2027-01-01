@@ -1,5 +1,5 @@
 [PRIMARY]
-Backtrack <0> {10} #BKT "All damage received is accumulated here. Losing a Life sends you back `backtrack / 10` tiles, consuming Backtrack with excess preserved. ??Refunds unused Moves when overwritten by Backtrack.??"
+Backtrack <0> {10} #BKT "All damage received is accumulated here. Losing a Life sends you back `trunc(backtrack / 10)` tiles, consuming Backtrack with excess preserved. ??Refunds unused Moves when overwritten by Backtrack.??"
 Cash <100> {10} #CASH "Currency used to buy goods from the Shop."
 Economy <25> {5} #ECO "Produces Cash on turn start. ??Will not produce Cash on the first round.??"
 Experience <0/100> {10} #EXP @RESOURCE "Determines the progress for you to Level Up. ??Gained from takedowns or moving. The maximum is increased by 10 per Level.??"
@@ -11,12 +11,12 @@ Moves <0> {1} #MOVE "The amount of tiles your character would traverse."
 Power <30> {10} #POW "Damages snake and players when you clash."
 Reroll <3> {1} #RRL "Amount of rerolls that can be used."
 Replenishment <100> {10} #REPL "Refills Mana on turn end. ??Excess Mana gained is converted into Cash.??"
-Critical Chance <120%> {5%/100%} #CRIT% "Chance for an attack or die value to be increased by your Critical Multiplier. ??Excess Critical Chance past the maximum converts every 1% into `CRITICAL_OVERFLOW_CONVERSION`x Critical Multiplier.??"
-Critical Multiplier <1.75x> {0.25x | 1.5x} #CRIT* "Multiplies your Die Values and your damage on critical strikes."
 
 [SECONDARY]
 Backtrack Generation {-5%} #BTGN "Reduces the amount of Backtrack you gain and increases what you inflict. ??Infliction uses the inverse of Backtrack Generation.??"
 Counter {10%} #CNTR "Chance to deal `power` damage to the attacker."
+Critical Chance {5%/100%} #CRIT% "Chance for an attack or die value to be increased by your Critical Multiplier. ??Excess Critical Chance past the maximum converts every 1% into `CRITICAL_OVERFLOW_CONVERSION`x Critical Multiplier.??"
+Critical Multiplier {0.25x | 1.5x} #CRIT* "Multiplies your Die Values and your damage on critical strikes."
 Dice Cost {-5%} #DCST "Tweaks the roll & shake cost for all of your dice."
 Discount {5%} #DISC "Reduces the cost of shop goods. ??Negative value increases the price.??"
 Dodge {5%} #DDGE "Chance to dodge an attack. ??Includes snakes.??"

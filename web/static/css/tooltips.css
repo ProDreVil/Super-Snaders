@@ -242,6 +242,9 @@
     font-size: 0.8rem;
     background: var(--surface-panel);
     padding: 0.2rem 0.35rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .stat-tooltip-calculation-result {
