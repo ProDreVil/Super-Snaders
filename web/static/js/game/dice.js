@@ -232,13 +232,17 @@ if (firstDie) {
             const status = await updateDiceStatus(false, true);
 
             if (result) {
-                const show = () => { resultDisplay.textContent = result.last_roll; };
+                const originalRoll = result.original_roll;
+
+                const show = () => {
+                    resultDisplay.textContent = result.last_roll;
+                };
 
                 if (run.active) {
-                    await run.land(faceCss(result.last_roll), show);
+                    await run.land(faceCss(originalRoll), show);
                 } else {
                     show();
-                    diePip.style.setProperty("--pip-image", faceCss(result.last_roll));
+                    diePip.style.setProperty("--pip-image", faceCss(originalRoll));
                 }
             }
 

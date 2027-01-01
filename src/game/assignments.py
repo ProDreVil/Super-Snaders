@@ -43,7 +43,9 @@ def assign_turn_order(player_count):
     system_message("Turn order: " + " -> ".join(turn_order.values()), "INFO")
     return turn_order, player_list
 
+
 def define_stats(player_list):
+    from utils.config import CRITICAL_OVERFLOW_CONVERSION
     primary_stats = load_stats("PRIMARY")
     secondary_stats = load_stats("SECONDARY")
     all_stats = {
@@ -69,8 +71,21 @@ def define_stats(player_list):
                     parse_stat_value(stat["default_value"])
                     if stat["default_value"] is not None
                     else None
+                ),
+                "maximum_value": (
+                    parse_stat_value(stat["maximum_value"])
+                    if stat["maximum_value"] is not None
+                    else None
                 )
             }
+        chance = player_stats[player].get("Critical Chance")
+        multiplier = player_stats[player].get("Critical Multiplier")
+        if chance and multiplier:
+            maximum = chance["maximum_value"]
+            if maximum is not None and chance["value"] > maximum:
+                overflow = chance["value"] - maximum
+                chance["value"] = maximum
+                multiplier["value"] += (overflow * 100 * CRITICAL_OVERFLOW_CONVERSION)
     return player_stats
 
 def create_game_state(player_count):

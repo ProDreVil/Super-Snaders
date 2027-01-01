@@ -1,21 +1,13 @@
-[COLORED]
-{stats}
-Boosts | Boost
-Cards | Card
-Dice | Die
-Items | Item
-Lives | Life
-Quirks | Quirk
-Sacrifices | Sacrifice
-
 [BOLDED]
 Afterturn "Ends exactly after the user' turn."
 Boosts | Boost "Instant stat benefits that can stack."
 Cards | Card "Instant abilities that could be used on your turn."
 Clash "An action where players or snakes fight to deal damage."
+Critical Strike | Critical Strikes "Empowered damage or die values through a successful Critical Chance roll."
 Cycle "Ends after a full rotation. Starts at your turn, ends 1 turn before yours."
+Death | Die "💀"
 Dice | Die "Your primary tool to explore the board."
-Die Value "The result of a Die after rolling."
+Die Value | Die Values "The result of a Die after rolling."
 Items | Item "Equipabbles that grants stats and a special."
 Level up | Leveling up "Filling up your Experience bar."
 Move Counter "The counter at the center of the actions panel that determines the amount of tiles your character will traverse."
@@ -30,3 +22,13 @@ Traverse "The act of your character moving."
 Turn Start "At the start of your turn."
 Turn Tracker "Tracks the total amount of turns that existed in the game."
 Turn End "At the end of your turn"
+
+[COLORED]
+{stats}
+Boosts | Boost
+Cards | Card
+Dice | Die
+Items | Item
+Lives | Life
+Quirks | Quirk
+Sacrifices | Sacrifice

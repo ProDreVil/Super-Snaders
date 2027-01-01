@@ -195,9 +195,14 @@ def api_dice():
 
     clear_game_events(game_state)
 
+    dice_state = player["dice"]
+
     return jsonify({
         "result": result,
-        "last_roll": player["dice"]["last_roll"]
+        "last_roll": dice_state["last_roll"],
+        "original_roll": dice_state.get("original_roll"),
+        "critical": dice_state.get("critical", False) if action == "roll" else False,
+        "critical_multiplier": dice_state.get("critical_multiplier", 1) if action == "roll" else 1
     })
 
 
@@ -279,6 +284,9 @@ def api_go():
 
     player["move_counter"] = 0
     dice_state["last_roll"] = None
+    dice_state["original_roll"] = None
+    dice_state["critical"] = False
+    dice_state["critical_multiplier"] = 1
 
     next_player = None
 

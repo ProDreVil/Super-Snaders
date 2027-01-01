@@ -2,9 +2,10 @@ from pathlib import Path
 import ast
 import operator
 import re
-
 import os
 import sys
+
+from utils import config
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..", "src")))
 
@@ -109,9 +110,15 @@ def load_keywords():
             current_section = line[1:-1]
             continue
         if line == "{stats}" and current_section == "COLORED":
+            current_stat_section = None
             for stat_line in load_txt("data/features/stats.txt"):
                 stat_line = stat_line.strip()
-                if not stat_line or stat_line.startswith("["):
+                if not stat_line:
+                    continue
+                if stat_line.startswith("[") and stat_line.endswith("]"):
+                    current_stat_section = stat_line[1:-1]
+                    continue
+                if current_stat_section in ("UNLISTED", "FRAGMENTS"):
                     continue
                 stat_name = stat_line.split("<", 1)[0].split("{", 1)[0].strip()
                 register([stat_name], "COLORED")
@@ -143,6 +150,7 @@ def load_stats(stat_type=None):
         initial_value = None
         point_value = None
         default_value = None
+        maximum_value = None
         metadata_line = line.split('"', 1)[0]
         abbreviation_match = re.search(r'#([^\s]+)', metadata_line)
         abbreviation = abbreviation_match.group(1) if abbreviation_match else None
@@ -154,6 +162,10 @@ def load_stats(stat_type=None):
         if "{" in line and "}" in line:
             values = line.split("{", 1)[1].split("}", 1)[0].split("|")
             point_value = values[0].strip()
+            if "/" in point_value:
+                point_value, maximum_value = point_value.split("/", 1)
+                point_value = point_value.strip()
+                maximum_value = maximum_value.strip()
             if len(values) > 1:
                 default_value = values[1].strip()
         stats[name] = {
@@ -161,6 +173,7 @@ def load_stats(stat_type=None):
             "initial_value": initial_value,
             "point_value": point_value,
             "default_value": default_value,
+            "maximum_value": maximum_value,
             "abbreviation": abbreviation,
             "description": description,
             "description_data": description_data,
@@ -169,11 +182,7 @@ def load_stats(stat_type=None):
 
 def substitute_expression(expression, variables):
     for name, value in variables.items():
-        expression = re.sub(
-            rf"\b{re.escape(name)}\b",
-            lambda _: str(value),
-            expression
-        )
+        expression = re.sub(rf"\b{re.escape(name)}\b", lambda _: str(value), expression)
     return expression
 
 def calculate_expression(expression, variables):
@@ -216,6 +225,9 @@ def process_description(description_data, player_stats):
         if isinstance(value, dict):
             value = value["current"]
         variables[name.casefold()] = value
+    for name, value in vars(config).items():
+        if name.isupper() and isinstance(value, (int, float)) and not isinstance(value, bool):
+            variables[name.casefold()] = value
     calculations = []
     keyword_definitions = {}
     for segment_type in ("default_segments", "extra_segments"):

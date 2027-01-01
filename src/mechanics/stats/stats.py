@@ -1,6 +1,7 @@
 import random
 
 from game.log import system_message
+from utils.config import CRITICAL_OVERFLOW_CONVERSION
 from utils.reader import load_stats, parse_stat_value
 
 def players_stats(game_state, current_player):
@@ -19,6 +20,7 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
     definition = load_stats(stat_type)[stat_name]
     initial_value = definition["initial_value"]
     default_value = definition["default_value"]
+    maximum_value = definition["maximum_value"]
     value = (
         parse_stat_value(initial_value)
         if initial_value is not None
@@ -31,8 +33,33 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
             parse_stat_value(default_value)
             if default_value is not None
             else None
+        ),
+        "maximum_value": (
+            parse_stat_value(maximum_value)
+            if maximum_value is not None
+            else None
         )
     }
+    if stat_name == "Critical Chance":
+        maximum = stats[stat_name]["maximum_value"]
+        initial_value = stats[stat_name]["value"]
+        if maximum is not None and initial_value > maximum:
+            overflow = initial_value - maximum
+            stats[stat_name]["value"] = maximum
+            if "Critical Multiplier" not in stats:
+                initialize_stat(
+                    game_state,
+                    current_player,
+                    "Critical Multiplier",
+                    stat_type
+                )
+            change_stat(
+                game_state,
+                current_player,
+                "Critical Multiplier",
+                overflow * 100 * CRITICAL_OVERFLOW_CONVERSION,
+                source="critical_chance_overflow"
+            )
     unlocked_stats.append(stat_name)
     return stats[stat_name]
 
@@ -72,6 +99,18 @@ def change_stat(game_state, current_player, stat_name, amount, bypass_limits=Fal
     else:
         old_value = value
         new_value = old_value + amount
+        if stat_name == "Critical Chance" and not bypass_limits:
+            maximum = stat.get("maximum_value")
+            if maximum is not None and new_value > maximum:
+                overflow = new_value - maximum
+                new_value = maximum
+                change_stat(
+                    game_state,
+                    current_player,
+                    "Critical Multiplier",
+                    overflow * 100 * CRITICAL_OVERFLOW_CONVERSION,
+                    source="critical_chance_overflow"
+                )
         stat["value"] = new_value
     if old_value != new_value:
         event_data = {
@@ -85,15 +124,9 @@ def change_stat(game_state, current_player, stat_name, amount, bypass_limits=Fal
         game_state.setdefault("stat_events", []).append(event_data.copy())
         game_event_data = event_data.copy()
         if isinstance(value, dict):
-            game_event_data["old_value"] = {
-                "current": old_value,
-                "maximum": value["maximum"]
-            }
+            game_event_data["old_value"] = { "current": old_value, "maximum": value["maximum"] }
             game_event_data["new_value"] = value.copy()
-        game_state.setdefault("game_events", []).append({
-            "type": "stat_change",
-            **game_event_data
-        })
+        game_state.setdefault("game_events", []).append({"type": "stat_change", **game_event_data})
     return new_value
 
 def upgrade_stat(game_state, current_player, stat_name, multiplier=1):
@@ -104,28 +137,38 @@ def upgrade_stat(game_state, current_player, stat_name, multiplier=1):
     amount = point_value * multiplier
     return change_stat(game_state, current_player, stat_name, amount)
 
-def replenish_mana(game_state, current_player):
+def heal_health(game_state, current_player, amount, source=None):
+    from mechanics.stats.secondary_stats import get_potency_multiplier
+    stats = players_stats(game_state, current_player)
+    amount *= get_potency_multiplier(game_state, current_player)
+    health = stats["Health"]["value"]
+    overflow = max(0, health["current"] + amount - health["maximum"])
+    change_stat(game_state, current_player, "Health", amount, source=source)
+    if overflow > 0 and source == "rejuvenation":
+        health_pv = stats["Health"]["point_value"]
+        cash_pv = stats["Cash"]["point_value"]
+        cash_gain = overflow * health_pv / cash_pv
+        change_stat(game_state, current_player, "Cash", cash_gain, source=source)
+    return amount
+
+def replenish_mana(game_state, current_player, amount=None, source="replenishment"):
+    from mechanics.stats.secondary_stats import get_potency_multiplier
     stats = players_stats(game_state, current_player)
     player_name = game_state["players"][current_player]["name"]
+    if amount is None:
+        amount = stats["Replenishment"]["value"]
+    amount *= get_potency_multiplier(game_state, current_player)
     mana = stats["Mana"]["value"]
-    replenishment = stats["Replenishment"]["value"]
-    total_mana = mana["current"] + replenishment
-    overflow = max(0, total_mana - mana["maximum"])
-    change_stat(game_state, current_player, "Mana", replenishment, source="turn_replenishment")
+    overflow = max(0, mana["current"] + amount - mana["maximum"])
+    change_stat(game_state, current_player, "Mana", amount, source=source)
     if overflow > 0:
         mana_pv = stats["Mana"]["point_value"]
         cash_pv = stats["Cash"]["point_value"]
         cash_gain = overflow * mana_pv / cash_pv
-        change_stat(game_state, current_player, "Cash", cash_gain, source="turn_replenishment")
-        system_message(
-            f"{player_name} converted {overflow} excess Mana into {cash_gain} Cash.",
-            "REPLENISHMENT"
-        )
-    system_message(
-        f"{player_name} replenished Mana: "
-        f"{mana['current']}/{mana['maximum']} MP.",
-        "REPLENISHMENT"
-    )
+        change_stat(game_state, current_player, "Cash", cash_gain, source=source)
+        system_message(f"{player_name} converted {overflow} excess Mana into {cash_gain} Cash.", "REPLENISHMENT")
+    system_message(f"{player_name} replenished Mana: {mana['current']}/{mana['maximum']} MP.", "REPLENISHMENT")
+    return amount
 
 def spend_mana(game_state, current_player, amount, reserve=0):
     stats = players_stats(game_state, current_player)
@@ -146,12 +189,14 @@ def apply_damage(game_state, current_player, amount, source=None):
     return take_damage(game_state, current_player, amount, source)
 
 def take_damage(game_state, current_player, amount, source=None):
+    from mechanics.stats.secondary_stats import get_backtrack_generation
     player = game_state["players"][current_player]
     stats = player["stats"]
     if player.get("alive", True) is False:
         return {"dead": True, "life_lost": False, "backtrack_tiles": 0}
     health = stats["Health"]["value"]
-    change_stat(game_state, current_player, "Backtrack", amount)
+    backtrack_multiplier = get_backtrack_generation(game_state, current_player)
+    change_stat(game_state, current_player, "Backtrack", amount * backtrack_multiplier)
     change_stat(game_state, current_player, "Health", -amount)
     if health["current"] > 0:
         return {"dead": False, "life_lost": False, "backtrack_tiles": 0}
@@ -159,12 +204,7 @@ def take_damage(game_state, current_player, amount, source=None):
         player["alive"] = False
         return {"dead": True, "life_lost": False, "backtrack_tiles": 0}
     change_stat(game_state, current_player, "Lives", -1)
-    change_stat(
-        game_state,
-        current_player,
-        "Health",
-        health["maximum"] - health["current"]
-    )
+    change_stat(game_state, current_player, "Health", health["maximum"] - health["current"])
     backtrack = stats["Backtrack"]["value"]
     available_tiles = max(0, player["position"] - 1)
     backtrack_tiles = min(int(backtrack // 10), available_tiles)

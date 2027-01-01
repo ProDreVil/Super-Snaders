@@ -63,7 +63,7 @@ def traverse_player(current_player, movement, game_state):
         path.append(tile)
         event_start = len(events)
         gain_experience(game_state, current_player, 1, source="tile_traversal")
-        damage_result = apply_damage(game_state, current_player, 0, source="tile_traversal")
+        damage_result = apply_damage(game_state, current_player, 5, source="tile_traversal")
         tile_events = []
         for event in events[event_start:]:
             if event["type"] == "stat_change":

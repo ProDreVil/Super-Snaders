@@ -5,7 +5,7 @@ from game.board import create_board, display_board
 from game.log import save_log, start_log, system_message
 from game.logic import player_turn
 from mechanics.stats.primary_stats import generate_economy
-from mechanics.stats.secondary_stats import apply_hoppies
+from mechanics.stats.secondary_stats import apply_hoppies, apply_regeneration, apply_rejuvenation
 from mechanics.stats.stats import replenish_mana
 from utils.config import MAX_ROUNDS
 
@@ -36,10 +36,12 @@ def turn_start(current_player, game_state):
     player_name = player["name"]
     if game_state["current_round"] > 1:
         generate_economy(game_state, current_player)
+    apply_regeneration(game_state, current_player)
     bonus_moves = apply_hoppies(game_state, current_player)
     system_message(f"{player_name} gained {bonus_moves} Moves from Hoppies.", "MOVES")
 
 def turn_end(current_player, game_state):
+    apply_rejuvenation(game_state, current_player)
     replenish_mana(game_state, current_player)
 
 def end_turn(current_player, game_state):
