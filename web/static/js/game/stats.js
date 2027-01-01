@@ -599,10 +599,8 @@ async function renderStats(activePlayer, definitions, fresh) {
 
 window.AnimationSequence.register("player_transition", async event => {
     await updatePlayerStats();
-
-    if (event?.transition_cash) {
-        await animateIncomingCash(event.transition_cash);
-    }
+}, {
+    execution: "barrier"
 });
 
 window.animateStatChange = animateStatChange;

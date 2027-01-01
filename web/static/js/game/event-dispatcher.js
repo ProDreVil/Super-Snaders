@@ -59,6 +59,17 @@ registerEventHandler("backtrack_movement", event => {
 
 sequence.register("stat_change", async event => {
     await window.animateStatChange(event);
+}, {
+    execution: event => {
+        switch (event.source) {
+            case "tile_traversal":
+            case "backtrack_traversal":
+                return "concurrent";
+
+            default:
+                return "blocking";
+        }
+    }
 });
 
 // Movement animation
@@ -80,7 +91,7 @@ sequence.register("movement", async event => {
                     const step = event.steps?.[index];
 
                     step?.stat_events?.forEach(statEvent => {
-                        window.animateStatChange(statEvent);
+                        sequence.run("stat_change", statEvent);
                     });
 
                     if (step?.dead) {

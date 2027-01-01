@@ -82,5 +82,7 @@ def create_game_state(player_count):
         "turn_order": turn_order,
         "player_list": player_list,
         "players": players,
-        "current_turn": 0
+        "current_round": 0,
+        "current_turn": 0,
+        "turn_tracker": 0
     }

@@ -57,7 +57,7 @@ def get_stat_value(game_state, current_player, stat_name, neutral_value=0):
     stats = players_stats(game_state, current_player)
     return stats.get(stat_name, {}).get("value", neutral_value)
 
-def change_stat(game_state, current_player, stat_name, amount, bypass_limits=False):
+def change_stat(game_state, current_player, stat_name, amount, bypass_limits=False, source=None):
     stats = players_stats(game_state, current_player)
     if stat_name not in stats:
         raise KeyError(f"{stat_name} has not been initialized.")
@@ -80,6 +80,8 @@ def change_stat(game_state, current_player, stat_name, amount, bypass_limits=Fal
             "old_value": old_value,
             "new_value": new_value
         }
+        if source is not None:
+            event_data["source"] = source
         game_state.setdefault("stat_events", []).append(event_data.copy())
         game_event_data = event_data.copy()
         if isinstance(value, dict):
@@ -109,12 +111,12 @@ def replenish_mana(game_state, current_player):
     replenishment = stats["Replenishment"]["value"]
     total_mana = mana["current"] + replenishment
     overflow = max(0, total_mana - mana["maximum"])
-    change_stat(game_state, current_player, "Mana", replenishment)
+    change_stat(game_state, current_player, "Mana", replenishment, source="turn_replenishment")
     if overflow > 0:
         mana_pv = stats["Mana"]["point_value"]
         cash_pv = stats["Cash"]["point_value"]
         cash_gain = overflow * mana_pv / cash_pv
-        change_stat(game_state, current_player, "Cash", cash_gain)
+        change_stat(game_state, current_player, "Cash", cash_gain, source="turn_replenishment")
         system_message(
             f"{player_name} converted {overflow} excess Mana into {cash_gain} Cash.",
             "REPLENISHMENT"
@@ -140,10 +142,10 @@ def is_dead(game_state, current_player):
     lives = stats["Lives"]["value"]
     return player.get("alive", True) is False or (health <= 0 and lives <= 0)
 
-def apply_damage(game_state, current_player, amount):
-    return take_damage(game_state, current_player, amount)
+def apply_damage(game_state, current_player, amount, source=None):
+    return take_damage(game_state, current_player, amount, source)
 
-def take_damage(game_state, current_player, amount):
+def take_damage(game_state, current_player, amount, source=None):
     player = game_state["players"][current_player]
     stats = player["stats"]
     if player.get("alive", True) is False:

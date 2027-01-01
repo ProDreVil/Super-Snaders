@@ -20,17 +20,22 @@ def start_game():
     game_loop(game_state)
 
 def round_start(game_state):
-    current_round = game_state["current_turn"]
+    game_state["current_round"] += 1
+    game_state["current_turn"] = 0
+    current_round = game_state["current_round"]
     system_message(f"Round {current_round} started.", "ROUND")
 
 def round_end(game_state):
-    current_round = game_state["current_turn"]
+    current_round = game_state["current_round"]
     system_message(f"Round {current_round} ended.", "ROUND")
 
 def turn_start(current_player, game_state):
+    game_state["current_turn"] += 1
+    game_state["turn_tracker"] += 1
     player = game_state["players"][current_player]
     player_name = player["name"]
-    generate_economy(game_state, current_player)
+    if game_state["current_round"] > 1:
+        generate_economy(game_state, current_player)
     bonus_moves = apply_hoppies(game_state, current_player)
     system_message(f"{player_name} gained {bonus_moves} Moves from Hoppies.", "MOVES")
 
@@ -59,19 +64,17 @@ def end_turn(current_player, game_state):
         return None
     if wrapped:
         round_end(game_state)
-        game_state["current_turn"] += 1
         round_start(game_state)
     game_state["active_player"] = next_player
     turn_start(next_player, game_state)
     return next_player
 
 def game_loop(game_state):
-    while game_state["current_turn"] < MAX_ROUNDS:
+    while game_state["current_round"] < MAX_ROUNDS:
         turn_loop(game_state)
     system_message(f"Reached the temporary limit of {MAX_ROUNDS} rounds.", "INFO")
 
 def turn_loop(game_state):
-    game_state["current_turn"] += 1
     round_start(game_state)
     for i in range(1, game_state["player_count"] + 1):
         current_player = game_state["turn_order"][i]
