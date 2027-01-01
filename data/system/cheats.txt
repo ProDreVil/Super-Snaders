@@ -1,0 +1,1 @@
+/help "Defines what the other cheats do."

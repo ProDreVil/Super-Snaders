@@ -33,3 +33,19 @@
 (2027-01-01 13:51:14) [REPLENISHMENT] Player 1 converted 15.0 excess Mana into 15.0 Cash.
 (2027-01-01 13:51:14) [REPLENISHMENT] Player 1 replenished Mana: 100/100 MP.
 (2027-01-01 13:51:14) [MOVES] Player 2 gained 0.0 Moves from Hoppies.
+(2027-01-01 13:52:57) [INFO] Turn order: player-1 -> player-2
+(2027-01-01 13:52:58) [ROUND] Round 1 started.
+(2027-01-01 13:52:58) [MOVES] Player 1 gained 0.0 Moves from Hoppies.
+(2027-01-01 13:52:58) [INFO] Board size: 200 tiles.
+(2027-01-01 15:40:01) [INFO] Turn order: player-1 -> player-2
+(2027-01-01 15:40:02) [ROUND] Round 1 started.
+(2027-01-01 15:40:02) [MOVES] Player 1 gained 0.0 Moves from Hoppies.
+(2027-01-01 15:40:02) [INFO] Board size: 200 tiles.
+(2027-01-01 15:40:05) [INFO] Turn order: player-1 -> player-2
+(2027-01-01 15:40:06) [ROUND] Round 1 started.
+(2027-01-01 15:40:06) [MOVES] Player 1 gained 0.0 Moves from Hoppies.
+(2027-01-01 15:40:06) [INFO] Board size: 200 tiles.
+(2027-01-01 15:40:06) [INFO] Turn order: player-1 -> player-2
+(2027-01-01 15:40:07) [ROUND] Round 1 started.
+(2027-01-01 15:40:07) [MOVES] Player 1 gained 0.0 Moves from Hoppies.
+(2027-01-01 15:40:07) [INFO] Board size: 200 tiles.
