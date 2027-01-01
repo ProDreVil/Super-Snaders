@@ -259,9 +259,28 @@ def api_go():
     dice_state["last_roll"] = None
 
     next_player = None
+    transition_cash = None
+
+    cash_before = {
+        player_id: player["stats"]["Cash"]["value"]
+        for player_id, player in game_state["players"].items()
+    }
 
     if not result["won"]:
         next_player = end_turn(current_player, game_state)
+
+        transition_cash = None
+
+        if next_player is not None:
+            old_cash = cash_before[next_player]
+            new_cash = game_state["players"][next_player]["stats"]["Cash"]["value"]
+
+            if old_cash != new_cash:
+                transition_cash = {
+                    "player": next_player,
+                    "old_value": old_cash,
+                    "new_value": new_cash
+                }
 
     response = {
         **result,
@@ -271,6 +290,7 @@ def api_go():
         "next_player": next_player,
         "stat_events": game_state["stat_events"],
         "game_events": game_state["game_events"].copy(),
+        "transition_cash": transition_cash,
     }
 
     clear_game_events(game_state)
@@ -280,7 +300,23 @@ def api_go():
 def api_skip():
     clear_stat_events(game_state)
     current_player = game_state["active_player"]
+    cash_before = {
+        player_id: player["stats"]["Cash"]["value"]
+        for player_id, player in game_state["players"].items()
+    }
     next_player = end_turn(current_player, game_state)
+    transition_cash = None
+
+    if next_player is not None:
+        old_cash = cash_before[next_player]
+        new_cash = game_state["players"][next_player]["stats"]["Cash"]["value"]
+
+        if old_cash != new_cash:
+            transition_cash = {
+                "player": next_player,
+                "old_value": old_cash,
+                "new_value": new_cash
+            }
 
     response = {
         "skipped": True,
@@ -288,6 +324,7 @@ def api_skip():
         "next_player": next_player,
         "stat_events": game_state["stat_events"],
         "game_events": game_state["game_events"].copy(),
+        "transition_cash": transition_cash,
     }
 
     clear_game_events(game_state)

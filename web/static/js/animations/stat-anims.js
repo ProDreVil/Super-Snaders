@@ -570,6 +570,14 @@
         }
     }
 
+    function prepare(el, value, pointValue = "") {
+        const next = normalize(value, pointValue);
+
+        el._stat = next;
+        ensureTrail(el);
+        finalRender(el, next);
+    }
+
     /* ---------- experience wrap (level up) ---------- */
 
     async function playWrap(el, type, prev, next) {
@@ -849,5 +857,5 @@
 
     applyCss();
 
-    window.StatAnim = { config, configure, enter, update, leave, enterArea };
+    window.StatAnim = { config, configure, enter, update, leave, enterArea, prepare };
 })();

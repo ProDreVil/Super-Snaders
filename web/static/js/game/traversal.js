@@ -35,7 +35,6 @@ async function movePlayer(playerId, movement) {
 }
 
 async function refreshActivePlayerUI() {
-    await updatePlayerStats();
     await window.updateDiceStatus(true);
 }
 
@@ -53,7 +52,17 @@ async function skipPlayer() {
             throw new Error(result.error || "Skipping turn failed");
         }
 
-        window.EventDispatcher.dispatchGameEvents(result.game_events);
+        const events = result.game_events.filter(event =>
+            !(event.type === "stat_change" &&
+            event.stat === "Cash" &&
+            event.player === result.next_player)
+        );
+
+        window.EventDispatcher.dispatchGameEvents(events);
+        window.AnimationSequence.add("player_transition", {
+            transition_cash: result.transition_cash
+        });
+        window.AnimationSequence.add("player_transition");
         await window.AnimationSequence.play();
 
         await refreshActivePlayerUI();
@@ -85,11 +94,16 @@ async function goPlayer() {
             event => event.type === "stat_change" && event.stat === "Moves"
         ));
 
-        window.EventDispatcher.dispatchGameEvents(
-            result.game_events,
-            result.move_counter
+        const events = result.game_events.filter(event =>
+            !(event.type === "stat_change" &&
+            event.stat === "Cash" &&
+            event.player === result.next_player)
         );
 
+        window.EventDispatcher.dispatchGameEvents(events, result.move_counter);
+        window.AnimationSequence.add("player_transition", {
+            transition_cash: result.transition_cash
+        });
         await window.AnimationSequence.play();
         
         window.actionsPanel.setMoveCount(0);

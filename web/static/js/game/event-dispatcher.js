@@ -57,6 +57,10 @@ registerEventHandler("backtrack_movement", event => {
     }
 });
 
+sequence.register("stat_change", async event => {
+    await window.animateStatChange(event);
+});
+
 // Movement animation
 sequence.register("movement", async event => {
     window.actionsPanel.setMoveCount(event.move_counter);

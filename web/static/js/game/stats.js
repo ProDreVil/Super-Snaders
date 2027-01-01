@@ -1,10 +1,14 @@
-
 const statState = {
     playerKey: null,
     direction: 1,
     needsFresh: true,
-    transition: null
+    transition: null,
+    panelReady: false
 };
+
+const pendingStatEvents = {};
+const previousCashValues = {};
+const processingStatEvents = {};
 
 let updateSeq = 0;
 
@@ -87,9 +91,32 @@ function statTypeOf(element) {
     return "unlocked";
 }
 
-async function animateStatChange(event) {
-    if (String(event.player) !== statState.playerKey) return;
+function animateIncomingCash(event) {
+    if (!event || !window.StatAnim) return;
 
+    const element = [...document.querySelectorAll("[data-stat]")]
+        .find(el => el.dataset.stat === "Cash");
+
+    if (!element) return;
+
+    const pointValue = element.dataset.pointValue || "";
+
+    StatAnim.prepare(element, event.old_value, pointValue);
+
+    element.dataset.statValue = statValueText(
+        event.new_value,
+        { point_value: pointValue }
+    );
+
+    return StatAnim.update(
+        element,
+        statTypeOf(element),
+        event.new_value,
+        pointValue
+    );
+}
+
+async function playStatChange(event) {
     const element = [...document.querySelectorAll("[data-stat]")]
         .find(element => element.dataset.stat === event.stat);
 
@@ -97,6 +124,8 @@ async function animateStatChange(event) {
 
     const pointValue = element.dataset.pointValue || "";
     const definition = { point_value: pointValue };
+
+    StatAnim.prepare(element, event.old_value, pointValue);
 
     element.dataset.statValue = statValueText(event.new_value, definition);
 
@@ -106,6 +135,82 @@ async function animateStatChange(event) {
         event.new_value,
         pointValue
     );
+}
+
+async function animateStatChange(event) {
+    // Traversal-related events retain their independent animations.
+    const independent =
+        event.traversal_tile !== undefined ||
+        event.backtrack_tile !== undefined ||
+        event.backtrack_refund;
+
+    if (independent) {
+        return playStatChange(event);
+    }
+
+    const playerKey = String(event.player);
+
+    if (!pendingStatEvents[playerKey]) {
+        pendingStatEvents[playerKey] = [];
+    }
+
+    pendingStatEvents[playerKey].push(event);
+
+    // Only process events for the player currently displayed.
+    if (statState.panelReady && statState.playerKey === playerKey) {
+        return playPendingStatEvents(playerKey);
+    }
+}
+
+async function playPendingStatEvents(playerKey) {
+    if (processingStatEvents[playerKey]) {
+        await processingStatEvents[playerKey];
+
+        const pending = pendingStatEvents[playerKey];
+
+        if (
+            pending?.length &&
+            statState.panelReady &&
+            statState.playerKey === playerKey
+        ) {
+            return playPendingStatEvents(playerKey);
+        }
+
+        return;
+    }
+
+    const processing = (async () => {
+        while (
+            pendingStatEvents[playerKey]?.length &&
+            statState.panelReady &&
+            statState.playerKey === playerKey
+        ) {
+            const event = pendingStatEvents[playerKey].shift();
+            await playStatChange(event);
+        }
+    })();
+
+    processingStatEvents[playerKey] = processing;
+
+    try {
+        await processing;
+    } finally {
+        if (processingStatEvents[playerKey] === processing) {
+            delete processingStatEvents[playerKey];
+        }
+    }
+
+    if (
+        pendingStatEvents[playerKey]?.length &&
+        statState.panelReady &&
+        statState.playerKey === playerKey
+    ) {
+        return playPendingStatEvents(playerKey);
+    }
+
+    if (!pendingStatEvents[playerKey]?.length) {
+        delete pendingStatEvents[playerKey];
+    }
 }
 
 function createStatElement(name, definition, stat, type) {
@@ -309,11 +414,24 @@ async function updatePlayerStats() {
         const area = document.querySelector(".stats-area");
         const key = String(game.active_player);
 
-        if (statState.playerKey !== key) {
+        const switching = statState.playerKey !== key;
+
+        if (switching && statState.playerKey !== null) {
+            await playPendingStatEvents(statState.playerKey);
+
+            if (seq !== updateSeq) return;
+        }
+
+        statState.panelReady = false;
+
+        if (switching) {
             const hadPlayer = statState.playerKey !== null;
 
-            statState.direction = playerDirection(statState.playerKey, key, game.players);
-            statState.playerKey = key;
+            statState.direction = playerDirection(
+                statState.playerKey,
+                key,
+                game.players
+            );
             statState.needsFresh = true;
 
             if (hadPlayer && window.StatAnim) {
@@ -345,6 +463,12 @@ async function updatePlayerStats() {
                 direction: statState.direction
             });
         }
+
+        statState.playerKey = key;
+        statState.panelReady = true;
+
+        await playPendingStatEvents(key);
+
     } finally {
         if (seq === updateSeq) {
             window.actionsPanel?.setStatusTransitionDisabled(false);
@@ -473,7 +597,13 @@ async function renderStats(activePlayer, definitions, fresh) {
     await syncStatGroup(unlockedContainer, unlockedEntries, fresh, 2);
 }
 
-window.AnimationSequence.register("stat_change", animateStatChange);
+window.AnimationSequence.register("player_transition", async event => {
+    await updatePlayerStats();
+
+    if (event?.transition_cash) {
+        await animateIncomingCash(event.transition_cash);
+    }
+});
 
 window.animateStatChange = animateStatChange;
 
