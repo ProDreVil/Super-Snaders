@@ -1,32 +1,22 @@
-from utils.reader import process_description
 
+from pprint import pprint
 
-def test_calculation_dependencies():
-    description = {
-        "default_segments": [
-            {
-                "text": "round(backtrack / 10, 2)",
-                "formatting": ["UNDERLINED"]
-            }
-        ],
-        "extra_segments": []
-    }
+from game.assignments import create_game_state
 
-    player_stats = {
-        "Backtrack": {"value": 32},
-        "Health": {"value": {"current": 100, "maximum": 100}}
-    }
+game_state = create_game_state(2)
 
-    result = process_description(description, player_stats)
+for player_id in game_state["player_list"]:
+    stats = game_state["players"][player_id]["stats"]
 
-    calculations = result["calculations"]
+    print(f"\n===== {player_id} =====")
 
-    assert len(calculations) == 1
-    assert calculations[0]["result"] == 3.2
-    assert calculations[0]["dependencies"] == ["Backtrack"]
+    for name in (
+        "Critical Chance",
+        "Critical Multiplier",
+        "Converted Critical Multiplier",
+    ):
+        print(f"\n{name}:")
+        pprint(stats.get(name, "MISSING"))
 
-    print("[PASS] Calculation dependency tracking")
-
-
-if __name__ == "__main__":
-    test_calculation_dependencies()
+    print("\nCritical Chance overflow:")
+    print(stats["Critical Chance"].get("overflow", "MISSING"))

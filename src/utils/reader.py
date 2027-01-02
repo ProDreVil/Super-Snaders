@@ -76,6 +76,9 @@ def parse_description(description):
     if match:
         extra = match.group(1).strip()
         description = re.sub(r'\?\?.*?\?\?', '', description).strip()
+    description = description.replace(r"\n", "\n")
+    if extra is not None:
+        extra = extra.replace(r"\n", "\n")
     keywords = load_keywords()
     return {
         "default": description,
@@ -133,6 +136,8 @@ def load_keywords():
         names = [name.strip() for name in keyword_part.split("|")]
         register(names, current_section, definition)
     return keywords
+
+UNLISTED_STAT_DEFINITIONS = None
 
 def load_stats(stat_type=None):
     lines = load_txt("data/features/stats.txt")
@@ -249,10 +254,24 @@ def process_description(description_data, player_stats):
         value = stat["value"]
         if isinstance(value, dict):
             value = value["current"]
-        variables[name.casefold()] = value
+        if isinstance(value, float):
+            value = round(value, 10)
+        variable_name = name.casefold().replace(" ", "_")
+        variables[variable_name] = value
+        variables[f"{variable_name}_overflow"] = round(stat.get("overflow", 0), 10)
+    global UNLISTED_STAT_DEFINITIONS
+    if UNLISTED_STAT_DEFINITIONS is None:
+        UNLISTED_STAT_DEFINITIONS = load_stats("UNLISTED")
+    for name, stat in UNLISTED_STAT_DEFINITIONS.items():
+        if name not in player_stats:
+            value = stat["initial_value"]
+            if value is None:
+                value = stat["default_value"]
+            if value is not None:
+                variables[name.casefold().replace(" ", "_")] = parse_stat_value(value)
     for name, value in vars(config).items():
         if name.isupper() and isinstance(value, (int, float)) and not isinstance(value, bool):
-            variables[name.casefold()] = value
+            variables[name.casefold().replace(" ", "_")] = value
     calculations = []
     keyword_definitions = {}
     for segment_type in ("default_segments", "extra_segments"):
@@ -269,9 +288,14 @@ def process_description(description_data, player_stats):
             try:
                 substituted = substitute_expression(expression.casefold(), variables)
                 calculated, dependencies = calculate_expression(expression.casefold(), variables, return_dependencies=True)
+                if isinstance(calculated, float):
+                    calculated = round(calculated, 10)
                 stat_dependencies = [
                     name for name in player_stats
-                    if name.casefold() in dependencies
+                    if (
+                        name.casefold().replace(" ", "_") in dependencies
+                        or f"{name.casefold().replace(' ', '_')}_overflow" in dependencies
+                    )
                 ]
                 calculations.append({
                     "expression": expression,

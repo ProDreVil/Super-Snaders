@@ -50,7 +50,6 @@ def api_game_status():
         }
     })
 
-
 @app.route("/api/stats/definitions")
 def api_stats_definitions():
     definitions = load_stats()
@@ -60,12 +59,8 @@ def api_stats_definitions():
         return jsonify({"error": "Invalid player"}), 400
     player_stats = player["stats"]
     for definition in definitions.values():
-        definition["description_data"] = process_description(
-            definition["description_data"],
-            player_stats
-        )
+        definition["description_data"] = process_description(definition["description_data"], player_stats)
     return jsonify(definitions)
-
 
 @app.route("/api/stats/quick-access", methods=["POST"])
 def api_update_quick_access():

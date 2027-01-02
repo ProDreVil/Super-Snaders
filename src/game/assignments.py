@@ -2,6 +2,7 @@ import random
 
 from game.log import system_message
 from mechanics.dice.common_dice import create_dice_state
+from mechanics.stats.stats import apply_stat_overflow, handle_critical_chance_overflow
 from utils.reader import load_dice_definitions, load_stats, parse_stat_value
 
 def assign_players(player_list, player_stats):
@@ -45,7 +46,6 @@ def assign_turn_order(player_count):
 
 
 def define_stats(player_list):
-    from utils.config import CRITICAL_OVERFLOW_CONVERSION
     primary_stats = load_stats("PRIMARY")
     secondary_stats = load_stats("SECONDARY")
     all_stats = {
@@ -76,16 +76,27 @@ def define_stats(player_list):
                     parse_stat_value(stat["maximum_value"])
                     if stat["maximum_value"] is not None
                     else None
-                )
+                ),
+                "overflow": 0
             }
-        chance = player_stats[player].get("Critical Chance")
-        multiplier = player_stats[player].get("Critical Multiplier")
-        if chance and multiplier:
-            maximum = chance["maximum_value"]
-            if maximum is not None and chance["value"] > maximum:
-                overflow = chance["value"] - maximum
-                chance["value"] = maximum
-                multiplier["value"] += (overflow * 100 * CRITICAL_OVERFLOW_CONVERSION)
+    for player in player_list:
+        initialization_state = {
+            "players": {
+                player: {
+                    "stats": player_stats[player],
+                    "unlocked_stats": []
+                }
+            },
+            "stat_events": [],
+            "game_events": []
+        }
+        for name, stat in list(player_stats[player].items()):
+            if isinstance(stat["value"], dict):
+                continue
+            new_value, overflow = apply_stat_overflow(stat, stat["value"])
+            stat["value"] = new_value
+            if name == "Critical Chance":
+                handle_critical_chance_overflow(initialization_state, player, overflow)
     return player_stats
 
 def create_game_state(player_count):

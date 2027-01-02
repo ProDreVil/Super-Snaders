@@ -1,7 +1,6 @@
 import random
 
 from game.log import system_message
-from utils.config import CRITICAL_OVERFLOW_CONVERSION
 from utils.reader import load_stats, parse_stat_value
 
 def players_stats(game_state, current_player):
@@ -10,11 +9,42 @@ def players_stats(game_state, current_player):
 def clear_stat_events(game_state):
     game_state["stat_events"] = []
 
-def initialize_stat(game_state, current_player, stat_name, stat_type):
+def get_stat_value(game_state, current_player, stat_name, neutral_value=0):
+    stats = players_stats(game_state, current_player)
+    return stats.get(stat_name, {}).get("value", neutral_value)
+
+def get_critical_overflow_conversion(game_state, current_player):
+    stats = players_stats(game_state, current_player)
+    if "Critical Overflow Conversion" not in stats:
+        initialize_stat(game_state, current_player, "Critical Overflow Conversion", "UNLISTED", unlock=False)
+    return get_stat_value(game_state, current_player, "Critical Overflow Conversion")
+
+def apply_stat_overflow(stat, new_value):
+    maximum = stat.get("maximum_value")
+    if maximum is None or new_value <= maximum:
+        return new_value, 0
+    overflow = new_value - maximum
+    stat["overflow"] += overflow
+    return maximum, overflow
+
+def handle_critical_chance_overflow(game_state, current_player, overflow):
+    if overflow <= 0:
+        return
+    stats = players_stats(game_state, current_player)
+    if "Critical Multiplier" not in stats:
+        initialize_stat(game_state, current_player, "Critical Multiplier", "PRIMARY")
+    if "Converted Critical Multiplier" not in stats:
+        initialize_stat(game_state, current_player, "Converted Critical Multiplier", "UNLISTED", unlock=False)
+    conversion = get_critical_overflow_conversion(game_state, current_player)
+    bonus = overflow * 100 * conversion
+    change_stat(game_state, current_player, "Converted Critical Multiplier", bonus, source="critical_chance_overflow")
+    change_stat(game_state, current_player, "Critical Multiplier", bonus, source="critical_chance_overflow")
+
+def initialize_stat(game_state, current_player, stat_name, stat_type, unlock=True):
     stats = players_stats(game_state, current_player)
     unlocked_stats = game_state["players"][current_player]["unlocked_stats"]
     if stat_name in stats:
-        if stat_name not in unlocked_stats:
+        if unlock and stat_name not in unlocked_stats:
             unlocked_stats.append(stat_name)
         return stats[stat_name]
     definition = load_stats(stat_type)[stat_name]
@@ -24,6 +54,8 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
     value = (
         parse_stat_value(initial_value)
         if initial_value is not None
+        else parse_stat_value(default_value)
+        if default_value is not None
         else 0
     )
     stats[stat_name] = {
@@ -31,36 +63,21 @@ def initialize_stat(game_state, current_player, stat_name, stat_type):
         "point_value": parse_stat_value(definition["point_value"]),
         "default_value": (
             parse_stat_value(default_value)
-            if default_value is not None
-            else None
+            if default_value is not None else None
         ),
         "maximum_value": (
             parse_stat_value(maximum_value)
-            if maximum_value is not None
-            else None
-        )
+            if maximum_value is not None else None
+        ),
+        "overflow": 0
     }
-    if stat_name == "Critical Chance":
-        maximum = stats[stat_name]["maximum_value"]
-        initial_value = stats[stat_name]["value"]
-        if maximum is not None and initial_value > maximum:
-            overflow = initial_value - maximum
-            stats[stat_name]["value"] = maximum
-            if "Critical Multiplier" not in stats:
-                initialize_stat(
-                    game_state,
-                    current_player,
-                    "Critical Multiplier",
-                    stat_type
-                )
-            change_stat(
-                game_state,
-                current_player,
-                "Critical Multiplier",
-                overflow * 100 * CRITICAL_OVERFLOW_CONVERSION,
-                source="critical_chance_overflow"
-            )
-    unlocked_stats.append(stat_name)
+    if not isinstance(value, dict):
+        value, overflow = apply_stat_overflow(stats[stat_name], value)
+        stats[stat_name]["value"] = value
+        if stat_name == "Critical Chance":
+            handle_critical_chance_overflow(game_state, current_player, overflow)
+    if unlock:
+        unlocked_stats.append(stat_name)
     return stats[stat_name]
 
 def initialize_quick_access(game_state, current_player):
@@ -75,14 +92,8 @@ def initialize_quick_access(game_state, current_player):
         and name not in ("Health", "Mana", "Experience")
         and name in player["unlocked_stats"]
     ]
-    player["quick_access"] = random.sample(
-        eligible_stats,
-        min(4, len(eligible_stats))
-    )
+    player["quick_access"] = random.sample(eligible_stats, min(4, len(eligible_stats)))
 
-def get_stat_value(game_state, current_player, stat_name, neutral_value=0):
-    stats = players_stats(game_state, current_player)
-    return stats.get(stat_name, {}).get("value", neutral_value)
 
 def change_stat(game_state, current_player, stat_name, amount, bypass_limits=False, source=None):
     stats = players_stats(game_state, current_player)
@@ -98,20 +109,14 @@ def change_stat(game_state, current_player, stat_name, amount, bypass_limits=Fal
         value["current"] = new_value
     else:
         old_value = value
-        new_value = old_value + amount
-        if stat_name == "Critical Chance" and not bypass_limits:
-            maximum = stat.get("maximum_value")
-            if maximum is not None and new_value > maximum:
-                overflow = new_value - maximum
-                new_value = maximum
-                change_stat(
-                    game_state,
-                    current_player,
-                    "Critical Multiplier",
-                    overflow * 100 * CRITICAL_OVERFLOW_CONVERSION,
-                    source="critical_chance_overflow"
-                )
+        new_value = round(old_value + amount, 10)
+        overflow = 0
+        if not bypass_limits:
+            new_value, overflow = apply_stat_overflow(stat, new_value)
+        new_value = round(new_value, 10)
         stat["value"] = new_value
+        if stat_name == "Critical Chance":
+            handle_critical_chance_overflow(game_state, current_player, overflow)
     if old_value != new_value:
         event_data = {
             "player": current_player,
@@ -121,12 +126,18 @@ def change_stat(game_state, current_player, stat_name, amount, bypass_limits=Fal
         }
         if source is not None:
             event_data["source"] = source
-        game_state.setdefault("stat_events", []).append(event_data.copy())
         game_event_data = event_data.copy()
         if isinstance(value, dict):
-            game_event_data["old_value"] = { "current": old_value, "maximum": value["maximum"] }
+            game_event_data["old_value"] = {
+                "current": old_value,
+                "maximum": value["maximum"]
+            }
             game_event_data["new_value"] = value.copy()
-        game_state.setdefault("game_events", []).append({"type": "stat_change", **game_event_data})
+        game_state.setdefault("stat_events", []).append(event_data.copy())
+        game_state.setdefault("game_events", []).append({
+            "type": "stat_change",
+            **game_event_data
+        })
     return new_value
 
 def upgrade_stat(game_state, current_player, stat_name, multiplier=1):
@@ -183,7 +194,7 @@ def is_dead(game_state, current_player):
     stats = player["stats"]
     health = stats["Health"]["value"]["current"]
     lives = stats["Lives"]["value"]
-    return player.get("alive", True) is False or (health <= 0 and lives <= 0)
+    return (player.get("alive", True) is False or (health <= 0 and lives <= 0))
 
 def apply_damage(game_state, current_player, amount, source=None):
     return take_damage(game_state, current_player, amount, source)
@@ -193,16 +204,28 @@ def take_damage(game_state, current_player, amount, source=None):
     player = game_state["players"][current_player]
     stats = player["stats"]
     if player.get("alive", True) is False:
-        return {"dead": True, "life_lost": False, "backtrack_tiles": 0}
+        return {
+            "dead": True,
+            "life_lost": False,
+            "backtrack_tiles": 0
+        }
     health = stats["Health"]["value"]
     backtrack_multiplier = get_backtrack_generation(game_state, current_player)
     change_stat(game_state, current_player, "Backtrack", amount * backtrack_multiplier)
     change_stat(game_state, current_player, "Health", -amount)
     if health["current"] > 0:
-        return {"dead": False, "life_lost": False, "backtrack_tiles": 0}
+        return {
+            "dead": False,
+            "life_lost": False,
+            "backtrack_tiles": 0
+        }
     if stats["Lives"]["value"] <= 0:
         player["alive"] = False
-        return {"dead": True, "life_lost": False, "backtrack_tiles": 0}
+        return {
+            "dead": True,
+            "life_lost": False,
+            "backtrack_tiles": 0
+        }
     change_stat(game_state, current_player, "Lives", -1)
     change_stat(game_state, current_player, "Health", health["maximum"] - health["current"])
     backtrack = stats["Backtrack"]["value"]
