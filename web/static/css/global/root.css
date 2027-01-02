@@ -14,6 +14,7 @@
     --surface-main: #1B1B22;
     --surface-panel: #24232C;
     --surface-hover: #1C1B23;
+    --surface-selection: #191C26;
     --surface-active: color-mix(in srgb, var(--surface-panel), var(--primary-color) 20%);
     --surface-interactive: color-mix(in srgb, var(--surface-panel), var(--secondary-color) 20%);
     --radius-panel: 0.2rem;

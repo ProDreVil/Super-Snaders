@@ -33,6 +33,7 @@
     font-weight: 700;
     font-size: 0.7rem;
     background: var(--surface-recessed);
+    border-right: 0.1rem dashed var(--border-default);
 }
 
 .inventory-label-track {

@@ -28,7 +28,6 @@ def reset_game_state():
     game_state["board_size"] = board_size
     game_state["board"] = board
 
-
 @app.route("/api/game/status")
 def api_game_status():
     return jsonify({
@@ -65,78 +64,50 @@ def api_stats_definitions():
 @app.route("/api/stats/quick-access", methods=["POST"])
 def api_update_quick_access():
     data = request.get_json(silent=True)
-
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid request data"}), 400
-
     stat_name = data.get("stat")
     current_player = game_state["active_player"]
     player = game_state["players"][current_player]
-
     if stat_name not in player["unlocked_stats"]:
         return jsonify({"error": "Stat is not unlocked"}), 400
-
     if stat_name in ("Health", "Mana", "Experience"):
         return jsonify({"error": "Resources cannot be moved"}), 400
-
     quick_access = player["quick_access"]
-
     if stat_name in quick_access:
         quick_access.remove(stat_name)
     else:
         if len(quick_access) >= 6:
             return jsonify({"error": "Quick Access is full"}), 400
-
         quick_access.append(stat_name)
-
-    return jsonify({
-        "quick_access": quick_access,
-        "unlocked_stats": player["unlocked_stats"]
-    })
-
+    return jsonify({"quick_access": quick_access, "unlocked_stats": player["unlocked_stats"]})
 
 reset_game_state()
-
 
 @app.route("/")
 def index():
     reset_game_state()
-
-    return render_template(
-        "index.html",
-        board=game_state["board"],
-        board_size=game_state["board_size"]
-    )
-
+    return render_template("index.html", board=game_state["board"], board_size=game_state["board_size"])
 
 ASSET_FOLDER = Path(__file__).resolve().parent.parent / "assets"
-
 
 @app.route("/assets/<path:filename>")
 def serve_assets(filename):
     return send_from_directory(ASSET_FOLDER, filename)
 
-
 @app.route("/api/traverse", methods=["POST"])
 def api_traverse():
     data = request.get_json(silent=True)
-
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid request data"}), 400
-
     player = data.get("player")
     movement = data.get("movement")
-
     if player not in game_state["players"]:
         return jsonify({"error": "Invalid player"}), 400
-
     if not isinstance(movement, int) or isinstance(movement, bool) or movement < 0:
         return jsonify({"error": "Invalid movement"}), 400
-
     result = traverse_player(player, movement, game_state)
-
     return jsonify(result)
-
 
 @app.route("/api/dice/status")
 def api_dice_status():
@@ -146,7 +117,6 @@ def api_dice_status():
     mana = player["stats"]["Mana"]["value"]
     shake_cost = get_dice_cost(dice, game_state, current_player, "shake")
     roll_cost = get_dice_cost(dice, game_state, current_player, "roll")
-
     return jsonify({
         "mana": mana["current"],
         "shake_cost": round(shake_cost),
@@ -163,35 +133,20 @@ def api_dice_status():
 @app.route("/api/dice", methods=["POST"])
 def api_dice():
     data = request.get_json(silent=True)
-
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid request data"}), 400
-
     action = data.get("action")
     if action not in ("roll", "shake"):
         return jsonify({"error": "Invalid dice action"}), 400
-
     current_player = game_state["active_player"]
     player = game_state["players"][current_player]
-
-    result = use_dice(
-        action,
-        player["dice"],
-        game_state,
-        current_player,
-        data.get("confirmed", False)
-    )
-
+    result = use_dice(action, player["dice"], game_state, current_player, data.get("confirmed", False))
     if result is None:
         return jsonify({"error": "Dice action failed"}), 400
-
     if isinstance(result, dict) and result.get("confirmation_required"):
         return jsonify(result)
-
     clear_game_events(game_state)
-
     dice_state = player["dice"]
-
     return jsonify({
         "result": result,
         "last_roll": dice_state["last_roll"],
@@ -200,57 +155,32 @@ def api_dice():
         "critical_multiplier": dice_state.get("critical_multiplier", 1) if action == "roll" else 1
     })
 
-
 @app.route("/api/go", methods=["POST"])
 def api_go():
     clear_stat_events(game_state)
     current_player = game_state["active_player"]
     player = game_state["players"][current_player]
     dice_state = player["dice"]
-
     dice_result = dice_state["last_roll"]
-
     if dice_result is None:
         return jsonify({"error": "Roll a die first"}), 400
-
-    moves_gain = multiply_die_value_by_moves_multiplier(
-        game_state,
-        current_player,
-        dice_result
-    )
+    moves_gain = multiply_die_value_by_moves_multiplier(game_state, current_player, dice_result)
     change_stat(game_state, current_player, "Moves", moves_gain)
-
     moves = player["stats"]["Moves"]["value"]
     move_counter = math.floor(moves)
-
     change_stat(game_state, current_player, "Moves", -move_counter)
-
     result = traverse_player(current_player, move_counter, game_state)
-
-    player["move_counter"] = (
-        len(result["path"]) if result["interrupted"] else move_counter
-    )
-
+    player["move_counter"] = (len(result["path"]) if result["interrupted"] else move_counter)
     refunded_moves = 0
     refund_event = None
-
     if result["life_lost"]:
         refunded_moves = move_counter - len(result["path"])
-
         if refunded_moves > 0:
-            change_stat(
-                game_state,
-                current_player,
-                "Moves",
-                refunded_moves
-            )
-
+            change_stat(game_state, current_player, "Moves", refunded_moves)
             if result["backtrack_path"]:
                 refund_event = game_state["game_events"][-1].copy()
                 game_state["game_events"][-1]["backtrack_refund"] = True
-
     events = game_state.setdefault("game_events", [])
-
     if result["path"]:
         events.append({
             "type": "movement",
@@ -295,13 +225,11 @@ def api_go():
     clear_game_events(game_state)
     return jsonify(response)
 
-
 @app.route("/api/skip", methods=["POST"])
 def api_skip():
     clear_stat_events(game_state)
     current_player = game_state["active_player"]
     next_player = end_turn(current_player, game_state)
-
     response = {
         "skipped": True,
         "player": current_player,
@@ -309,10 +237,8 @@ def api_skip():
         "stat_events": game_state["stat_events"],
         "game_events": game_state["game_events"].copy(),
     }
-
     clear_game_events(game_state)
     return jsonify(response)
-
 
 if __name__ == "__main__":
     app.run(debug=True)

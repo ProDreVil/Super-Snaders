@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/root.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/utilities.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/status.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/board.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/actions.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/inventory.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tooltips.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global/root.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global/utilities.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/panels.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/status.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/messages.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/board.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/actions.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/inventory.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/panels/shop.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/overlays/selections.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/overlays/boosts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/overlays/tooltips.css') }}">
     <link rel="icon" type="image/png" href="{{ url_for('serve_assets', filename='images/placeholders/sniffy.png') }}">
     <title>Super Snaders</title>
 </head>
 <body class="pattern-checkers">
     <main class="game-layout">
+        {% include "screens/boost-selection.html" %}
         <div class="left-panel flex-col">
             {% include "components/status.html" %}
             {% include "components/inventory.html" %}

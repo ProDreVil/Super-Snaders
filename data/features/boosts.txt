@@ -1,23 +1,21 @@
 [RANK D]
-Profit "+`(5 * round) * booster` Cash"
-Essence "+`(max_health / 20) * booster` Max Health"
-Spring "+`(max_mana / 20) * booster` Max Mana"
-Strength "+`(power / 20) * booster` Power"
+Essence "+`health_point_value * grade` Max Health. || +`(max_health / 10) * grade` Max Health."
+Spring "+`mana_point_value * grade` Max Mana. || +`(max_mana / 10) * grade` Max Mana."
+Inspire "+`experience_point_value * grade` Experience. || +`(accumulated_experience / 10) * grade` Experience."
+Brawn "+`power_point_value * grade` Power. || +`(power / 10) * grade` Power."
+Profit "+`cash_point_value * grade` Cash. || +`(accumulated_cash / 20) * grade` Cash."
+Refresh "+`reroll_point_value * grade` Reroll. || +`(accumulated_rerolls / 10) * grade` Reroll."
+Onwards "+`move_point_value * grade` Moves. || +`(accumulated_moves / 20) * grade` Moves."
+Stabilize "-`backtrack_point_value * grade` Backtrack. || -`(accumulated_backtrack / 5) * grade` Backtrack."
+Vitality "+`(health_point_value / 2) * grade` Max Health & +`(mana_point_value / 2) * grade` Max Mana. || +`(max_health / 20) * grade` Max Health & +`(max_mana / 20) * grade` Max Mana."
 
 [RANK C]
-Vitality "+`(max_health / 20) * booster` Max Health & +`(max_mana / 20) * booster` Max Mana"
-Wisdom "+`5 * booster` Experience"
+
 
 [RANK B]
-Headstart "+`1 * booster` Move"
-Continuity "+`1 * booster` Reroll"
-??? "+`3 * booster` Rejuvenation"
-??? "+`3 * booster` Replenishment"
-Fortune "+`2 * booster`% Luck"
-??? "+'2 * booster'% Critical Chance"
+
 
 [RANK A]
-??? "+`2`% Critical Multiplier"
+
 
 [RANK S]
-??? "+`1 * booster` Level"
